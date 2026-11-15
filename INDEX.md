@@ -1,7 +1,7 @@
 # 색인
 
 build.py 가 만든 파일입니다. 직접 고치지 마세요.
-문서 34건, 분류 8개. 한 줄에 문서 하나이며, 자세한 내용은 연결된 md 파일에 있습니다.
+문서 35건, 분류 8개. 한 줄에 문서 하나이며, 자세한 내용은 연결된 md 파일에 있습니다.
 
 ## 개발 도구 (6)
 
@@ -37,8 +37,12 @@ build.py 가 만든 파일입니다. 직접 고치지 마세요.
   - 태그: Gemini 4, Gemini 4 Pro, Gemini 4 Argon, Gemini 4 Carbon, gemini carbon, Gemini 3.8 Flash, 구글, Google, 아레나, LMArena, three.js, 모델 가격
   - 링크: [Gemini 4 Argon 발표 글](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-argon/) · [Gemini 4 Carbon 발표 글](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-carbon/) · [Gemini 4 Carbon 일반 공개 글](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-carbon-now-available/) · [Gemini 3.8 Flash 발표 글](https://blog.google/innovation-and-ai/models-and-research/gemini-models/3-8-flash-and-3-8-flash-cyber/)
 
-## 스킬·플러그인·MCP (10)
+## 스킬·플러그인·MCP (11)
 
+- [Modern Web Guidance — 코딩 에이전트에게 최신 웹 표준 사용법을 넣어 주는 Google Chrome 팀의 스킬](docs/modern-web-guidance.md) · 공개 2026-01-27 · 확인 2026-11-15 · 보관 2026-11-15
+  - 요약: 코딩 에이전트가 학습 데이터의 낡은 웹 코드 패턴 대신 최신 브라우저 기능(뷰 전환, 컨테이너 쿼리, 앵커 위치 지정, Popover 등)을 쓰도록, 기능별 안내문을 찾아 컨텍스트에 넣어 주는 스킬·CLI. Google Chrome 팀이 Edge·Firefox·MDN 팀과 함께 관리. Claude Code·Codex·Antigravity 등에 설치, Apache-2.0.
+  - 태그: Modern Web Guidance, modern-web-guidance, Google Chrome, 웹 베스트 프랙티스, 에이전트 스킬, Claude Code 플러그인, Codex, 프런트엔드, CSS, Baseline, 브라우저 호환성, 레거시 코드 현대화
+  - 링크: [GitHub (소스)](https://github.com/GoogleChrome/modern-web-guidance-src) · [GitHub (배포판 스킬)](https://github.com/GoogleChrome/modern-web-guidance) · [공식 문서](https://developer.chrome.com/docs/modern-web-guidance) · [평가 대시보드](https://googlechrome.github.io/modern-web-guidance-src/) · [npm](https://www.npmjs.com/package/modern-web-guidance)
 - [Diagram Design — 에이전트가 편집 디자인 수준의 다이어그램을 그리게 하는 스킬](docs/diagram-design.md) · 공개 2026-04-16 · 확인 2026-11-11 · 보관 2026-11-11
   - 요약: 말로 설명하면 에이전트가 HTML+SVG 파일 하나로 다이어그램을 그려 주는 Agent Skill. 45가지 유형을 지원하고, 내 사이트의 색과 글꼴을 뽑아 브랜드에 맞춘다. MIT 라이선스.
   - 태그: 다이어그램, 에이전트 스킬, SVG, Claude Code, Codex, Mermaid 대안, 시각화, 아키텍처 도식
