@@ -51,6 +51,14 @@ svg.lucide { width: 1.125rem; height: 1.125rem; flex: none; }
 .cat:hover { background: var(--chip); }
 .cat[aria-current="true"] { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
 .cat .n { font-size: .8125rem; color: var(--sub); font-variant-numeric: tabular-nums; }
+.date-filters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .375rem; padding: 0 .375rem; }
+.date-filter { min-width: 0; padding: .375rem .5rem; border: 1px solid var(--line); border-radius: .5rem; background: var(--panel); text-align: left; font-size: .8125rem; }
+.date-filter:hover { border-color: var(--accent); }
+.date-filter[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.date-filter .n { float: right; color: var(--sub); font-variant-numeric: tabular-nums; }
+.date-picker { display: grid; gap: .25rem; margin: .5rem .5rem 0; color: var(--sub); font-size: .75rem; }
+.date-picker input { width: 100%; min-width: 0; padding: .4rem .5rem; border: 1px solid var(--line); border-radius: .5rem; background: var(--bg); color: var(--text); font: inherit; font-size: .875rem; }
+.date-picker input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 .tags { display: flex; flex-wrap: wrap; gap: .375rem; padding: 0 .5rem; }
 .tag {
   display: inline-flex; align-items: center; padding: .125rem .625rem; border: 1px solid transparent;
@@ -70,12 +78,16 @@ button.tag:hover { color: var(--text); }
 .card {
   display: flex; flex-direction: column; overflow: hidden; background: var(--panel);
   border: 1px solid var(--line); border-radius: .75rem; box-shadow: var(--shadow);
-  color: inherit; text-decoration: none; transition: border-color .15s, transform .15s;
+  color: inherit; transition: border-color .15s, transform .15s;
 }
 .card:hover { border-color: var(--accent); transform: translateY(-2px); }
-.card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.card:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+.card-media { display: block; }
 .thumb { aspect-ratio: 16 / 9; width: 100%; object-fit: cover; background: var(--chip); border-bottom: 1px solid var(--line); }
 .card-body { display: flex; flex-direction: column; gap: .5rem; padding: 1rem 1.125rem 1.125rem; flex: 1; }
+.card-heading { display: flex; align-items: flex-start; gap: .5rem; }
+.card-title { min-width: 0; flex: 1; color: inherit; text-decoration: none; }
+.card-title:hover { color: var(--accent); }
 .card h3 { margin: 0; font-size: 1.0625rem; line-height: 1.45; }
 .card p { margin: 0; color: var(--sub); font-size: .9375rem; line-height: 1.6;
   display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
@@ -83,6 +95,14 @@ button.tag:hover { color: var(--text); }
   font-size: .8125rem; color: var(--sub); }
 .meta .kinds { display: inline-flex; gap: .375rem; margin-left: auto; }
 .meta .kinds svg { width: 1rem; height: 1rem; }
+.favorite-btn { display: inline-flex; align-items: center; justify-content: center; gap: .375rem; flex: none; min-width: 2.25rem; min-height: 2.25rem; padding: .375rem; border: 1px solid var(--line); border-radius: .5rem; background: var(--panel); color: var(--sub); }
+.favorite-btn:hover { border-color: var(--accent); color: var(--accent); }
+.favorite-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.favorite-btn[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+.favorite-btn[aria-pressed="true"] svg { fill: currentColor; }
+.favorite-btn svg { width: 1.125rem; height: 1.125rem; }
+.favorite-btn span { font-size: .875rem; }
+.doc-actions { display: flex; align-items: center; gap: .5rem; }
 .empty { padding: 3rem 1rem; text-align: center; color: var(--sub); border: 1px dashed var(--line); border-radius: .75rem; }
 
 .back { display: inline-flex; align-items: center; gap: .375rem; margin-bottom: 1.25rem; padding: .375rem .75rem .375rem .5rem;
@@ -142,6 +162,13 @@ button.tag:hover { color: var(--text); }
     </label>
     <h2>분류</h2>
     <nav id="cats" aria-label="분류"></nav>
+    <h2>보관일</h2>
+    <nav id="dates" class="date-filters" aria-label="보관일 기준 보기"></nav>
+    <label class="date-picker" for="datePicker">날짜 직접 선택
+      <input id="datePicker" type="date">
+    </label>
+    <h2>좋아요</h2>
+    <nav id="liked" aria-label="좋아요한 자료 보기"></nav>
     <h2>태그</h2>
     <div id="tags" class="tags"></div>
     <p id="stamp" class="stamp"></p>
@@ -157,13 +184,51 @@ button.tag:hover { color: var(--text); }
 (() => {
   const archive = window.ARCHIVE || { docs: [], generated: "" };
   const docs = archive.docs;
-  const state = { cat: "", tag: "", q: "" };
+  const state = { cat: "", tag: "", q: "", dateMode: "", dateExact: "", favoritesOnly: false };
+  const favoriteKey = "tech-achieve:favorites";
+  let favoriteIds = new Set();
+  try {
+    const saved = JSON.parse(localStorage.getItem(favoriteKey) || "[]");
+    if (Array.isArray(saved)) favoriteIds = new Set(saved.filter((id) => docs.some((d) => d.id === id)));
+  } catch {}
   let canDelete = false;
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const safeUrl = (u) => (/^https?:\/\//i.test(u) ? u : "#");
   const assetUrl = (u) => (/^(https?:)?\/\/|^data:/i.test(u) ? u : "docs/" + u);
   const icons = () => lucide.createIcons();
+
+  function kstDate(date = new Date()) {
+    const parts = Object.fromEntries(new Intl.DateTimeFormat("en-US", {
+      timeZone: "Asia/Seoul", year: "numeric", month: "2-digit", day: "2-digit",
+    }).formatToParts(date).map((part) => [part.type, part.value]));
+    return parts.year + "-" + parts.month + "-" + parts.day;
+  }
+  function shiftDate(iso, offset) {
+    const [year, month, day] = iso.split("-").map(Number);
+    return new Date(Date.UTC(year, month - 1, day + offset)).toISOString().slice(0, 10);
+  }
+  function dateRange(mode) {
+    const today = kstDate();
+    if (mode === "today") return { start: today, end: today };
+    if (mode === "yesterday") { const yesterday = shiftDate(today, -1); return { start: yesterday, end: yesterday }; }
+    if (mode === "week") return { start: shiftDate(today, -6), end: today };
+    return null;
+  }
+  function dateMatches(d, mode = state.dateMode, exact = state.dateExact) {
+    if (exact) return d.date === exact;
+    const range = dateRange(mode);
+    return !range || (d.date >= range.start && d.date <= range.end);
+  }
+  function dateModeTitle() {
+    if (state.dateExact) return "보관일 " + state.dateExact;
+    return ({ all: "날짜순", today: "오늘 보관", yesterday: "어제 보관", week: "최근 7일 보관" })[state.dateMode] || "";
+  }
+  function dateHeading(day) {
+    if (day === kstDate()) return day + " · 오늘";
+    if (day === shiftDate(kstDate(), -1)) return day + " · 어제";
+    return day || "날짜 미기록";
+  }
 
   // 링크 종류를 주소와 이름으로 가려 아이콘을 고른다
   function linkKind(l) {
@@ -181,9 +246,11 @@ button.tag:hover { color: var(--text); }
   function matches(d) {
     if (state.cat && d.category !== state.cat) return false;
     if (state.tag && !d.tags.includes(state.tag)) return false;
+    if (state.favoritesOnly && !favoriteIds.has(d.id)) return false;
+    if (!dateMatches(d)) return false;
     const terms = state.q.toLowerCase().split(/\s+/).filter(Boolean);
     if (!terms.length) return true;
-    const hay = [d.title, d.summary, d.category, d.released, d.tags.join(" "), d.links.map((l) => l.label + " " + l.url).join(" "), d.body].join("\n").toLowerCase();
+    const hay = [d.title, d.summary, d.category, d.date, d.checked, d.released, d.tags.join(" "), d.links.map((l) => l.label + " " + l.url).join(" "), d.body].join("\n").toLowerCase();
     return terms.every((t) => hay.includes(t));
   }
 
@@ -194,6 +261,16 @@ button.tag:hover { color: var(--text); }
     $("cats").innerHTML =
       `<button class="cat" data-cat="" aria-current="${state.cat === ""}"><span>전체</span><span class="n">${docs.length}</span></button>` +
       cats.map((c) => `<button class="cat" data-cat="${esc(c)}" aria-current="${state.cat === c}"><span>${esc(c)}</span><span class="n">${counts.get(c)}</span></button>`).join("");
+    const dateModes = [["", "분류별"], ["all", "날짜순"], ["today", "오늘"], ["yesterday", "어제"], ["week", "최근 7일"]];
+    $("dates").innerHTML = dateModes.map(([mode, label]) => {
+      const count = docs.filter((d) => dateMatches(d, mode, "")).length;
+      const active = state.dateMode === mode && !state.dateExact;
+      return '<button class="date-filter" type="button" data-date-mode="' + mode + '" aria-pressed="' + active + '">' +
+        label + '<span class="n">' + count + '</span></button>';
+    }).join("");
+    $("datePicker").value = state.dateExact;
+    $("liked").innerHTML = '<button class="cat" type="button" data-favorites aria-pressed="' + state.favoritesOnly + '">' +
+      '<span>좋아요한 자료</span><span class="n">' + favoriteIds.size + '</span></button>';
     const tagCounts = new Map();
     docs.filter((d) => !state.cat || d.category === state.cat).forEach((d) => d.tags.forEach((t) => tagCounts.set(t, (tagCounts.get(t) || 0) + 1)));
     const tags = [...tagCounts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "ko")).slice(0, 40);
@@ -203,30 +280,59 @@ button.tag:hover { color: var(--text); }
     $("stamp").textContent = archive.generated ? `색인 갱신 ${archive.generated}` : "";
   }
 
+  function updateFavoriteButton(button, id) {
+    const liked = favoriteIds.has(id);
+    button.setAttribute("aria-pressed", String(liked));
+    button.setAttribute("aria-label", liked ? "좋아요 취소" : "좋아요");
+    button.dataset.tip = liked ? "좋아요 취소" : "좋아요";
+  }
+  function toggleFavorite(id) {
+    if (favoriteIds.has(id)) favoriteIds.delete(id); else favoriteIds.add(id);
+    try { localStorage.setItem(favoriteKey, JSON.stringify([...favoriteIds])); } catch {}
+    renderSide();
+    if (state.favoritesOnly && !favoriteIds.has(id)) return renderList();
+    document.querySelectorAll("[data-favorite]").forEach((button) => {
+      if (button.dataset.favorite === id) updateFavoriteButton(button, id);
+    });
+    icons();
+  }
+
   function card(d) {
     const kinds = [...new Set(d.links.map((l) => linkKind(l).icon))];
-    return `<a class="card" href="#/doc/${encodeURIComponent(d.id)}">
-      ${d.cover ? `<img class="thumb" src="${esc(assetUrl(d.cover))}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ""}
-      <div class="card-body">
-        <h3>${esc(d.title)}</h3>
-        <p>${esc(d.summary)}</p>
-        <div class="meta">
-          <span>${d.released ? "공개 " + esc(d.released) : "공개 시기 미확인"}</span>
-          <span>확인 ${esc(d.checked)}</span>
-          ${d.tags.slice(0, 2).map((t) => `<span class="tag">${esc(t)}</span>`).join("")}
-          ${kinds.length ? `<span class="kinds" aria-label="바로가기 링크 ${d.links.length}개">${kinds.map((k) => `<i data-lucide="${k}"></i>`).join("")}</span>` : ""}
-        </div>
-      </div></a>`;
+    const href = "#/doc/" + encodeURIComponent(d.id);
+    const liked = favoriteIds.has(d.id);
+    const cover = d.cover ? '<a class="card-media" href="' + href + '"><img class="thumb" src="' + esc(assetUrl(d.cover)) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></a>' : "";
+    return '<article class="card">' + cover +
+      '<div class="card-body">' +
+        '<div class="card-heading"><a class="card-title" href="' + href + '"><h3>' + esc(d.title) + '</h3></a>' +
+        '<button class="favorite-btn" type="button" data-favorite="' + esc(d.id) + '" aria-label="' + (liked ? "좋아요 취소" : "좋아요") + '" aria-pressed="' + liked + '" data-tip="' + (liked ? "좋아요 취소" : "좋아요") + '"><i data-lucide="heart"></i></button></div>' +
+        '<p>' + esc(d.summary) + '</p>' +
+        '<div class="meta">' +
+          '<span>' + (d.released ? "공개 " + esc(d.released) : "공개 시기 미확인") + '</span>' +
+          '<span>확인 ' + esc(d.checked) + '</span>' +
+          '<span>보관 ' + esc(d.date) + '</span>' +
+          d.tags.slice(0, 2).map((t) => '<span class="tag">' + esc(t) + '</span>').join("") +
+          (kinds.length ? '<span class="kinds" aria-label="바로가기 링크 ' + d.links.length + '개">' + kinds.map((k) => '<i data-lucide="' + k + '"></i>').join("") + '</span>' : "") +
+        '</div>' +
+      '</div></article>';
   }
 
   function renderList() {
-    const list = docs.filter(matches);
-    const title = state.cat || "전체";
+    let list = docs.filter(matches);
+    const dateView = Boolean(state.dateMode || state.dateExact || state.favoritesOnly);
+    if (dateView) list = list.slice().sort((a, b) => (b.date || "").localeCompare(a.date || "") || (b.checked || "").localeCompare(a.checked || ""));
+    const title = state.favoritesOnly ? "좋아요한 자료" : state.cat || dateModeTitle() || "전체";
     let html = `<div class="head"><h1>${esc(title)}</h1><span class="n">${list.length}건${state.tag ? ` · 태그 ${esc(state.tag)}` : ""}${state.q ? ` · 검색 "${esc(state.q)}"` : ""}</span></div>`;
     if (!docs.length) {
       html += `<div class="empty">아직 문서가 없습니다. 글이나 캡처를 AI에게 주고 정리해 달라고 하면 여기에 쌓입니다.</div>`;
     } else if (!list.length) {
-      html += `<div class="empty">조건에 맞는 문서가 없습니다.</div>`;
+      html += '<div class="empty">' + (state.favoritesOnly ? "아직 좋아요한 자료가 없습니다. 카드의 하트 버튼으로 저장하세요." : "조건에 맞는 문서가 없습니다.") + '</div>';
+    } else if (dateView) {
+      const groups = new Map();
+      list.forEach((d) => groups.set(d.date || "", [...(groups.get(d.date || "") || []), d]));
+      for (const [day, entries] of groups) {
+        html += '<h2 class="group">' + esc(dateHeading(day)) + '</h2><div class="grid">' + entries.map(card).join("") + '</div>';
+      }
     } else if (state.cat) {
       html += `<div class="grid">${list.map(card).join("")}</div>`;
     } else {
@@ -253,7 +359,10 @@ button.tag:hover { color: var(--text); }
     $("main").innerHTML = `<article class="doc">
       <div class="doc-top">
         <a class="back" href="#/"><i data-lucide="arrow-left"></i>목록</a>
-        ${canDelete ? `<button class="icon-btn" id="del" type="button" aria-label="삭제" data-tip="삭제"><i data-lucide="trash-2"></i></button>` : ""}
+        <div class="doc-actions">
+          <button class="favorite-btn" type="button" data-favorite="${esc(d.id)}" aria-label="${favoriteIds.has(d.id) ? "좋아요 취소" : "좋아요"}" aria-pressed="${favoriteIds.has(d.id)}" data-tip="${favoriteIds.has(d.id) ? "좋아요 취소" : "좋아요"}"><i data-lucide="heart"></i><span>좋아요</span></button>
+          ${canDelete ? `<button class="icon-btn" id="del" type="button" aria-label="삭제" data-tip="삭제"><i data-lucide="trash-2"></i></button>` : ""}
+        </div>
       </div>
       <div id="notice"></div>
       <header class="doc-head">
@@ -314,6 +423,8 @@ button.tag:hover { color: var(--text); }
         const out = await res.json().catch(() => ({}));
         if (!res.ok || !out.ok) throw new Error(out.error || "서버가 요청을 처리하지 못했습니다");
         docs.splice(docs.indexOf(d), 1);
+        favoriteIds.delete(d.id);
+        try { localStorage.setItem(favoriteKey, JSON.stringify([...favoriteIds])); } catch {}
         location.hash = "#/";
       } catch (err) {
         btn.disabled = false; set(false);
@@ -354,6 +465,25 @@ button.tag:hover { color: var(--text); }
   $("cats").addEventListener("click", (e) => {
     const b = e.target.closest("[data-cat]"); if (!b) return;
     state.cat = b.dataset.cat; state.tag = ""; toList();
+  });
+  $("dates").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-date-mode]"); if (!b) return;
+    state.dateMode = b.dataset.dateMode; state.dateExact = ""; state.cat = ""; state.tag = ""; toList();
+  });
+  $("datePicker").addEventListener("change", (e) => {
+    state.dateExact = e.target.value; state.dateMode = ""; state.cat = ""; state.tag = ""; toList();
+  });
+  $("liked").addEventListener("click", (e) => {
+    if (!e.target.closest("[data-favorites]")) return;
+    state.favoritesOnly = !state.favoritesOnly;
+    if (state.favoritesOnly) { state.cat = ""; state.tag = ""; state.dateMode = ""; state.dateExact = ""; }
+    toList();
+  });
+  $("main").addEventListener("click", (e) => {
+    const button = e.target.closest?.("[data-favorite]");
+    if (!button) return;
+    e.preventDefault();
+    toggleFavorite(button.dataset.favorite);
   });
   $("tags").addEventListener("click", (e) => {
     const b = e.target.closest("[data-tag]"); if (!b) return;
