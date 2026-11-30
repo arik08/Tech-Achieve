@@ -1,7 +1,7 @@
 # 색인
 
 build.py 가 만든 파일입니다. 직접 고치지 마세요.
-문서 35건, 분류 8개. 한 줄에 문서 하나이며, 자세한 내용은 연결된 md 파일에 있습니다.
+문서 36건, 분류 8개. 한 줄에 문서 하나이며, 자세한 내용은 연결된 md 파일에 있습니다.
 
 ## 개발 도구 (6)
 
@@ -137,8 +137,12 @@ build.py 가 만든 파일입니다. 직접 고치지 마세요.
   - 태그: LLM-Wiki, Retrieval as Reasoning, 추론으로서의 검색, RAG, 에이전트 검색, 위키, 양방향 링크, Error Book, 오답 노트, 멀티홉 질의응답, GraphRAG, LightRAG, HippoRAG, 텐센트
   - 링크: [논문 (arXiv)](https://arxiv.org/abs/2605.25480) · [논문 HTML 판](https://arxiv.org/html/2605.25480) · [논문 PDF](https://arxiv.org/pdf/2605.25480)
 
-## 프롬프트·컨텍스트 (5)
+## 프롬프트·컨텍스트 (6)
 
+- [포테토의 프롬프트 팁 — 크게 상상하고 경험적으로 확인하기](docs/poteto-prompt-tips.md) · 공개 2026-11-29 · 확인 2026-12-01 · 보관 2026-12-01
+  - 요약: X의 lauren(@poteto)이 올린 두 가지 코딩 프롬프트 팁. 크게 도전적인 목표를 요청하고, 경험적 근거와 검증을 요구하되 결과는 측정과 확인으로 판단하라는 제안이다. 게시물 자체에는 효과를 비교한 실험 자료가 없다.
+  - 태그: 프롬프트, 코딩 에이전트, 경험적 검증, empirical, 속성 기반 테스트, 불변 조건, 포테토, lauren
+  - 링크: [포테토의 첫 게시물 (X 미러)](https://twiscan.com/en/x/poteto/2126754224843473374) · [포테토의 게시물 타임라인](https://potibo.dev/en/updates) · [X 프로필](https://x.com/poteto)
 - [Say who owns the code — Claude Fable 5.2에게 "이 코드는 네 것"이라고 알려 주면 중복 코드를 더 정리한다](docs/fable-5-2-code-ownership-prompt.md) · 공개 2026-11-09 · 확인 2026-11-11 · 보관 2026-11-11
   - 요약: Anthropic 공식 프롬프트 안내의 한 대목. Claude Fable 5.2는 프롬프트가 코드의 주인을 누구라고 하느냐에 따라 행동이 달라져서, 코드베이스가 모델 자신의 것이라고 한 문장 적어 주면 중복 코드를 합치는 비율이 10% 미만에서 절반쯤으로 오른다. 대신 토큰을 더 쓰고 시키지 않은 변경도 늘어난다.
   - 태그: 프롬프트, Claude Fable 5.2, Anthropic, 코드 소유권, 코드베이스 소유, 중복 코드 정리, 리팩터링, 시스템 프롬프트, 코딩 에이전트, Say who owns the code
