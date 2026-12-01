@@ -164,13 +164,13 @@ button.tag:hover { color: var(--text); }
       <i data-lucide="search"></i>
       <input id="q" type="search" placeholder="제목·내용·태그 검색" aria-label="검색" autocomplete="off">
     </label>
-    <h2>분류</h2>
-    <nav id="cats" aria-label="분류"></nav>
-    <h2>보관일</h2>
+    <h2>정렬·날짜</h2>
     <nav id="dates" class="date-filters" aria-label="보관일 기준 보기"></nav>
     <label class="date-picker" for="datePicker">날짜 직접 선택
       <input id="datePicker" type="date">
     </label>
+    <h2>분류</h2>
+    <nav id="cats" aria-label="분류"></nav>
     <h2>좋아요</h2>
     <nav id="liked" aria-label="좋아요한 자료 보기"></nav>
     <h2>태그</h2>
@@ -188,7 +188,7 @@ button.tag:hover { color: var(--text); }
 (() => {
   const archive = window.ARCHIVE || { docs: [], generated: "" };
   const docs = archive.docs;
-  const state = { cat: "", tag: "", q: "", dateMode: "", dateExact: "", favoritesOnly: false };
+  const state = { cat: "", tag: "", q: "", dateMode: "all", dateExact: "", favoritesOnly: false };
   const favoriteKey = "tech-achieve:favorites";
   let favoriteIds = new Set();
   try {
@@ -265,7 +265,7 @@ button.tag:hover { color: var(--text); }
     $("cats").innerHTML =
       `<button class="cat" data-cat="" aria-current="${state.cat === ""}"><span>전체</span><span class="n">${docs.length}</span></button>` +
       cats.map((c) => `<button class="cat" data-cat="${esc(c)}" aria-current="${state.cat === c}"><span>${esc(c)}</span><span class="n">${counts.get(c)}</span></button>`).join("");
-    const dateModes = [["", "분류별"], ["all", "날짜순"], ["today", "오늘"], ["yesterday", "어제"], ["week", "최근 7일"]];
+    const dateModes = [["all", "날짜순"], ["", "분류별"], ["today", "오늘"], ["yesterday", "어제"], ["week", "최근 7일"]];
     $("dates").innerHTML = dateModes.map(([mode, label]) => {
       const count = docs.filter((d) => dateMatches(d, mode, "")).length;
       const active = state.dateMode === mode && !state.dateExact;
@@ -493,7 +493,7 @@ button.tag:hover { color: var(--text); }
   $("liked").addEventListener("click", (e) => {
     if (!e.target.closest("[data-favorites]")) return;
     state.favoritesOnly = !state.favoritesOnly;
-    if (state.favoritesOnly) { state.cat = ""; state.tag = ""; state.dateMode = ""; state.dateExact = ""; }
+    if (state.favoritesOnly) { state.cat = ""; state.tag = ""; state.dateMode = "all"; state.dateExact = ""; }
     toList();
   });
   $("main").addEventListener("click", (e) => {
