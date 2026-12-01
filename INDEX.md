@@ -1,10 +1,18 @@
 # 색인
 
 build.py 가 만든 파일입니다. 직접 고치지 마세요.
-문서 36건, 분류 8개. 한 줄에 문서 하나이며, 자세한 내용은 연결된 md 파일에 있습니다.
+문서 42건, 분류 8개. 한 줄에 문서 하나이며, 자세한 내용은 연결된 md 파일에 있습니다.
 
-## 개발 도구 (6)
+## 개발 도구 (8)
 
+- [Oracle Always Free VM — 개인 서버와 Mac mini 비교 읽기](docs/oracle-always-free-vm.md) · 공개 시기 미확인 · 확인 2026-12-01 · 보관 2026-12-02
+  - 요약: Oracle Cloud의 상시 무료 컴퓨팅 자원과 개인용 Mac mini를 비교한 Threads 게시물의 맥락을 정리한다. 무료 쿼터는 매력적이지만 데이터센터 VM의 자원·가용성·운영 부담은 집에서 쓰는 컴퓨터와 다르다.
+  - 태그: Oracle Cloud, OCI, Always Free, 무료 VM, Ampere A1, Mac mini, ARM, 셀프 호스팅
+  - 링크: [Oracle Always Free 자원](https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm) · [Oracle Always Free compute 세부사항](https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Compute.htm) · [Apple Mac mini 사양](https://www.apple.com/mac-mini/specs/)
+- [AI 애니메이션용 GitHub 도구 15개 — 그리기부터 렌더링까지](docs/animation-toolbox-github.md) · 공개 시기 미확인 · 확인 2026-11-29 · 보관 2026-12-02
+  - 요약: 애니메이션 제작 과정을 그리기·종이 장면·모션 스타일·렌더링·후처리·3D로 나눠 볼 수 있는 오픈소스 저장소 모음이다. 15개를 한꺼번에 설치하기보다 막힌 제작 단계 하나에 맞춰 골라 쓰는 안내다.
+  - 태그: 애니메이션, 모션 디자인, 영상 제작, GitHub, Remotion, HyperFrames, Lottie, ComfyUI, Blender MCP
+  - 링크: [원 게시물 미러](https://www.nitter.gq/woodxbt) · [anidoodle](https://github.com/alexgreensh/anidoodle) · [papercraft](https://github.com/xikhar/papercraft) · [Excalidraw](https://github.com/excalidraw/excalidraw) · [mg-styles-15](https://github.com/Vincentwei1021/mg-styles-15) · [Lottie Web](https://github.com/airbnb/lottie-web) · [rembg](https://github.com/danielgatis/rembg) · [Real-ESRGAN](https://github.com/xinntao/Real-ESRGAN) · [unslop](https://github.com/heydamir/unslop) · [Hallmark](https://github.com/Nutlope/hallmark) · [Open Design](https://github.com/nexu-io/open-design) · [ComfyUI](https://github.com/Comfy-Org/ComfyUI) · [Three.js](https://github.com/mrdoob/three.js) · [MCP for Blender](https://github.com/ahujasid/mcp-for-blender) · [HyperFrames](https://github.com/heygen-com/HyperFrames) · [Remotion](https://github.com/remotion-dev/remotion)
 - [Astryx — Meta가 8년간 내부에서 쓰던 디자인 시스템을 공개한 것 (사람과 에이전트가 같은 도구로 UI 제작)](docs/astryx.md) · 공개 2026-06 · 확인 2026-11-08 · 보관 2026-11-11
   - 요약: Meta가 사내에서 8년간 키운 디자인 시스템을 오픈소스로 낸 것. 접근성을 갖춘 React 컴포넌트 150개 이상, 테마, 다크 모드, 템플릿, CLI를 한 묶음으로 준다. CLI와 문서를 사람과 AI 에이전트가 똑같이 쓰도록 설계했다. MIT 라이선스, 현재 베타.
   - 태그: 디자인 시스템, Meta, 메타, React, StyleX, UI 컴포넌트, 테마, 다크 모드, CLI, 에이전트용 UI, 프런트엔드, astryx
@@ -37,8 +45,12 @@ build.py 가 만든 파일입니다. 직접 고치지 마세요.
   - 태그: Gemini 4, Gemini 4 Pro, Gemini 4 Argon, Gemini 4 Carbon, gemini carbon, Gemini 3.8 Flash, 구글, Google, 아레나, LMArena, three.js, 모델 가격
   - 링크: [Gemini 4 Argon 발표 글](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-argon/) · [Gemini 4 Carbon 발표 글](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-carbon/) · [Gemini 4 Carbon 일반 공개 글](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-carbon-now-available/) · [Gemini 3.8 Flash 발표 글](https://blog.google/innovation-and-ai/models-and-research/gemini-models/3-8-flash-and-3-8-flash-cyber/)
 
-## 스킬·플러그인·MCP (11)
+## 스킬·플러그인·MCP (12)
 
+- [canvas-design — 콘셉트에서 포스터를 설계하는 Anthropic 스킬](docs/canvas-design.md) · 공개 시기 미확인 · 확인 2026-11-24 · 보관 2026-12-02
+  - 요약: Anthropic의 공개 스킬로, 먼저 시각 철학을 문장으로 정하고 형태·공간·색·구성을 통해 정적인 그림이나 포스터로 표현한다. 매번 비슷한 중앙 제목과 흐릿한 배경이 나오는 문제를 콘셉트 단계부터 줄이려는 접근이다.
+  - 태그: canvas-design, 캔버스 디자인, 포스터, 이미지 생성, Anthropic, 디자인 철학, Claude
+  - 링크: [GitHub 저장소](https://github.com/anthropics/skills) · [canvas-design 안내](https://github.com/anthropics/skills/blob/main/skills/canvas-design/SKILL.md) · [라이선스](https://github.com/anthropics/skills/blob/main/LICENSE.txt)
 - [Modern Web Guidance — 코딩 에이전트에게 최신 웹 표준 사용법을 넣어 주는 Google Chrome 팀의 스킬](docs/modern-web-guidance.md) · 공개 2026-01-27 · 확인 2026-11-15 · 보관 2026-11-15
   - 요약: 코딩 에이전트가 학습 데이터의 낡은 웹 코드 패턴 대신 최신 브라우저 기능(뷰 전환, 컨테이너 쿼리, 앵커 위치 지정, Popover 등)을 쓰도록, 기능별 안내문을 찾아 컨텍스트에 넣어 주는 스킬·CLI. Google Chrome 팀이 Edge·Firefox·MDN 팀과 함께 관리. Claude Code·Codex·Antigravity 등에 설치, Apache-2.0.
   - 태그: Modern Web Guidance, modern-web-guidance, Google Chrome, 웹 베스트 프랙티스, 에이전트 스킬, Claude Code 플러그인, Codex, 프런트엔드, CSS, Baseline, 브라우저 호환성, 레거시 코드 현대화
@@ -84,8 +96,12 @@ build.py 가 만든 파일입니다. 직접 고치지 마세요.
   - 태그: insane-design, design.md, 디자인 시스템 추출, 디자인 토큰, CSS, Tailwind, Claude Code 플러그인, GPTaku, 바이브 디자인
   - 링크: [GitHub](https://github.com/fivetaku/insane-design) · [갤러리 데모](https://fivetaku.github.io/insane-design/) · [플러그인 마켓플레이스(gptaku_plugins)](https://github.com/fivetaku/gptaku_plugins)
 
-## 업계 동향 (2)
+## 업계 동향 (3)
 
+- [AI 시대 제약·바이오 직무 융합 — 2040 시나리오와 근거](docs/ai-pharma-job-convergence.md) · 공개 시기 미확인 · 확인 2026-12-01 · 보관 2026-12-02
+  - 요약: 캡처의 2040년 제약·바이오 직무 융합 표는 AI가 기능 간 경계를 바꿀 수 있다는 가정 시나리오다. 별도 공식 직무 분류나 인력 감축 전망으로 혼동하지 않도록 정부의 현재 기술·역할 분석과 구분한다.
+  - 태그: 제약, 바이오, 생명과학, AI 직무, 직무 융합, 인력 전환, 2040 시나리오
+  - 링크: [Skills England 생명과학 직무·기술 분석](https://www.gov.uk/government/publications/skills-england-annual-skills-report-and-sectoral-skills-needs-assessments-2026/sector-skills-needs-assessment-life-sciences) · [UK Life Sciences Sector Plan](https://www.gov.uk/government/publications/life-sciences-sector-plan) · [McKinsey Agentic AI in life sciences 분석](https://www.mckinsey.com/industries/life-sciences/our-insights/agentic-ai-is-catalyzing-three-key-shifts-in-life-sciences)
 - [샘 알트만 YC 강연 (2026) — "석 달 걸리던 일을 코딩 에이전트가 7분에"](docs/sam-altman-startup-school-2026.md) · 공개 2026-07-28 · 확인 2026-11-03 · 보관 2026-11-11
   - 요약: OpenAI CEO 샘 알트만이 YC Startup School 2026에서 한 대담. 예전 YC 회사가 석 달 걸려 만들던 것을 코딩 에이전트가 7분쯤에 만든다, 경력 연차보다 도구를 다루는 유창함·안목·주체성이 중요해진다, 최상위 사용자의 토큰 사용량이 6년 반 사이 월 10만에서 수천억으로 늘었다는 내용.
   - 태그: 샘 알트만, Sam Altman, OpenAI, Y Combinator, YC, Startup School 2026, 코딩 에이전트, 토큰 사용량, 안목, 주체성, 창업
@@ -95,8 +111,12 @@ build.py 가 만든 파일입니다. 직접 고치지 마세요.
   - 태그: GitHub 트렌딩, 오픈소스, 에이전트, 디자인 스킬, thinkrail, DeepTutor, ECC, postiz, cindy, impeccable, superpowers, openbot, hallmark, ai-design-skills
   - 링크: [GitHub 트렌딩 (오늘 기준 목록)](https://github.com/trending)
 
-## 에이전트·하네스 (8)
+## 에이전트·하네스 (9)
 
+- [CLI-Anything — 데스크톱 소프트웨어를 에이전트용 CLI로 연결](docs/cli-anything.md) · 공개 시기 미확인 · 확인 2026-12-01 · 보관 2026-12-02
+  - 요약: HKUDS의 오픈소스 프로젝트로, 소프트웨어별 CLI 하네스를 만들고 CLI-Hub에서 발견·설치·사용하게 한다. 데스크톱 앱까지 명령으로 다루려는 접근이지만 대상 앱 설치와 소프트웨어별 검증은 여전히 필요하다.
+  - 태그: CLI-Anything, CLI-Hub, AI 에이전트, 에이전트 네이티브, Blender, GIMP, HKUDS
+  - 링크: [GitHub 저장소](https://github.com/HKUDS/CLI-Anything) · [CLI-Hub](https://clianything.cc/) · [첫 공개 릴리스](https://github.com/HKUDS/CLI-Anything/releases/tag/v0.2.0)
 - [DeepSeek Harness (dsh) — 모든 부품이 플러그인인 DeepSeek의 오픈소스 에이전트 하네스](docs/deepseek-harness.md) · 공개 2026-08-13 · 확인 2026-11-11 · 보관 2026-11-11
   - 요약: DeepSeek가 MIT로 공개한 에이전트 하네스. 모델 연결, 도구, 세션 기록, 에이전트 루프까지 전부 플러그인이라 설정만으로 갈아 끼울 수 있다. 데스크톱 앱(macOS·Windows)과 `npx @deepseek-ai/dsh web`으로 쓰며, 아직 개발자 미리보기 단계다.
   - 태그: DeepSeek Harness, 딥시크 하네스, dsh, DeepSeek, 딥시크, 에이전트 하네스, 코딩 에이전트, Cordis, 플러그인, Everything is a Plugin, 데스크톱 앱, Web UI, 서브에이전트, MCP, ACP, Python SDK, 오픈소스
@@ -130,8 +150,12 @@ build.py 가 만든 파일입니다. 직접 고치지 마세요.
   - 태그: deep-research, 딥 리서치, Open Deep Research, dzhng, 심층 조사, 보고서 자동 작성, 웹 검색, Firecrawl, 오픈소스 에이전트, TypeScript, 재귀 탐색
   - 링크: [GitHub](https://github.com/dzhng/deep-research) · [Python 구현(커뮤니티)](https://github.com/Finance-LLMs/deep-research-python)
 
-## 연구·논문 (1)
+## 연구·논문 (2)
 
+- [State of AI Report 2026 — 연구·산업·정책·안전 연례 보고서](docs/state-of-ai-report-2026.md) · 공개 2026-10-08 · 확인 2026-12-01 · 보관 2026-12-02
+  - 요약: Nathan Benaich와 Air Street Capital이 낸 244장 분량의 AI 연례 보고서다. 한 랩에서 측정한 모델 R&D 업무의 26%가 Claude 주도로 분류됐다는 수치는 인간 감독이 있는 내부 지표로, AI 연구 전반의 자동화율로 확대 해석할 수 없다.
+  - 태그: State of AI Report, Air Street Capital, Nathan Benaich, AI 연구, AI 산업, AI 정책, AI 안전
+  - 링크: [공식 보고서 및 탐색 페이지](https://www.stateof.ai/) · [원본 PDF](https://stateofai-pdfs.airstreet.workers.dev/State-of-AI-Report-2026.pdf) · [Anthropic R&D 데이터 설명](https://www.stateof.ai/2026-explore/data/research) · [연례 보고서 모음](https://press.airstreet.com/s/stateofai)
 - [Retrieval as Reasoning (LLM-Wiki) — 문서를 위키로 엮어 에이전트가 돌아다니며 찾게 하는 검색 논문](docs/retrieval-as-reasoning-llm-wiki.md) · 공개 2026-05-25 · 확인 2026-08-07 · 보관 2026-11-11
   - 요약: 문서를 조각내 임베딩으로 한 번 찾아오는 RAG 대신, 문서를 양방향 링크가 달린 위키 페이지로 미리 엮어 두고 에이전트가 검색·읽기·링크 따라가기 도구로 스스로 돌아다니며 근거를 모으게 하는 방법. 위키의 오류를 스스로 찾아 고치는 Error Book도 함께 제안한다. 텐센트 위챗 연구진의 arXiv 논문.
   - 태그: LLM-Wiki, Retrieval as Reasoning, 추론으로서의 검색, RAG, 에이전트 검색, 위키, 양방향 링크, Error Book, 오답 노트, 멀티홉 질의응답, GraphRAG, LightRAG, HippoRAG, 텐센트
