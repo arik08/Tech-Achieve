@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="80" y1="35" x2="1110" y2="700" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#17243d"/>
+      <stop offset="1" stop-color="#0d1423"/>
+    </linearGradient>
+    <linearGradient id="sheet" x1="394" y1="122" x2="815" y2="568" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#edf3ff"/>
+      <stop offset="1" stop-color="#c8d8f5"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="455" y1="195" x2="777" y2="503" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#7da7ff"/>
+      <stop offset="1" stop-color="#3569d8"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientTransform="matrix(0 388 -480 0 600 275)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#3669c8" stop-opacity=".46"/>
+      <stop offset="1" stop-color="#16233a" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.5" fill="#9bbaff" fill-opacity=".44"/>
+    </pattern>
+  </defs>
+  <path fill="url(#bg)" d="M0 0h1200v675H0z"/>
+  <path fill="url(#glow)" d="M0 0h1200v675H0z"/>
+  <path fill="url(#dots)" d="M0 0h1200v675H0z" opacity=".42"/>
+  <circle cx="1010" cy="120" r="210" stroke="#82a8ff" stroke-opacity=".15" stroke-width="2"/>
+  <circle cx="1010" cy="120" r="150" stroke="#82a8ff" stroke-opacity=".12"/>
+  <circle cx="1010" cy="120" r="90" stroke="#82a8ff" stroke-opacity=".1"/>
+  <path d="M90 528h245M864 535h250M145 145h112" stroke="#91aff0" stroke-opacity=".28" stroke-linecap="round" stroke-width="2"/>
+  <path d="M112 558h152M925 565h160" stroke="#91aff0" stroke-opacity=".17" stroke-linecap="round" stroke-width="2"/>
+  <rect x="401" y="122" width="390" height="438" rx="22" fill="#08101f" fill-opacity=".42" transform="rotate(-8 401 122)"/>
+  <rect x="430" y="117" width="390" height="438" rx="22" fill="#7497d9" fill-opacity=".32" transform="rotate(7 430 117)"/>
+  <rect x="394" y="116" width="412" height="444" rx="22" fill="url(#sheet)"/>
+  <rect x="424" y="147" width="352" height="226" rx="14" fill="url(#blue)"/>
+  <path d="M452 324c59-58 103-79 148-56 36 19 53 14 89-30 27-33 53-50 87-53" stroke="#eaf1ff" stroke-opacity=".88" stroke-linecap="round" stroke-width="8"/>
+  <circle cx="485" cy="224" r="20" fill="#d8e6ff" fill-opacity=".88"/>
+  <circle cx="714" cy="202" r="8" fill="#f1f5ff"/>
+  <rect x="424" y="397" width="196" height="13" rx="6.5" fill="#36527f" fill-opacity=".82"/>
+  <rect x="424" y="423" width="294" height="9" rx="4.5" fill="#7184a5" fill-opacity=".58"/>
+  <rect x="424" y="444" width="266" height="9" rx="4.5" fill="#7184a5" fill-opacity=".43"/>
+  <rect x="424" y="483" width="102" height="32" rx="16" fill="#d9e5fb"/>
+  <circle cx="448" cy="499" r="5" fill="#3569d8"/>
+  <path d="M464 499h42" stroke="#5d78a6" stroke-linecap="round" stroke-width="5"/>
+  <circle cx="939" cy="404" r="7" fill="#9bbaff" fill-opacity=".8"/>
+  <circle cx="968" cy="404" r="7" fill="#9bbaff" fill-opacity=".48"/>
+  <circle cx="997" cy="404" r="7" fill="#9bbaff" fill-opacity=".27"/>
+</svg>

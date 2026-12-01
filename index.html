@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI 기술 보관함</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
 <style>
 :root {
   --bg: #f6f7f9; --panel: #ffffff; --line: #e2e5ea; --text: #1c2026; --sub: #5b6470;
@@ -304,7 +305,10 @@ button.tag:hover { color: var(--text); }
     const kinds = [...new Set(d.links.map((l) => linkKind(l).icon))];
     const href = "#/doc/" + encodeURIComponent(d.id);
     const liked = favoriteIds.has(d.id);
-    const cover = d.cover ? '<a class="card-media" href="' + href + '"><img class="thumb" src="' + esc(assetUrl(d.cover)) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></a>' : "";
+    const defaultCover = assetUrl("img/default-cover.svg");
+    const coverSrc = d.cover ? assetUrl(d.cover) : defaultCover;
+    const fallback = d.cover ? ' data-fallback="' + esc(defaultCover) + '"' : "";
+    const cover = '<a class="card-media" href="' + href + '"><img class="thumb" src="' + esc(coverSrc) + '"' + fallback + ' alt="" loading="lazy" referrerpolicy="no-referrer"></a>';
     return '<article class="card">' + cover +
       '<div class="card-body">' +
         '<div class="card-heading"><a class="card-title" href="' + href + '"><h3>' + esc(d.title) + '</h3></a>' +
@@ -346,6 +350,16 @@ button.tag:hover { color: var(--text); }
       });
     }
     $("main").innerHTML = html;
+    $("main").querySelectorAll(".thumb").forEach((img) => {
+      img.addEventListener("error", () => {
+        if (img.dataset.fallback) {
+          img.src = img.dataset.fallback;
+          delete img.dataset.fallback;
+        } else {
+          img.closest(".card-media")?.remove();
+        }
+      });
+    });
     document.title = "AI 기술 보관함";
     icons();
   }
