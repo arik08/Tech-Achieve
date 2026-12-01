@@ -5,7 +5,7 @@ tags: [애니메이션, 모션 디자인, 영상 제작, GitHub, Remotion, Hyper
 date: 2026-12-02
 checked: 2026-11-29
 summary: 애니메이션 제작 과정을 그리기·종이 장면·모션 스타일·렌더링·후처리·3D로 나눠 볼 수 있는 오픈소스 저장소 모음이다. 15개를 한꺼번에 설치하기보다 막힌 제작 단계 하나에 맞춰 골라 쓰는 안내다.
-cover: img/animation-toolbox-github/cover.svg
+cover: img/animation-toolbox-github/anidoodle-lesson.jpg
 links:
   - 원 게시물 미러 | https://www.nitter.gq/woodxbt
   - anidoodle | https://github.com/alexgreensh/anidoodle

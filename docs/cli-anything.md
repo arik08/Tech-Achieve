@@ -5,7 +5,7 @@ tags: [CLI-Anything, CLI-Hub, AI 에이전트, 에이전트 네이티브, Blende
 date: 2026-12-02
 checked: 2026-12-01
 summary: HKUDS의 오픈소스 프로젝트로, 소프트웨어별 CLI 하네스를 만들고 CLI-Hub에서 발견·설치·사용하게 한다. 데스크톱 앱까지 명령으로 다루려는 접근이지만 대상 앱 설치와 소프트웨어별 검증은 여전히 필요하다.
-cover: img/cli-anything/cover.svg
+cover: img/cli-anything/project-teaser.png
 links:
   - GitHub 저장소 | https://github.com/HKUDS/CLI-Anything
   - CLI-Hub | https://clianything.cc/

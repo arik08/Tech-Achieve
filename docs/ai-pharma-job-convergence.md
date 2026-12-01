@@ -5,7 +5,7 @@ tags: [제약, 바이오, 생명과학, AI 직무, 직무 융합, 인력 전환,
 date: 2026-12-02
 checked: 2026-12-01
 summary: 캡처의 2040년 제약·바이오 직무 융합 표는 AI가 기능 간 경계를 바꿀 수 있다는 가정 시나리오다. 별도 공식 직무 분류나 인력 감축 전망으로 혼동하지 않도록 정부의 현재 기술·역할 분석과 구분한다.
-cover: img/ai-pharma-job-convergence/cover.svg
+cover: img/ai-pharma-job-convergence/life-sciences-ai-section.jpg
 links:
   - Skills England 생명과학 직무·기술 분석 | https://www.gov.uk/government/publications/skills-england-annual-skills-report-and-sectoral-skills-needs-assessments-2026/sector-skills-needs-assessment-life-sciences
   - UK Life Sciences Sector Plan | https://www.gov.uk/government/publications/life-sciences-sector-plan

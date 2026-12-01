@@ -5,10 +5,11 @@ tags: [Oracle Cloud, OCI, Always Free, 무료 VM, Ampere A1, Mac mini, ARM, 셀�
 date: 2026-12-02
 checked: 2026-12-01
 summary: Oracle Cloud의 상시 무료 컴퓨팅 자원과 개인용 Mac mini를 비교한 Threads 게시물의 맥락을 정리한다. 무료 쿼터는 매력적이지만 데이터센터 VM의 자원·가용성·운영 부담은 집에서 쓰는 컴퓨터와 다르다.
-cover: img/oracle-always-free-vm/cover.svg
+cover: img/oracle-always-free-vm/oci-ampere-a1.png
 links:
   - Oracle Always Free 자원 | https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm
   - Oracle Always Free compute 세부사항 | https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Compute.htm
+  - OCI Ampere A1 인스턴스 화면 | https://docs.oracle.com/ja/learn/oci_graalvm_ampere_a1/index.html
   - Apple Mac mini 사양 | https://www.apple.com/mac-mini/specs/
 ---
 

@@ -5,7 +5,7 @@ tags: [canvas-design, 캔버스 디자인, 포스터, 이미지 생성, Anthropi
 date: 2026-12-02
 checked: 2026-11-24
 summary: Anthropic의 공개 스킬로, 먼저 시각 철학을 문장으로 정하고 형태·공간·색·구성을 통해 정적인 그림이나 포스터로 표현한다. 매번 비슷한 중앙 제목과 흐릿한 배경이 나오는 문제를 콘셉트 단계부터 줄이려는 접근이다.
-cover: img/canvas-design/cover.svg
+cover: img/canvas-design/github-preview.png
 links:
   - GitHub 저장소 | https://github.com/anthropics/skills
   - canvas-design 안내 | https://github.com/anthropics/skills/blob/main/skills/canvas-design/SKILL.md

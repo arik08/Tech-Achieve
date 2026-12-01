@@ -8,7 +8,7 @@ build.py 가 만든 파일입니다. 직접 고치지 마세요.
 - [Oracle Always Free VM — 개인 서버와 Mac mini 비교 읽기](docs/oracle-always-free-vm.md) · 공개 시기 미확인 · 확인 2026-12-01 · 보관 2026-12-02
   - 요약: Oracle Cloud의 상시 무료 컴퓨팅 자원과 개인용 Mac mini를 비교한 Threads 게시물의 맥락을 정리한다. 무료 쿼터는 매력적이지만 데이터센터 VM의 자원·가용성·운영 부담은 집에서 쓰는 컴퓨터와 다르다.
   - 태그: Oracle Cloud, OCI, Always Free, 무료 VM, Ampere A1, Mac mini, ARM, 셀프 호스팅
-  - 링크: [Oracle Always Free 자원](https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm) · [Oracle Always Free compute 세부사항](https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Compute.htm) · [Apple Mac mini 사양](https://www.apple.com/mac-mini/specs/)
+  - 링크: [Oracle Always Free 자원](https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm) · [Oracle Always Free compute 세부사항](https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Compute.htm) · [OCI Ampere A1 인스턴스 화면](https://docs.oracle.com/ja/learn/oci_graalvm_ampere_a1/index.html) · [Apple Mac mini 사양](https://www.apple.com/mac-mini/specs/)
 - [AI 애니메이션용 GitHub 도구 15개 — 그리기부터 렌더링까지](docs/animation-toolbox-github.md) · 공개 시기 미확인 · 확인 2026-11-29 · 보관 2026-12-02
   - 요약: 애니메이션 제작 과정을 그리기·종이 장면·모션 스타일·렌더링·후처리·3D로 나눠 볼 수 있는 오픈소스 저장소 모음이다. 15개를 한꺼번에 설치하기보다 막힌 제작 단계 하나에 맞춰 골라 쓰는 안내다.
   - 태그: 애니메이션, 모션 디자인, 영상 제작, GitHub, Remotion, HyperFrames, Lottie, ComfyUI, Blender MCP
