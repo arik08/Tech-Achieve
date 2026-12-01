@@ -212,21 +212,12 @@ button.tag:hover { color: var(--text); }
     const [year, month, day] = iso.split("-").map(Number);
     return new Date(Date.UTC(year, month - 1, day + offset)).toISOString().slice(0, 10);
   }
-  function dateRange(mode) {
-    const today = kstDate();
-    if (mode === "today") return { start: today, end: today };
-    if (mode === "yesterday") { const yesterday = shiftDate(today, -1); return { start: yesterday, end: yesterday }; }
-    if (mode === "week") return { start: shiftDate(today, -6), end: today };
-    return null;
-  }
-  function dateMatches(d, mode = state.dateMode, exact = state.dateExact) {
-    if (exact) return d.date === exact;
-    const range = dateRange(mode);
-    return !range || (d.date >= range.start && d.date <= range.end);
+  function dateMatches(d, exact = state.dateExact) {
+    return !exact || d.date === exact;
   }
   function dateModeTitle() {
     if (state.dateExact) return "보관일 " + state.dateExact;
-    return ({ all: "날짜순", today: "오늘 보관", yesterday: "어제 보관", week: "최근 7일 보관" })[state.dateMode] || "";
+    return state.dateMode === "all" ? "날짜순" : "";
   }
   function dateHeading(day) {
     if (day === kstDate()) return day + " · 오늘";
@@ -265,9 +256,9 @@ button.tag:hover { color: var(--text); }
     $("cats").innerHTML =
       `<button class="cat" data-cat="" aria-current="${state.cat === ""}"><span>전체</span><span class="n">${docs.length}</span></button>` +
       cats.map((c) => `<button class="cat" data-cat="${esc(c)}" aria-current="${state.cat === c}"><span>${esc(c)}</span><span class="n">${counts.get(c)}</span></button>`).join("");
-    const dateModes = [["all", "날짜순"], ["", "분류별"], ["today", "오늘"], ["yesterday", "어제"], ["week", "최근 7일"]];
+    const dateModes = [["all", "날짜순"], ["", "분류별"]];
     $("dates").innerHTML = dateModes.map(([mode, label]) => {
-      const count = docs.filter((d) => dateMatches(d, mode, "")).length;
+      const count = docs.filter((d) => dateMatches(d, "")).length;
       const active = state.dateMode === mode && !state.dateExact;
       return '<button class="date-filter" type="button" data-date-mode="' + mode + '" aria-pressed="' + active + '">' +
         label + '<span class="n">' + count + '</span></button>';

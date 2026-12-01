@@ -6,6 +6,7 @@ date: 2026-12-02
 released: 2026-10-08
 checked: 2026-12-01
 summary: Nathan Benaich와 Air Street Capital이 낸 244장 분량의 AI 연례 보고서다. 한 랩에서 측정한 모델 R&D 업무의 26%가 Claude 주도로 분류됐다는 수치는 인간 감독이 있는 내부 지표로, AI 연구 전반의 자동화율로 확대 해석할 수 없다.
+cover: img/state-of-ai-report-2026/cover.svg
 links:
   - 공식 보고서 및 탐색 페이지 | https://www.stateof.ai/
   - 원본 PDF | https://stateofai-pdfs.airstreet.workers.dev/State-of-AI-Report-2026.pdf
