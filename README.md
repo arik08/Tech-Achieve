@@ -14,7 +14,7 @@
 
 ## 문서를 넣는 법
 
-Claude Code 같은 코딩 에이전트를 이 폴더에서 열고 주소, 복사한 글, 캡처, 한 문장 중 아무거나 주면 됩니다. 에이전트가 따르는 절차와 문서 형식은 [CLAUDE.md](CLAUDE.md)에 있습니다.
+Claude Code 같은 코딩 에이전트를 이 폴더에서 열고 주소, 복사한 글, 캡처, 한 문장 중 아무거나 주면 됩니다. 문서 형식과 작업 절차는 [CLAUDE.md](CLAUDE.md), 재사용 가능한 아카이브 스킬과 실제 이미지 선택 기준은 [Tech-Achieve 스킬](skills/tech-achieve-archive/SKILL.md)에 있습니다.
 
 문서마다 다음을 적습니다.
 
