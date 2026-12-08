@@ -86,4 +86,3 @@ curl https://api.cohere.com/v2/audio/transcriptions \
 - [CohereLabs 2B 모델 카드](https://huggingface.co/CohereLabs/cohere-transcribe-2.0), [Nano 모델 카드](https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano) — 구조, 언어, 가중치 라이선스.
 - [Hugging Face 데모](https://huggingface.co/spaces/CohereLabs/cohere-transcribe-2.0) — 브라우저에서 체험하는 공식 Space.
 - 대표 이미지는 Cohere 공식 발표에서 가져왔습니다. (출처 링크 상단 참조)
-
