@@ -1,7 +1,7 @@
 # 색인
 
 build.py 가 만든 파일입니다. 직접 고치지 마세요.
-문서 50건, 분류 8개. 한 줄에 문서 하나이며, 자세한 내용은 연결된 md 파일에 있습니다.
+문서 51건, 분류 8개. 한 줄에 문서 하나이며, 자세한 내용은 연결된 md 파일에 있습니다.
 
 ## 개발 도구 (10)
 
@@ -46,8 +46,12 @@ build.py 가 만든 파일입니다. 직접 고치지 마세요.
   - 태그: MarkItDown, 마크잇다운, Markdown 변환, 문서 변환, PDF, 워드, 엑셀, 파워포인트, RAG 전처리, Microsoft, Python, MCP, opendataloader-pdf
   - 링크: [GitHub](https://github.com/microsoft/markitdown) · [PyPI](https://pypi.org/project/markitdown/) · [MCP 서버 패키지](https://github.com/microsoft/markitdown/tree/main/packages/markitdown-mcp)
 
-## 모델 (2)
+## 모델 (3)
 
+- [Cohere Transcribe 2 — 한국어 등 14개 언어를 받아쓰는 오픈 웨이트 모델](docs/cohere-transcribe-2.md) · 공개 2026-12-07 · 확인 2026-12-08 · 보관 2026-12-08
+  - 요약: Cohere의 2B·450M 음성 인식 모델이다. 한국어를 포함한 14개 언어를 지원하며, 자동 언어 감지·단어별 시각·원문형 또는 정리형 전사를 제공한다. 가중치는 Apache 2.0으로 공개됐다.
+  - 태그: Cohere, Transcribe 2, 음성 인식, ASR, 받아쓰기, 음성 전사, 타임스탬프, 다국어, 한국어
+  - 링크: [Cohere 발표](https://cohere.com/blog/transcribe-2) · [API 변경 기록](https://docs.cohere.com/changelog/transcribe-2) · [API 문서](https://docs.cohere.com/v2/docs/transcribe) · [2B 모델 카드](https://huggingface.co/CohereLabs/cohere-transcribe-2.0) · [Nano 모델 카드](https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano) · [체험 데모](https://huggingface.co/spaces/CohereLabs/cohere-transcribe-2.0) · [기술 보고서](https://cohere.com/research/papers/cohere-transcribe-2-0-robust-speech-recognition-with-timestamps-2026-12-07)
 - [Seedance 1.0 Pro — 텍스트나 이미지로 시작하는 ByteDance 영상 모델](docs/seedance-1-pro.md) · 공개 2025-05-28 · 확인 2026-12-06 · 보관 2026-12-08
   - 요약: ByteDance Seed의 영상 생성 모델이다. 텍스트나 입력 이미지에서 영상을 만들고, 여러 장면을 연결하는 기능을 제공한다고 BytePlus가 안내한다.
   - 태그: Seedance, Seedance 1.0 Pro, ByteDance, BytePlus, 영상 생성, 텍스트 투 비디오, 이미지 투 비디오, 멀티샷
