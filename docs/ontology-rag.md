@@ -1,11 +1,12 @@
 ---
-title: Ontology-RAG — LLM 색인 호출 없이 온톨로지로 멀티홉 문서를 잇는 연구
+title: Ontology-RAG — 색인 때 LLM을 부르지 않고 문서 사이 연결을 찾는 연구
 category: 연구·논문
 tags: [Ontology-RAG, RAG, 멀티홉 검색, 온톨로지, VirtualSet, Entitir, 검색 증강 생성, 출처 추적, arXiv]
 date: 2026-12-08
 released: 2026-12-03
 checked: 2026-12-06
-summary: 문서별 주체와 문장 출현 정보를 온톨로지 관계로 묶어 여러 문서에 걸친 질의를 찾는 RAG 연구다. 저자는 색인 단계의 LLM 호출 없이 동작하는 Light·Heavy 검색 모드를 제안하고, 벤치마크 수치는 논문 자체의 실험 결과로 제시한다.
+summary: 문서와 주체 사이의 관계를 온톨로지로 묶어 여러 문서에 걸친 질문에 답하는 RAG 연구다. 저자는 색인 단계의 LLM 호출 없이 동작하는 두 검색 방식을 제안하고, 논문에서 자체 벤치마크 결과를 보고한다.
+cover: img/ontology-rag/figure-1.svg
 origin: https://arxiv.org/abs/2612.05414
 links:
   - 논문 (arXiv) | https://arxiv.org/abs/2612.05414
@@ -14,16 +15,28 @@ links:
 
 ## 한눈에 보기
 
-Qunhui Zhang의 *Ontology-RAG: Zero-LLM-Index Subject-Document Ontologies and Receiver-Typed VirtualSet Traversal for Multi-Hop Reasoning*는 여러 문서에 흩어진 관계를 따라야 하는 질문을 위한 검색 구조를 제안한다. 논문은 raw repository에서 주체·문서 관계를 온톨로지로 만들고, 쿼리 시 관계를 따라 후보를 확장한 뒤 근거를 포함해 재정렬한다.
+Qunhui Zhang의 논문은 여러 문서에 흩어진 관계를 따라 답을 찾아야 하는 질문을 다룹니다. 문서와 그 안의 주체를 미리 연결해 두고, 질문이 들어오면 이 관계를 따라 관련 문서를 찾는 방식입니다.
 
-arXiv 첫 제출일은 2026-12-03이다. 캡처는 2026-12-06이며 논문과 코드 링크는 2026-12-08 확인했다.
+논문은 2026-12-03 arXiv에 처음 올라왔습니다. 캡처는 2026-12-06 자료이며 논문과 보충 자료는 2026-12-08 확인했습니다.
+
+![Ontology-RAG 논문의 전체 검색 구조 (Figure 1)](img/ontology-rag/figure-1.svg)
+
+출처: Qunhui Zhang, [arXiv:2612.05414](https://arxiv.org/html/2612.05414#S3.F1), Figure 1.
 
 ## 핵심 내용
 
-- **색인 시 LLM 호출을 없애는 설계:** 논문은 12개 정의로 된 subject-document 온톨로지를 구성하고 문장 범위의 `SubjectMention` 관계를 저장한다. 저자 주장에 따르면 네 데이터셋 변환에 오프라인 LLM 호출은 없다.
-- **Light Mode:** 한 고정 검색 표현으로 쿼리 주제와 관련 문서·주체 관계를 확장하고, 벡터·텍스트 신호와 출처를 사용해 후보를 다시 순위화한다. 논문은 질의 단계 LLM 호출도 0인 모드로 설명한다.
-- **Heavy Mode:** 에이전트가 형식이 정해진 VirtualSet 쿼리를 여러 차례 실행해 연결을 따라간다. 논문은 실행 전 제약을 점검하고 스키마 오류를 수정하는 흐름을 설명한다.
-- **저자 보고 결과:** MuSiQue, 2WikiMultiHopQA, HotpotQA에서 정답 근거 사슬의 완전 연결률을 각각 88.1%, 69.1%, 88.9%로 제시한다. 별도 3,000개 Wikipedia 질의 평가에서 Light Mode Recall@5는 86.48%, 2,255개 MultiHop-RAG 뉴스 질의에서는 Hits@4 78.45%라고 보고한다.
+### 색인할 때 LLM을 호출하지 않습니다
+
+논문은 문서에서 주체와 문장 위치를 뽑아 12개 정의로 된 온톨로지에 연결합니다. 이 과정에서 오프라인 LLM 호출을 쓰지 않는다고 보고합니다.
+
+### Light와 Heavy, 두 방식으로 문서를 찾습니다
+
+- **Light Mode:** 하나의 고정된 검색 절차로 문서·주체 관계를 따라갑니다. 저자는 색인과 질의에서 모두 LLM 호출을 쓰지 않는 방식이라고 설명합니다.
+- **Heavy Mode:** 에이전트가 여러 차례 VirtualSet 질의를 실행해 연결을 따라갑니다. Light보다 더 많은 검색 단계를 사용합니다.
+
+### 논문에서 보고한 결과
+
+MuSiQue, 2WikiMultiHopQA, HotpotQA에서 정답 근거 사슬이 모두 연결된 비율은 각각 88.1%, 69.1%, 88.9%였습니다. 별도의 평가에서 Light Mode는 3,000개 Wikipedia 질문에 Recall@5 86.48%, 2,255개 MultiHop-RAG 뉴스 질문에 Hits@4 78.45%를 기록했다고 논문은 보고합니다.
 
 ## 써 보려면
 
@@ -40,4 +53,5 @@ arXiv 논문과 보충 자료에서 데이터, 실행 스크립트, 검증기를
 
 - [arXiv 초록](https://arxiv.org/abs/2612.05414) — 저자, 공개일, 초록과 논문 버전.
 - [논문 HTML](https://arxiv.org/html/2612.05414) — 방법, 평가 데이터와 결과표.
-- 논문은 보충 자료와 재현 스크립트를 언급하지만, 확인 가능한 공개 코드 저장소는 찾지 못했다.
+- [보충 자료](https://arxiv.org/src/2612.05414) — 논문에 딸린 추가 파일.
+- 논문은 재현 자료를 언급하지만, 확인한 저장소 링크는 열리지 않아 공개 코드 저장소를 찾지 못했습니다.

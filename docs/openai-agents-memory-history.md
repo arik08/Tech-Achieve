@@ -1,10 +1,11 @@
 ---
-title: OpenAI Agents API Memory·History — 세션을 넘어 기억과 대화를 조회하는 도구
+title: OpenAI Agents API의 Memory와 History — 다음 세션에서 메모와 대화 찾기
 category: 개발 도구
 tags: [OpenAI Agents API, Memory, History, 세션 기억, 대화 검색, 에이전트 API, 저장소, MCP와 에이전트]
 date: 2026-12-08
 checked: 2026-12-06
-summary: Agents API에 별도 memory와 history 도구를 연결해 에이전트가 세션 간 메모를 쓰고 이전 대화를 검색하도록 하는 API 기능이다. memory는 수정 가능한 텍스트 노트, history는 연결된 세션의 대화 기록을 각각 다룬다.
+summary: Agents API에 Memory와 History 저장소를 연결하면 에이전트가 이전 세션의 메모를 읽고 대화를 검색할 수 있다. Memory는 수정 가능한 텍스트 노트, History는 세션의 대화 기록을 맡는다.
+cover: img/openai-agents-memory-history/memory-history.png
 origin: https://developers.openai.com/api/docs/guides/agents-api/sessions/memory-and-history
 links:
   - Memory와 History 가이드 | https://developers.openai.com/api/docs/guides/agents-api/sessions/memory-and-history
@@ -14,18 +15,28 @@ links:
 
 ## 한눈에 보기
 
-Agents API의 `memory`와 `history`는 앱이 여러 세션에 걸쳐 에이전트 경험을 이어가도록 돕는 별도 도구다. `memory`에는 에이전트가 만든 메모를 경로와 revision이 있는 텍스트 노트로 저장한다. `history`는 연결된 세션의 대화를 검색하고 원문 메시지를 읽는다.
+OpenAI Agents API에는 세션을 넘어 메모와 대화를 이어 보는 `memory`와 `history` 도구가 있습니다. 공식 문서는 Memory를 수정할 수 있는 텍스트 노트, History를 연결된 세션의 대화 기록으로 구분합니다.
 
-캡처는 2026-12-06 자료다. 공식 문서는 2026-12-08 기준 확인했으며, 화면 속 “새 기능” 표현만으로 정확한 출시일은 확정할 수 없어 공개일을 따로 적지 않았다.
+캡처는 2026-12-06 자료입니다. 공식 가이드는 2026-12-08 확인했습니다. 정확한 공개일은 가이드에서 확인하지 못했습니다.
+
+![OpenAI Agents API 공식 Memory and history 안내 이미지](img/openai-agents-memory-history/memory-history.png)
+
+공유된 캡처에서 공식 안내 그림만 잘랐습니다. (2026-12-06)
 
 ## 핵심 내용
 
-| 도구 | 저장 대상 | 에이전트가 할 수 있는 일 |
+### Memory는 노트, History는 대화 기록입니다
+
+| 도구 | 저장하는 내용 | 에이전트가 할 수 있는 일 |
 |---|---|---|
 | `memory` | 경로·revision이 있는 수정 가능한 텍스트 노트 | 검색, 읽기, 생성, 갱신 |
 | `history` | 해당 store에 연결된 세션의 대화 | 과거 대화 검색, 원문 메시지 읽기 |
 
-앱은 두 저장소를 각각 만들고 ID를 에이전트나 세션에 연결한다. 한 도구만 쓸 수도 있고, memory는 재사용하면서 새 history store를 만들어 새 대화만 별도로 쌓을 수도 있다. 앱은 저장된 노트를 직접 관리하고, history store의 세션 목록과 도구가 가져온 결과도 조회할 수 있다.
+앱은 각 저장소를 만들고 ID를 에이전트나 세션에 연결합니다. 두 도구를 함께 쓸 수도 있고 하나만 고를 수도 있습니다. 예를 들어 이전 Memory 저장소는 이어 쓰면서 History는 새로 만들 수 있습니다.
+
+### 세션마다 저장소를 이어 붙입니다
+
+공식 가이드는 저장소를 만든 뒤 ID를 `agent.tools`에 지정하는 흐름을 안내합니다. 세션을 만들 때 도구 설정을 바꾸면 저장된 에이전트의 도구 목록을 통째로 덮어쓰므로, 유지할 도구를 모두 다시 적어야 합니다.
 
 ## 써 보려면
 

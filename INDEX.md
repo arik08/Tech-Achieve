@@ -5,12 +5,12 @@ build.py 가 만든 파일입니다. 직접 고치지 마세요.
 
 ## 개발 도구 (10)
 
-- [OpenAI Agents API Memory·History — 세션을 넘어 기억과 대화를 조회하는 도구](docs/openai-agents-memory-history.md) · 공개 시기 미확인 · 확인 2026-12-06 · 보관 2026-12-08
-  - 요약: Agents API에 별도 memory와 history 도구를 연결해 에이전트가 세션 간 메모를 쓰고 이전 대화를 검색하도록 하는 API 기능이다. memory는 수정 가능한 텍스트 노트, history는 연결된 세션의 대화 기록을 각각 다룬다.
+- [OpenAI Agents API의 Memory와 History — 다음 세션에서 메모와 대화 찾기](docs/openai-agents-memory-history.md) · 공개 시기 미확인 · 확인 2026-12-06 · 보관 2026-12-08
+  - 요약: Agents API에 Memory와 History 저장소를 연결하면 에이전트가 이전 세션의 메모를 읽고 대화를 검색할 수 있다. Memory는 수정 가능한 텍스트 노트, History는 세션의 대화 기록을 맡는다.
   - 태그: OpenAI Agents API, Memory, History, 세션 기억, 대화 검색, 에이전트 API, 저장소, MCP와 에이전트
   - 링크: [Memory와 History 가이드](https://developers.openai.com/api/docs/guides/agents-api/sessions/memory-and-history) · [세션 안내](https://developers.openai.com/api/docs/guides/agents-api/sessions) · [에이전트 설정](https://developers.openai.com/api/docs/guides/agents-api/configuration)
-- [Utopia — 시간과 근거를 보존하는 오픈소스 기업 지식 기반](docs/utopia-world-model.md) · 공개 2026-08-07 · 확인 2026-12-04 · 보관 2026-12-08
-  - 요약: 문서에서 읽은 사실을 온톨로지와 이중 시간 지식 그래프에 쌓아, 무엇이 언제 사실이었고 시스템이 언제 알았는지를 함께 추적하려는 기업 지식 기반이다. 에이전트는 MCP로 근거가 붙은 구조화 정보를 읽고, 기록 변경은 사람 검토를 거치도록 설계됐다.
+- [Utopia — 언제 바뀐 사실인지 근거와 함께 기록하는 기업 지식 그래프](docs/utopia-world-model.md) · 공개 2026-08-07 · 확인 2026-12-04 · 보관 2026-12-08
+  - 요약: 문서에서 읽은 사실이 언제 유효했는지, 시스템이 언제 알았는지를 나눠 기록하는 오픈소스 지식 그래프다. 에이전트는 MCP로 근거가 붙은 정보를 읽으며, 새 기록은 사람 검토를 거치게 할 수 있다.
   - 태그: Utopia, DeepLethe, 기업 지식, 월드 모델, 지식 그래프, 시점 데이터, GraphRAG, 온톨로지, 감사 추적
   - 링크: [GitHub 저장소](https://github.com/deeplethe/utopia) · [공식 철학·설계](https://utopia.bi/philosophy) · [사용 안내](https://github.com/deeplethe/utopia/tree/main/docs) · [MCP 안내](https://github.com/deeplethe/utopia)
 - [Oracle Always Free VM — 개인 서버와 Mac mini 비교 읽기](docs/oracle-always-free-vm.md) · 공개 시기 미확인 · 확인 2026-12-01 · 보관 2026-12-02
@@ -48,8 +48,8 @@ build.py 가 만든 파일입니다. 직접 고치지 마세요.
 
 ## 모델 (2)
 
-- [Seedance 1.0 Pro — ByteDance의 다중 샷 영상 생성 모델](docs/seedance-1-pro.md) · 공개 2025-05-28 · 확인 2026-12-06 · 보관 2026-12-08
-  - 요약: ByteDance Seed의 영상 생성 모델로 텍스트 또는 입력 이미지를 바탕으로 여러 컷이 이어지는 영상을 생성한다. 모델 소개 게시물의 튜토리얼 주장은 별도이며, 여기서는 BytePlus 공식 모델 자료에서 확인되는 범위만 정리한다.
+- [Seedance 1.0 Pro — 텍스트나 이미지로 시작하는 ByteDance 영상 모델](docs/seedance-1-pro.md) · 공개 2025-05-28 · 확인 2026-12-06 · 보관 2026-12-08
+  - 요약: ByteDance Seed의 영상 생성 모델이다. 텍스트나 입력 이미지에서 영상을 만들고, 여러 장면을 연결하는 기능을 제공한다고 BytePlus가 안내한다.
   - 태그: Seedance, Seedance 1.0 Pro, ByteDance, BytePlus, 영상 생성, 텍스트 투 비디오, 이미지 투 비디오, 멀티샷
   - 링크: [BytePlus 모델 출시 안내](https://docs.byteplus.com/en/docs/ModelArk/Model-Release-Announcements-2025) · [BytePlus 모델 개요](https://docs.byteplus.com/en/docs/ModelArk/seedance_1_pro) · [ByteDance Seed 공식 블로그](https://seed.bytedance.com/en/blog/sound-and-vision-all-in-one-take-the-official-release-of-seedance-1-5-pro)
 - [Gemini 4 (Argon·Carbon)와 Gemini 3.8 Flash — 캡처 속 "Gemini 4 Pro" 소문과 실제 출시 내용](docs/gemini-4-argon-carbon.md) · 공개 2026-10-13 · 확인 2026-11-03 · 보관 2026-11-11
@@ -59,12 +59,12 @@ build.py 가 만든 파일입니다. 직접 고치지 마세요.
 
 ## 스킬·플러그인·MCP (14)
 
-- [pixelcore — 코딩 에이전트가 조명과 레이어를 계산해 만드는 픽셀 아트](docs/pixelcore.md) · 공개 2026-12-04 · 확인 2026-12-07 · 보관 2026-12-08
-  - 요약: 외부 이미지 생성 모델이나 미리 만든 스프라이트 시트에 의존하지 않고, 코딩 에이전트가 범용 도형·재질·레이어·빛·움직임을 조합해 픽셀 아트 장면과 애니메이션을 만드는 스킬과 WebGL2 엔진이다.
+- [pixelcore — 코딩 에이전트가 조명과 레이어를 코드로 만드는 픽셀 아트](docs/pixelcore.md) · 공개 2026-12-04 · 확인 2026-12-07 · 보관 2026-12-08
+  - 요약: 코딩 에이전트가 범용 도형·재질·레이어·빛·움직임을 조합해 픽셀 아트 장면과 애니메이션을 만드는 스킬과 WebGL2 엔진이다. 저장소는 엔진 출력과 이미지 모델이 만든 예시를 구분해 공개한다.
   - 태그: pixelcore, 픽셀 아트, Agent Skill, WebGL2, 2D 게임, 애니메이션, Codex, Claude Code, 이미지 생성
   - 링크: [GitHub 저장소](https://github.com/xikhar/pixelcore) · [설치 안내](https://github.com/xikhar/pixelcore#install) · [변경 내역](https://github.com/xikhar/pixelcore/blob/main/CHANGELOG.md)
-- [osk-system — 대화 근거를 연결해 다음 작업에서 쓰는 로컬 에이전트 기억](docs/osk-system.md) · 공개 2026-05-25 · 확인 2026-12-04 · 보관 2026-12-08
-  - 요약: 에이전트 대화에서 재사용할 지식을 골라 출처 대화 차수와 연결된 Markdown 노드로 만들고, MCP로 다음 세션에서 다시 찾게 하는 개인용 기억 런타임이다. Obsidian은 선택 사항이며 저장소는 사용자가 통제하는 로컬 vault에 둔다.
+- [osk-system — 대화에서 근거가 남는 기억을 만들고 다음 세션에서 찾기](docs/osk-system.md) · 공개 2026-05-25 · 확인 2026-12-04 · 보관 2026-12-08
+  - 요약: 에이전트 대화에서 나중에도 쓸 내용을 골라 출처와 연결된 Markdown 노트로 저장하고, 다음 세션에서 MCP로 찾게 하는 로컬 기억 도구다. Obsidian은 선택 사항이며 노트는 사용자가 관리하는 vault에 남는다.
   - 태그: osk-system, 에이전트 메모리, 장기 기억, MCP, Obsidian, Markdown, Codex, Claude Code, 출처 추적, 지식 관리
   - 링크: [GitHub 저장소](https://github.com/lpaiu-cs/osk-system) · [설치 안내](https://github.com/lpaiu-cs/osk-system/blob/main/docs/INSTALL-AGENT.md) · [사용 시작하기](https://github.com/lpaiu-cs/osk-system/blob/main/docs/GETTING-STARTED.md) · [릴리스](https://github.com/lpaiu-cs/osk-system/releases)
 - [canvas-design — 콘셉트에서 포스터를 설계하는 Anthropic 스킬](docs/canvas-design.md) · 공개 시기 미확인 · 확인 2026-11-24 · 보관 2026-12-02
@@ -133,12 +133,12 @@ build.py 가 만든 파일입니다. 직접 고치지 마세요.
 
 ## 에이전트·하네스 (11)
 
-- [Game-Anything — 배울 내용을 코딩 에이전트와 플레이 가능한 게임으로 만들기](docs/game-anything.md) · 공개 2026-12-06 · 확인 2026-12-07 · 보관 2026-12-08
-  - 요약: 배울 개념을 설명하면 코딩 에이전트가 그 규칙을 실제 플레이에 넣은 브라우저 게임을 만드는 공개 프로젝트다. 게임 플레이에서 적용·피드백·재시도를 반복하고, 별도 API를 통해 AI 에이전트도 같은 게임 환경에서 연습할 수 있게 한다.
+- [Game-Anything — 배울 내용을 플레이할 수 있는 게임으로 만들기](docs/game-anything.md) · 공개 2026-12-06 · 확인 2026-12-07 · 보관 2026-12-08
+  - 요약: 배우고 싶은 개념을 설명하면 코딩 에이전트가 그 규칙을 넣은 브라우저 게임을 만든다. 사람은 직접 플레이하며 익히고, AI 에이전트는 같은 게임 환경에서 별도로 연습할 수 있다.
   - 태그: Game-Anything, HKUDS, 게임 기반 학습, 교육, 브라우저 게임, 코딩 에이전트, 게임 생성, 에이전트 학습
   - 링크: [GitHub 저장소](https://github.com/HKUDS/Game-Anything) · [공식 GameHub](https://agx.cool) · [빠른 시작](https://github.com/HKUDS/Game-Anything#quick-start) · [라이선스](https://github.com/HKUDS/Game-Anything/blob/main/LICENSE)
-- [Anthropic Knowledge Wiki — 반복 질의를 위한 출처 추적 Markdown 지식 위키](docs/anthropic-knowledge-wiki.md) · 공개 2026-08-03 · 확인 2026-12-02 · 보관 2026-12-08
-  - 요약: 원문 문서를 매번 다시 검색하는 대신, Claude Managed Agents가 출처와 문서 간 충돌을 보존하는 Markdown 위키를 한 번 만들고 반복 질의에 사용하게 하는 공식 예제다. Anthropic의 측정에서는 작은 모델을 위키와 함께 쓸 때 대형 모델의 원문 검색과 비슷한 점수에 더 낮은 질문당 비용을 보였다.
+- [Anthropic Knowledge Wiki — 문서를 위키로 만들어 반복 질문에 답하기](docs/anthropic-knowledge-wiki.md) · 공개 2026-08-03 · 확인 2026-12-02 · 보관 2026-12-08
+  - 요약: 매번 원문을 다시 검색하지 않도록 Claude Managed Agents가 문서를 출처가 붙은 Markdown 위키로 정리하는 공식 예제다. Anthropic의 기준 실험에서는 작은 모델이 위키를 읽어 대형 모델의 원문 검색과 비슷한 점수를 내면서 질문당 비용을 낮췄다.
   - 태그: Anthropic, Claude Managed Agents, Knowledge Wiki, LLM Wiki, 에이전트 메모리, 문서 검색, RAG, Markdown, 출처 추적
   - 링크: [공식 예제 저장소](https://github.com/anthropics/claude-quickstarts/tree/main/managed-agents/knowledge-wiki) · [에이전트 메모리 구성 요소](https://www.anthropic.com/research/components-of-agent-memory) · [Claude Managed Agents 문서](https://platform.claude.com/docs/en/agent-sdk/managed-agents/overview)
 - [CLI-Anything — 데스크톱 소프트웨어를 에이전트용 CLI로 연결](docs/cli-anything.md) · 공개 시기 미확인 · 확인 2026-12-01 · 보관 2026-12-02
@@ -180,8 +180,8 @@ build.py 가 만든 파일입니다. 직접 고치지 마세요.
 
 ## 연구·논문 (3)
 
-- [Ontology-RAG — LLM 색인 호출 없이 온톨로지로 멀티홉 문서를 잇는 연구](docs/ontology-rag.md) · 공개 2026-12-03 · 확인 2026-12-06 · 보관 2026-12-08
-  - 요약: 문서별 주체와 문장 출현 정보를 온톨로지 관계로 묶어 여러 문서에 걸친 질의를 찾는 RAG 연구다. 저자는 색인 단계의 LLM 호출 없이 동작하는 Light·Heavy 검색 모드를 제안하고, 벤치마크 수치는 논문 자체의 실험 결과로 제시한다.
+- [Ontology-RAG — 색인 때 LLM을 부르지 않고 문서 사이 연결을 찾는 연구](docs/ontology-rag.md) · 공개 2026-12-03 · 확인 2026-12-06 · 보관 2026-12-08
+  - 요약: 문서와 주체 사이의 관계를 온톨로지로 묶어 여러 문서에 걸친 질문에 답하는 RAG 연구다. 저자는 색인 단계의 LLM 호출 없이 동작하는 두 검색 방식을 제안하고, 논문에서 자체 벤치마크 결과를 보고한다.
   - 태그: Ontology-RAG, RAG, 멀티홉 검색, 온톨로지, VirtualSet, Entitir, 검색 증강 생성, 출처 추적, arXiv
   - 링크: [논문 (arXiv)](https://arxiv.org/abs/2612.05414) · [논문 HTML](https://arxiv.org/html/2612.05414)
 - [State of AI Report 2026 — 연구·산업·정책·안전 연례 보고서](docs/state-of-ai-report-2026.md) · 공개 2026-10-08 · 확인 2026-12-01 · 보관 2026-12-02

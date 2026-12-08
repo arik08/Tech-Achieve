@@ -1,11 +1,12 @@
 ---
-title: Seedance 1.0 Pro — ByteDance의 다중 샷 영상 생성 모델
+title: Seedance 1.0 Pro — 텍스트나 이미지로 시작하는 ByteDance 영상 모델
 category: 모델
 tags: [Seedance, Seedance 1.0 Pro, ByteDance, BytePlus, 영상 생성, 텍스트 투 비디오, 이미지 투 비디오, 멀티샷]
 date: 2026-12-08
 released: 2025-05-28
 checked: 2026-12-06
-summary: ByteDance Seed의 영상 생성 모델로 텍스트 또는 입력 이미지를 바탕으로 여러 컷이 이어지는 영상을 생성한다. 모델 소개 게시물의 튜토리얼 주장은 별도이며, 여기서는 BytePlus 공식 모델 자료에서 확인되는 범위만 정리한다.
+summary: ByteDance Seed의 영상 생성 모델이다. 텍스트나 입력 이미지에서 영상을 만들고, 여러 장면을 연결하는 기능을 제공한다고 BytePlus가 안내한다.
+cover: img/seedance-1-pro/seedance-frame.jpg
 origin: https://docs.byteplus.com/en/docs/ModelArk/Model-Release-Announcements-2025
 links:
   - BytePlus 모델 출시 안내 | https://docs.byteplus.com/en/docs/ModelArk/Model-Release-Announcements-2025
@@ -15,16 +16,25 @@ links:
 
 ## 한눈에 보기
 
-Seedance 1.0 Pro는 ByteDance Seed가 만든 영상 생성 모델이다. BytePlus ModelArk의 출시 목록은 `bytedance-seedance-1-0-pro` 모델과 2025-05-28 버전 표기를 기록하며, 멀티샷 서사 생성 기능을 강조한다.
+Seedance 1.0 Pro는 ByteDance Seed의 영상 생성 모델입니다. BytePlus ModelArk는 텍스트나 이미지를 입력으로 받고 여러 장면을 잇는 기능을 안내합니다.
 
-캡처는 2026-12-06 자료다. 캡처 속 게시물은 프롬프트와 첫 프레임 설정을 다루지만, 여러 장짜리 글의 전체 지침을 확인할 수 없어 그 내용을 공식 설명으로 옮기지 않았다. 모델 정보는 2026-12-08 공식 자료를 확인했다.
+BytePlus 출시 목록에는 모델 ID `bytedance-seedance-1-0-pro`와 `250528` 버전이 적혀 있습니다. 캡처는 2026-12-06 자료이고, 모델 정보는 2026-12-08 공식 자료를 확인했습니다.
+
+![Seedance 1.0 Pro로 만든 영상 예시의 한 프레임](img/seedance-1-pro/seedance-frame.jpg)
+
+공유된 캡처에서 영상 부분만 잘랐습니다. (2026-12-06)
 
 ## 핵심 내용
 
-- 공식 출시 안내의 모델 ID는 `bytedance-seedance-1-0-pro`이며 `250528` 버전으로 표기된다.
-- BytePlus 모델 자료는 텍스트 투 비디오와 이미지 투 비디오를 지원 기능으로 안내하고, 여러 샷을 연결한 장면 구성을 특징으로 설명한다.
-- 영상 생성 결과는 사용한 프롬프트·입력 이미지·서비스 설정에 영향을 받는다. 공개 캡처의 꽃 영상은 기능 시연 사례로 볼 수 있지만 결과 품질이나 특정 프롬프트의 재현을 보장하지 않는다.
-- ByteDance Seed는 후속 1.5 Pro 발표에서 1.0과 비교해 개선 방향을 설명한다. 1.0과 후속 모델의 음성·참조 이미지 기능을 혼동하지 않는다.
+### 텍스트나 첫 프레임으로 시작합니다
+
+공식 모델 자료는 텍스트 투 비디오와 이미지 투 비디오 입력을 안내합니다. 공유 캡처의 게시물은 글만 넣거나 첫 프레임에 설명을 더하는 두 시작 방법을 소개하지만, 나머지 튜토리얼 화면은 제공되지 않아 세부 설정은 확인하지 못했습니다.
+
+### 여러 장면을 이어 붙입니다
+
+BytePlus는 Seedance 1.0 Pro의 멀티샷 기능을 설명합니다. 캡처의 꽃밭 영상은 공유된 자료에서 가져온 예시 프레임이며, 품질이나 프롬프트 재현성을 보여 주는 독립 평가 결과는 아닙니다.
+
+Seedance 1.0 Pro와 후속 1.5 Pro는 서로 다른 버전입니다. 음성 생성 등 후속 모델의 기능을 1.0 Pro 기능으로 옮겨 적지 않았습니다.
 
 ## 써 보려면
 
@@ -41,3 +51,4 @@ Seedance 1.0 Pro는 ByteDance Seed가 만든 영상 생성 모델이다. BytePlu
 - [BytePlus 2025 모델 출시 안내](https://docs.byteplus.com/en/docs/ModelArk/Model-Release-Announcements-2025) — Seedance 1.0 Pro 모델 ID와 버전 표기.
 - [BytePlus Seedance 1.0 Pro 개요](https://docs.byteplus.com/en/docs/ModelArk/seedance_1_pro) — 제공 기능과 사용 안내.
 - [Seedance 1.5 Pro 공식 발표](https://seed.bytedance.com/en/blog/sound-and-vision-all-in-one-take-the-official-release-of-seedance-1-5-pro) — 1.0과 후속 모델의 차이를 설명하는 공식 비교.
+- 공유된 영상 캡처(2026-12-06) — Seedance 예시 영상의 한 프레임. 원문 게시물 주소는 캡처에 보이지 않음.
