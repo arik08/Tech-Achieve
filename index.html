@@ -336,8 +336,9 @@ body:has(.doc) { background: var(--panel); }
     const saved = JSON.parse(loadSetting("favorites") || "[]");
     if (Array.isArray(saved)) favoriteIds = new Set(saved.filter((id) => docs.some((d) => d.id === id)));
   } catch {}
-  // 서버 응답을 기다리는 동안에도 문서를 바로 표시한다. 파일로 열면 읽기 전용이다.
-  const canDelete = location.protocol.startsWith("http")
+  // serve.py가 허용한 로컬 주소에서만 삭제 API를 확인한다.
+  const isLocal = location.protocol === "http:" && ["localhost", "127.0.0.1"].includes(location.hostname);
+  const canDelete = isLocal
     ? fetch("api/ping").then((r) => r.ok && r.json()).then((j) => j?.ok === true).catch(() => false)
     : Promise.resolve(false);
   const $ = (id) => document.getElementById(id);
