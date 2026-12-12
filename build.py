@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import json
 import re
+import shutil
 import sys
 from datetime import date, datetime
 from pathlib import Path
@@ -248,10 +249,29 @@ def rebuild() -> list[dict]:
     return docs
 
 
+def publish_site() -> list[dict]:
+    """GitHub에서 문서만 지운 직후에도 현재 남은 자료만 내보낸다."""
+    docs = rebuild()
+    site = ROOT / "dist"
+    site.mkdir()
+    for name in ("index.html", "favicon.svg", "data.js", "INDEX.md", "README.md"):
+        shutil.copyfile(ROOT / name, site / name)
+    shutil.copytree(ROOT / "vendor", site / "vendor")
+    images = site / "docs" / "img"
+    images.mkdir(parents=True)
+    shutil.copyfile(DOCS / "img/default-cover.svg", images / "default-cover.svg")
+    for doc in docs:
+        shutil.copyfile(ROOT / doc["path"], site / doc["path"])
+        folder = DOCS / "img" / doc["id"]
+        if folder.is_dir():
+            shutil.copytree(folder, images / doc["id"])
+    return docs
+
+
 def main() -> int:
     sys.stdout.reconfigure(encoding="utf-8")
     try:
-        docs = rebuild()
+        docs = publish_site() if "--publish" in sys.argv else rebuild()
     except (ValueError, OSError) as error:
         print(error)
         return 1

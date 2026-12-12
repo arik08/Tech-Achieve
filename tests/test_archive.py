@@ -108,6 +108,24 @@ class ArchiveTests(unittest.TestCase):
                     build.rebuild()
                 self.assertEqual(self.ids(), {"one"})
 
+    def test_publish_uses_remaining_sources_before_cleanup(self):
+        self.add_doc("two")
+        build.rebuild()
+        for name in ("index.html", "favicon.svg", "README.md", "docs/img/default-cover.svg"):
+            (self.root / name).write_bytes(b"static")
+        (self.root / "vendor").mkdir()
+        (self.docs / "one.md").unlink()
+        self.assertEqual(self.ids(), {"one", "two"})
+        build.publish_site()
+        site = self.root / "dist"
+        self.assertEqual(self.ids(), {"two"})
+        self.assertEqual((site / "data.js").read_bytes(), self.data.read_bytes())
+        self.assertNotIn("docs/one.md", (site / "INDEX.md").read_text(encoding="utf-8"))
+        self.assertFalse((site / "docs/img/one").exists())
+        self.assertTrue((site / "docs/img/two/cover.png").is_file())
+        self.assertTrue((site / "docs/two.md").is_file())
+        self.assertTrue((self.docs / "img/one/cover.png").is_file())
+
     def test_missing_docs_does_not_clear_archive(self):
         self.docs.rename(self.root / "moved")
         with self.assertRaises(ValueError):

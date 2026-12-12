@@ -1,0 +1,42 @@
+name: 삭제한 문서의 이미지와 색인 정리
+
+on:
+  push:
+    branches: [main]
+    paths: ['docs/*.md']
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: 이번 푸시에서 삭제한 문서만 정리
+        env:
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git diff --no-renames --diff-filter=D --name-only -z "$BEFORE" "$AFTER" -- 'docs/*.md' > "$RUNNER_TEMP/removed"
+          if ! test -s "$RUNNER_TEMP/removed"; then exit 0; fi
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git switch --detach FETCH_HEAD
+            while IFS= read -r -d '' file; do
+              if [[ "$file" =~ ^docs/([a-zA-Z0-9][a-zA-Z0-9._-]*)\.md$ && ! -e "$file" ]]; then
+                git rm -r --ignore-unmatch -- "docs/img/${BASH_REMATCH[1]}"
+              fi
+            done < "$RUNNER_TEMP/removed"
+            python3 build.py
+            git add -- INDEX.md data.js
+            if git diff --cached --quiet; then exit 0; fi
+            git commit -m "삭제한 자료의 이미지와 색인 정리"
+            if git push origin HEAD:main; then exit 0; fi
+          done
+          exit 1

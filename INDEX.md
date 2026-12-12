@@ -1,7 +1,7 @@
 # 색인
 
 build.py 가 만든 파일입니다. 직접 고치지 마세요.
-문서 51건, 분류 8개. 한 줄에 문서 하나이며, 자세한 내용은 연결된 md 파일에 있습니다.
+문서 50건, 분류 8개. 한 줄에 문서 하나이며, 자세한 내용은 연결된 md 파일에 있습니다.
 
 ## 개발 도구 (10)
 
@@ -55,12 +55,8 @@ build.py 가 만든 파일입니다. 직접 고치지 마세요.
   - 검색어: 컴퓨터 사용, computer use, 데스크톱 자동화, 윈도우 앱 조작
   - 링크: [GitHub](https://github.com/vercel-labs/agent-desktop) · [공식 문서](https://agent-browser.dev/desktop) · [스킬 페이지 (skills.sh)](https://skills.sh/vercel-labs/agent-desktop/agent-desktop)
 
-## 모델 (3)
+## 모델 (2)
 
-- [Seedance 1.0 Pro — 텍스트나 이미지로 시작하는 ByteDance 영상 모델](docs/seedance-1-pro.md) · 공개 2025-06-10 · 확인 2026-12-12 · 보관 2026-12-08
-  - 요약: ByteDance Seed의 영상 생성 모델이다. 텍스트나 입력 이미지에서 영상을 만들고, 여러 장면을 연결하는 기능을 제공한다고 BytePlus가 안내한다.
-  - 태그: 영상 제작
-  - 링크: [BytePlus 모델 출시 안내](https://docs.byteplus.com/en/docs/ModelArk/Model-Release-Announcements-2025) · [BytePlus 모델 개요](https://docs.byteplus.com/en/docs/ModelArk/seedance_1_pro) · [ByteDance Seed 공식 블로그](https://seed.bytedance.com/en/blog/sound-and-vision-all-in-one-take-the-official-release-of-seedance-1-5-pro) · [Seedance 1.0 기술 보고서](https://arxiv.org/abs/2506.09113)
 - [Cohere Transcribe 2 — 한국어 등 14개 언어를 받아쓰는 오픈 웨이트 모델](docs/cohere-transcribe-2.md) · 공개 2026-12-07 · 확인 2026-12-12 · 보관 2026-12-08
   - 요약: Cohere의 2B·450M 음성 인식 모델이다. 한국어를 포함한 14개 언어를 지원하며, 자동 언어 감지·단어별 시각·원문형 또는 정리형 전사를 제공한다. 가중치는 Apache 2.0으로 공개됐다.
   - 태그: 음성 인식, 모델 추론, 벤치마크

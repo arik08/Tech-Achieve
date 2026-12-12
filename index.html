@@ -199,6 +199,17 @@ body:has(.doc) { background: var(--panel); }
 .path { margin-top: .75rem; font-size: .8125rem; }
 .icon-btn.warn { background: var(--danger); color: var(--panel); }
 .icon-btn[disabled] { opacity: .5; cursor: default; }
+#del { padding: 0 .75rem; }
+#del:not(.warn):hover { color: var(--danger); }
+.delete-dialog { width: min(26rem, 92vw); border: 1px solid var(--line); border-radius: 1rem;
+  padding: 1.5rem; color: var(--text); background: var(--panel); box-shadow: 0 1rem 4rem #0002; }
+.delete-dialog::backdrop { background: #0c152966; }
+.delete-dialog h2 { font-size: 1.25rem; }
+.delete-dialog strong { display: block; margin: 1rem 0 .5rem; }
+.delete-dialog p { color: var(--sub); font-size: .9375rem; }
+.delete-dialog .doc-actions { margin-top: 1.5rem; justify-content: flex-end; flex-wrap: wrap; }
+.delete-dialog a { padding: 0 .875rem; background: var(--accent); color: var(--panel); text-decoration: none; }
+.delete-dialog a:hover { background: var(--accent); color: var(--panel); text-decoration: underline; }
 .tip { position: fixed; z-index: 10; padding: .25rem .625rem; border-radius: .375rem; background: var(--text); color: var(--bg);
   font-size: .8125rem; pointer-events: none; white-space: nowrap; }
 .notice { margin: 0 0 1rem; color: var(--danger); }
@@ -661,26 +672,56 @@ body:has(.doc) { background: var(--panel); }
     });
     document.title = d.title + " · AI 기술 보관함";
     const actions = document.querySelector(".doc-actions");
-    canDelete.then((enabled) => {
-      if (enabled && actions.isConnected) addDeleteButton(actions, d);
+    canDelete.then((local) => {
+      const production = location.origin === "https://tech-achieve.vercel.app";
+      if (actions.isConnected && (local || production)) addDeleteButton(actions, d, local);
     });
     icons();
   }
 
-  // 삭제: 휴지통 → 경고 아이콘 → 한 번 더 누르면 지운다. 확인 창은 띄우지 않는다.
-  function addDeleteButton(actions, d) {
+  // 배포본의 쓰기 권한 확인과 삭제 커밋은 GitHub에서 처리한다.
+  function openDeleteDialog(d) {
+    const dialog = document.createElement("dialog");
+    dialog.className = "delete-dialog";
+    dialog.setAttribute("aria-labelledby", "delete-heading");
+    dialog.innerHTML = `<h2 id="delete-heading">보관함에서 삭제</h2>
+      <strong>${esc(d.title)}</strong>
+      <p>저장소에 쓰기 권한이 있는 계정으로 GitHub에서 삭제를 확정해 주세요.
+      main에 커밋하면 다음 배포에서 이 문서와 이미지가 내려갑니다.</p>
+      <form method="dialog" class="doc-actions">
+        <button class="back" autofocus>취소</button>
+        <a class="icon-btn" target="_blank" rel="noopener noreferrer">GitHub에서 삭제 <i data-lucide="external-link"></i></a>
+      </form>`;
+    const link = dialog.querySelector("a");
+    link.href = "https://github.com/arik08/Tech-Achieve/delete/main/docs/" + encodeURIComponent(d.id) + ".md";
+    link.addEventListener("click", () => dialog.close());
+    dialog.addEventListener("close", () => dialog.remove(), { once: true });
+    document.body.append(dialog);
+    icons();
+    dialog.showModal();
+  }
+
+  function addDeleteButton(actions, d, local) {
     const btn = document.createElement("button");
     btn.className = "icon-btn";
     btn.id = "del";
     btn.type = "button";
     actions.append(btn);
+    if (!local) {
+      btn.innerHTML = '<i data-lucide="trash-2"></i>삭제';
+      btn.setAttribute("aria-haspopup", "dialog");
+      btn.addEventListener("click", () => openDeleteDialog(d));
+      icons();
+      return;
+    }
+    // 로컬 서버에서는 두 번 눌러 휴지통으로 옮긴다.
     let timer = 0;
     const set = (warn) => {
       clearTimeout(timer);
       btn.classList.toggle("warn", warn);
       btn.dataset.tip = warn ? "삭제 경고" : "삭제";
       btn.setAttribute("aria-label", warn ? "삭제 경고: 한 번 더 누르면 지웁니다" : "삭제");
-      btn.innerHTML = `<i data-lucide="${warn ? "triangle-alert" : "trash-2"}"></i>`;
+      btn.innerHTML = `<i data-lucide="${warn ? "triangle-alert" : "trash-2"}"></i>삭제`;
       icons();
       if (warn) timer = setTimeout(() => set(false), 4000);
     };
@@ -819,6 +860,7 @@ body:has(.doc) { background: var(--panel); }
     }
   });
   document.addEventListener("keydown", e => {
+    if (document.querySelector("dialog[open]")) return;
     if (e.key === "Escape" && $("filters").classList.contains("open")) {
       showFilters(false);
       $("filterToggle").focus();
