@@ -1,10 +1,20 @@
 # 색인
 
 build.py 가 만든 파일입니다. 직접 고치지 마세요.
-문서 50건, 분류 8개. 한 줄에 문서 하나이며, 자세한 내용은 연결된 md 파일에 있습니다.
+문서 54건, 분류 8개. 한 줄에 문서 하나이며, 자세한 내용은 연결된 md 파일에 있습니다.
 
-## 개발 도구 (10)
+## 개발 도구 (12)
 
+- [OpenUI — AI 답변을 표와 차트, 조작할 수 있는 화면으로 보여 준다](docs/openui.md) · 공개 2026-03-03 · 확인 2026-12-12 · 보관 2026-12-12
+  - 요약: 모델이 앱에 등록된 차트와 버튼을 골라 답변을 구성합니다. 답변이 도착하는 동안 준비된 부분부터 화면에 표시합니다.
+  - 태그: 프런트엔드, 시각화, 디자인 시스템
+  - 검색어: 오픈유아이, Thesys, 생성형 UI, Generative UI, A2UI, SwiftUI, OpenUI Lang, React
+  - 링크: [GitHub](https://github.com/thesysdev/openui) · [플레이그라운드](https://www.openui.com/playground)
+- [AFFiNE — 회의록과 화이트보드를 한 문서에서 오간다](docs/affine.md) · 공개 2022-08-12 · 확인 2026-12-12 · 보관 2026-12-12
+  - 요약: 회의록을 쓰다가 같은 내용을 넓은 캔버스에 펼쳐 관계를 그릴 수 있습니다. 지원되는 워크스페이스에서는 AI가 MCP로 메모와 보드의 글을 찾습니다.
+  - 태그: 지식 관리, 시각화, MCP
+  - 검색어: 어파인, AFFiNE, 노션, Notion, Miro, 화이트보드, Edgeless, 마인드맵, 슬라이드, 로컬 우선
+  - 링크: [GitHub](https://github.com/toeverything/AFFiNE) · [공식 사이트](https://affine.pro) · [MCP 연결 안내](https://affine.pro/mcp)
 - [Utopia — 언제 바뀐 사실인지 근거와 함께 기록하는 기업 지식 그래프](docs/utopia-world-model.md) · 공개 2026-08-07 · 확인 2026-12-12 · 보관 2026-12-08
   - 요약: 문서에서 읽은 사실이 언제 유효했는지, 시스템이 언제 알았는지를 나눠 기록하는 오픈소스 지식 그래프다. 에이전트는 MCP로 근거가 붙은 정보를 읽으며, 새 기록은 사람 검토를 거치게 할 수 있다.
   - 태그: 지식 그래프, 지식 관리, MCP
@@ -68,8 +78,13 @@ build.py 가 만든 파일입니다. 직접 고치지 마세요.
   - 검색어: 모델 가격
   - 링크: [Gemini 4 Argon 발표 글](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-argon/) · [Gemini 4 Carbon 발표 글](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-carbon/) · [Gemini 4 Carbon 일반 공개 글](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-carbon-now-available/) · [Gemini 3.8 Flash 발표 글](https://blog.google/innovation-and-ai/models-and-research/gemini-models/3-8-flash-and-3-8-flash-cyber/)
 
-## 스킬·플러그인·MCP (14)
+## 스킬·플러그인·MCP (15)
 
+- [Chrome DevTools MCP — 코딩 AI가 크롬에서 오류를 재현하고 원인을 찾는다](docs/chrome-devtools-mcp.md) · 공개 2025-09-16 · 확인 2026-12-12 · 보관 2026-12-12
+  - 요약: 코딩 에이전트가 크롬에서 버튼을 누르고 콘솔과 네트워크 기록을 읽습니다. 결제 거절 응답을 미리 정해 두고 재시도 화면도 확인할 수 있습니다.
+  - 태그: MCP, 웹 자동화, 코딩 에이전트
+  - 검색어: 크롬 개발자 도구, Chrome DevTools MCP, Puppeteer, mock_network, 네트워크 모킹, 성능 추적
+  - 링크: [GitHub](https://github.com/ChromeDevTools/chrome-devtools-mcp) · [도구 목록](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/docs/tool-reference.md)
 - [pixelcore — 코딩 에이전트가 조명과 레이어를 코드로 만드는 픽셀 아트](docs/pixelcore.md) · 공개 2026-12-04 · 확인 2026-12-12 · 보관 2026-12-08
   - 요약: 코딩 에이전트가 범용 도형·재질·레이어·빛·움직임을 조합해 픽셀 아트 장면과 애니메이션을 만드는 스킬과 WebGL2 엔진이다. 저장소는 엔진 출력과 이미지 모델이 만든 예시를 구분해 공개한다.
   - 태그: 게임 제작, 그래픽 디자인
@@ -157,8 +172,13 @@ build.py 가 만든 파일입니다. 직접 고치지 마세요.
   - 태그: 도구 모음
   - 링크: [GitHub 트렌딩 (실시간 목록)](https://github.com/trending)
 
-## 에이전트·하네스 (11)
+## 에이전트·하네스 (12)
 
+- [OpenWorker — 내 PC에서 회의 자료를 읽고 후속 작업을 준비하는 AI 비서](docs/openworker.md) · 공개 2026-07-22 · 확인 2026-12-12 · 보관 2026-12-12
+  - 요약: 회의록과 일정을 대조해 다음 회의 안건과 담당자별 할 일을 정리합니다. 쓸 모델과 연결할 앱, 승인받을 작업을 직접 고릅니다.
+  - 태그: 앱 자동화, MCP, 하네스 설계
+  - 검색어: 오픈워커, Andrew Ng, 앤드류 응, Ollama, Slack, Notion, 회의록, 로컬 에이전트
+  - 링크: [GitHub](https://github.com/andrewyng/openworker) · [공식 사이트](https://openworker.com)
 - [Game-Anything — 배울 내용을 플레이할 수 있는 게임으로 만들기](docs/game-anything.md) · 공개 2026-12-06 · 확인 2026-12-12 · 보관 2026-12-08
   - 요약: 배우고 싶은 개념을 설명하면 코딩 에이전트가 그 규칙을 넣은 브라우저 게임을 만든다. 사람은 직접 플레이하며 익히고, AI 에이전트는 같은 게임 환경에서 별도로 연습할 수 있다.
   - 태그: 게임 제작, 학습 도구, 코딩 에이전트
