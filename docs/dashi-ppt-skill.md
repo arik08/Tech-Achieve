@@ -1,12 +1,13 @@
 ---
 title: Dashi PPT Skill — 문서를 주면 브라우저에서 고칠 수 있는 PPT를 만들어 주는 스킬
 category: 스킬·플러그인·MCP
-tags: [PPT, 발표 자료, 슬라이드, 에이전트 스킬, PPTX 내보내기, HTML 덱, Claude Code, Codex, 大师PPT, dashi]
+tags: [시각화, 문서 처리, 그래픽 디자인]
+keywords: [슬라이드, 에이전트 스킬, PPTX 내보내기, HTML 덱, 大师PPT]
 date: 2026-11-11
 released: 2026-06-10
-checked: 2026-10-26
+checked: 2026-12-12
 summary: 문서를 에이전트에게 주면 웹 화면에서 바로 고칠 수 있는 발표 자료를 만들고, 편집 가능한 PPTX·PDF·HTML로 내보내는 Agent Skill. 테마 12종, 레이아웃 1,020개, 차트와 분석 모델(SWOT 등) 내장. AGPL-3.0.
-cover: https://github.com/chuspeeism/dashi-ppt-skill/releases/download/readme-assets-v1/analysis-models.png
+cover: img/dashi-ppt-skill/layouts.png
 origin: https://github.com/chuspeeism/dashi-ppt-skill
 links:
   - GitHub | https://github.com/chuspeeism/dashi-ppt-skill
@@ -19,7 +20,7 @@ links:
 - 만든 사람은 GitHub 사용자 chuspeeism입니다. README 기본 언어는 중국어이고 영문판이 따로 있습니다.
 - 공개 시기는 저장소 생성일인 2026-06-10을 기준으로 적었습니다(캡처 속 글도 "6월 공개"라고 합니다). 2026-11-11 조회 기준 GitHub 별 10,599개, 포크 901개, 마지막 커밋 2026-11-06입니다.
 
-![내장 분석 모델 레이아웃](https://github.com/chuspeeism/dashi-ppt-skill/releases/download/readme-assets-v1/analysis-models.png)
+![Dashi PPT Skill의 분석용 레이아웃 모음](img/dashi-ppt-skill/layouts.png)
 
 ## 핵심 내용
 
@@ -67,6 +68,10 @@ README는 "만든 뒤에 어떻게 고치느냐가 만드는 것보다 중요하
 - 맞는 곳: 산업 조사, 투자 유치 회고, 경쟁사 분석, 동향 보고, 프로젝트 보고, 제안 발표, 사내 교육처럼 구조가 갖춰지고 모양이 통일된 자료를 빨리 만들어야 할 때
 - 안 맞는 곳: 픽셀 단위로 손수 디자인해야 하는 자료
 
+### PPTX로 넘기기 전에 한 장만 열어 보기
+
+제목이 긴 한글 슬라이드에 표와 차트를 함께 놓고 먼저 내보냅니다. PowerPoint에서 숫자 하나와 제목 한 줄을 직접 고친 다음 글자 넘침과 정렬을 확인하세요. 차트를 한 덩어리의 그림으로만 선택할 수 있다면 발표에는 쓸 수 있어도 다음 달 수치를 교체할 때는 원본이 필요합니다.
+
 ## 써 보려면
 
 설치와 업데이트는 같은 명령입니다.
@@ -90,14 +95,9 @@ npx dashi-ppt-skill@latest
 - 사내망에서는 첫 실행의 npm 설치와 Chrome 계열 브라우저가 걸림돌이 될 수 있습니다. 실제 설치와 결과 품질은 직접 확인하지 않았습니다.
 - 저장소의 "릴리스"에는 README용 그림 묶음(`readme-assets-v1`, 2026-07-07)만 있어, 스킬 자체의 최신 버전 번호는 확인 못 함.
 
-## 받은 캡처
-
-![Threads 글: Dashi PPT Skill 소개와 GitHub 카드](img/dashi-ppt-skill/Screenshot_20261026_092020_Threads.jpg)
-
-캡처 2026-10-26
-
 ## 출처
 
 - [chuspeeism/dashi-ppt-skill README](https://github.com/chuspeeism/dashi-ppt-skill) — 기능, 수치, 설치, 플랫폼, 라이선스와 예외, 자주 묻는 질문
 - [GitHub 저장소 API 정보](https://api.github.com/repos/chuspeeism/dashi-ppt-skill) — 생성일, 별·포크 수, 마지막 커밋, 라이선스 (2026-11-11 조회)
-- Threads 글(che0dan, 캡처 2026-10-26) — 처음 알게 된 곳. 원문 주소는 캡처에 보이지 않음
+- 처음 참고한 자료는 Threads 캡처입니다(2026-10-26).
+- [Dashi PPT Skill의 분석용 레이아웃 모음](https://github.com/chuspeeism/dashi-ppt-skill) · [원본 파일](https://github.com/chuspeeism/dashi-ppt-skill/releases/download/readme-assets-v1/analysis-models.png) — 프로젝트는 AGPL-3.0 라이선스를 따릅니다. 이미지의 별도 이용 조건은 확인하지 못했습니다.

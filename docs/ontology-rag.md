@@ -1,12 +1,13 @@
 ---
 title: Ontology-RAG — 색인 때 LLM을 부르지 않고 문서 사이 연결을 찾는 연구
 category: 연구·논문
-tags: [Ontology-RAG, RAG, 멀티홉 검색, 온톨로지, VirtualSet, Entitir, 검색 증강 생성, 출처 추적, arXiv]
+tags: [RAG, 지식 그래프, 벤치마크]
+keywords: [멀티홉 검색, 검색 증강 생성, 출처 추적]
 date: 2026-12-08
 released: 2026-12-03
-checked: 2026-12-06
+checked: 2026-12-12
 summary: 문서와 주체 사이의 관계를 온톨로지로 묶어 여러 문서에 걸친 질문에 답하는 RAG 연구다. 저자는 색인 단계의 LLM 호출 없이 동작하는 두 검색 방식을 제안하고, 논문에서 자체 벤치마크 결과를 보고한다.
-cover: img/ontology-rag/figure-1.svg
+cover: img/ontology-rag/retrieval.png
 origin: https://arxiv.org/abs/2612.05414
 links:
   - 논문 (arXiv) | https://arxiv.org/abs/2612.05414
@@ -19,7 +20,7 @@ Qunhui Zhang의 논문은 여러 문서에 흩어진 관계를 따라 답을 찾
 
 논문은 2026-12-03 arXiv에 처음 올라왔습니다. 캡처는 2026-12-06 자료이며 논문과 보충 자료는 2026-12-08 확인했습니다.
 
-![Ontology-RAG 논문의 전체 검색 구조 (Figure 1)](img/ontology-rag/figure-1.svg)
+![Ontology-RAG 논문의 전체 검색 구조 (Figure 1)](img/ontology-rag/retrieval.png)
 
 출처: Qunhui Zhang, [arXiv:2612.05414](https://arxiv.org/html/2612.05414#S3.F1), Figure 1.
 
@@ -38,6 +39,10 @@ Qunhui Zhang의 논문은 여러 문서에 흩어진 관계를 따라 답을 찾
 
 MuSiQue, 2WikiMultiHopQA, HotpotQA에서 정답 근거 사슬이 모두 연결된 비율은 각각 88.1%, 69.1%, 88.9%였습니다. 별도의 평가에서 Light Mode는 3,000개 Wikipedia 질문에 Recall@5 86.48%, 2,255개 MultiHop-RAG 뉴스 질문에 Hits@4 78.45%를 기록했다고 논문은 보고합니다.
 
+### 회사 이름에서 도시까지 근거를 잇는 법
+
+문서 A에 “가람은 누리의 자회사”, 문서 B에 “누리 본사는 대전”이라고만 적혀 있다고 합시다. “가람 모회사의 본사는 어디인가?”에 답하려면 누리라는 중간 주체가 필요합니다. 검색 결과에서 A만 빠지면 모회사를 특정할 수 없고 B만 빠지면 도시를 알 수 없습니다. 답변이 맞았는지와 두 근거를 모두 찾았는지를 별도로 채점하는 이유입니다.
+
 ## 써 보려면
 
 arXiv 논문과 보충 자료에서 데이터, 실행 스크립트, 검증기를 확인한다. 논문은 Entitir 기반 실행 조건을 설명하지만, 2026-12-08 현재 본문에서 연결한 공개 코드 저장소는 열리지 않아 공개 저장소를 확인하지 못했다. 제공된 벤치마크의 재현 가능성을 논문의 실행 자료로 확인하고, 자체 코퍼스의 관계 추출과 검색 품질을 따로 평가한다.
@@ -55,3 +60,4 @@ arXiv 논문과 보충 자료에서 데이터, 실행 스크립트, 검증기를
 - [논문 HTML](https://arxiv.org/html/2612.05414) — 방법, 평가 데이터와 결과표.
 - [보충 자료](https://arxiv.org/src/2612.05414) — 논문에 딸린 추가 파일.
 - 논문은 재현 자료를 언급하지만, 확인한 저장소 링크는 열리지 않아 공개 코드 저장소를 찾지 못했습니다.
+- [Ontology-RAG 논문의 검색 구조 그림 1](https://arxiv.org/pdf/2612.05414#page=6) — 이미지의 별도 이용 조건은 확인하지 못했습니다.

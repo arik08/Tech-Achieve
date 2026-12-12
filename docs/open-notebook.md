@@ -1,12 +1,13 @@
 ---
 title: Open Notebook — 직접 설치해 쓰는 오픈소스 NotebookLM 대안
 category: 개발 도구
-tags: [Open Notebook, NotebookLM, 노트북LM, 오픈소스, 셀프호스팅, 문서 요약, 팟캐스트 생성, 자료 정리, Ollama, Docker, RAG]
+tags: [지식 관리, 문서 처리, RAG]
+keywords: [노트북LM, 셀프호스팅, 문서 요약, 자료 정리]
 date: 2026-11-11
 released: 2024-10-21
-checked: 2026-06-19
+checked: 2026-12-12
 summary: 구글 NotebookLM처럼 문서·링크·영상을 넣으면 요약하고 노트를 쓰고 그 내용으로 대화하는 오픈소스 도구. 내 PC나 서버에 Docker로 설치하고, OpenAI·Anthropic·Ollama 등 20여 개 제공자 중 골라 내 API 키로 쓴다. MIT 라이선스.
-cover: https://raw.githubusercontent.com/lfnovo/open-notebook/main/docs/assets/asset_list.png
+cover: img/open-notebook/notebook.png
 links:
   - GitHub | https://github.com/lfnovo/open-notebook
   - 공식 사이트 | https://www.open-notebook.ai
@@ -19,7 +20,7 @@ links:
 - 만든 사람은 GitHub 사용자 lfnovo입니다. 서비스에 가입하는 방식이 아니라 내 PC나 서버에 직접 설치하고, AI 모델은 내 API 키나 로컬 모델(Ollama 등)로 연결합니다.
 - 공개 시기는 저장소 생성일과 첫 릴리스(`v0.0.1-alpha`)가 모두 2024-10-21이어서 그날로 적었습니다. 최신 릴리스는 `v1.15.1`(2026-11-04)입니다. GitHub 별 41,851개, 포크 4,811개 (2026-11-11 조회).
 
-![Open Notebook 화면](https://raw.githubusercontent.com/lfnovo/open-notebook/main/docs/assets/asset_list.png)
+![Open Notebook의 자료와 대화 화면](img/open-notebook/notebook.png)
 
 ## 핵심 내용
 
@@ -52,6 +53,10 @@ links:
 
 모델 종류는 언어 모델, 임베딩, 음성 인식, 음성 합성 네 가지입니다. 제공자마다 되는 것이 다릅니다. 예를 들어 Anthropic과 Groq는 임베딩 모델이 없어서 임베딩을 제공하는 다른 제공자와 함께 써야 합니다. 언어 모델 하나와 임베딩 모델 하나는 꼭 등록해야 합니다.
 
+### 로컬에 둔 PDF는 어디까지 이동할까
+
+예시 문서 한 장으로 텍스트 추출, 임베딩, 질문 응답, 음성 생성에 지정된 공급자를 각각 확인합니다. 노트와 원본을 내 컴퓨터에 저장해도 외부 모델로 질문하면 문서 일부가 요청에 포함될 수 있습니다. 외부 전송이 제한된 문서라면 각 단계가 오프라인 상태에서도 완료되는지 시험하세요.
+
 ## 써 보려면
 
 필요한 것: Docker Desktop(또는 Docker Engine + Compose), 그리고 AI 제공자의 API 키나 Ollama 같은 로컬 모델 서버.
@@ -75,15 +80,10 @@ docker compose up -d
 - 캡처 속 글은 "GitHub 별 3만 개를 넘었다"(이미지에는 31K)고 했고, 2026-11-11 조회로는 41,851개입니다.
 - 실제 설치와 요약·팟캐스트 품질은 직접 확인하지 않았습니다. 위 내용은 저장소 README와 메타데이터를 읽은 것입니다.
 
-## 받은 캡처
-
-![Open Notebook을 소개한 Threads 글](img/open-notebook/Screenshot_20260619_183549_Threads.jpg)
-
-캡처 2026-06-19
-
 ## 출처
 
 - [lfnovo/open-notebook 저장소 README](https://github.com/lfnovo/open-notebook) — 기능, 비교표, 설치 방법, 지원 제공자, 보안 안내
 - [GitHub 저장소 API 정보](https://api.github.com/repos/lfnovo/open-notebook) — 별·포크 수, 생성일, 라이선스, 첫 릴리스와 최신 릴리스 날짜 (2026-11-11 조회)
 - [open-notebook.ai](https://www.open-notebook.ai) — 주소가 열리는 것만 확인
-- Threads 글(k1utch_ai) — 받은 캡처. 원문 주소는 캡처에 보이지 않음
+- 처음 참고한 자료는 Threads 캡처입니다(2026-06-19).
+- [Open Notebook의 자료와 대화 화면](https://github.com/lfnovo/open-notebook) · [원본 파일](https://raw.githubusercontent.com/lfnovo/open-notebook/main/docs/assets/asset_list.png) — 프로젝트는 MIT 라이선스를 따릅니다. 이미지의 별도 이용 조건은 확인하지 못했습니다.

@@ -1,12 +1,13 @@
 ---
 title: Skullet — 실제 컴포넌트를 재서 로딩 뼈대 화면을 자동으로 그려 주는 라이브러리
 category: 개발 도구
-tags: [Skullet, 스켈레톤, skeleton, 로딩 화면, 로딩 UI, React, Vue, Svelte, 레이아웃 흔들림, 바이브 코딩, 프런트엔드]
+tags: [프런트엔드]
+keywords: [로딩 화면, 로딩 UI, 레이아웃 흔들림, 바이브 코딩]
 date: 2026-11-11
 released: 2026-10-19
-checked: 2026-11-03
+checked: 2026-12-12
 summary: 데이터가 오기 전에 보여 주는 회색 뼈대 화면(스켈레톤)을 따로 디자인하지 않아도, 실제 컴포넌트를 보이지 않게 배치해 크기를 잰 뒤 같은 자리에 그려 주는 오픈소스 라이브러리. React·Vue·Svelte·순수 JS 지원, MIT.
-cover: img/skullet/Screenshot_20261103_111529_Threads.jpg
+cover: img/skullet/skeleton-demo.png
 links:
   - GitHub | https://github.com/lochie/skullet
   - 공식 사이트 | https://skullet.lochie.me
@@ -16,8 +17,10 @@ links:
 ## 한눈에 보기
 
 - 웹 화면에서 데이터가 로딩되는 동안 보여 주는 **스켈레톤(회색 뼈대) 화면을 자동으로 만들어 주는** 라이브러리입니다. React, Vue, Svelte, 순수 JavaScript, 웹 컴포넌트에서 씁니다.
-- 만든 사람은 GitHub 사용자 lochie입니다(README에 Twitter 계정 lochieaxon). 같은 사람의 torph, easing.dev, web haptics가 README에 함께 소개됩니다.
+- 만든 사람은 GitHub 사용자 lochie입니다. 같은 사람의 torph, easing.dev, web haptics가 README에 함께 소개됩니다.
 - 공개 시기는 저장소 생성일 2026-10-19를 기준으로 적었습니다. npm 첫 등록은 2026-10-26, 최신 버전은 0.0.3(2026-10-31)입니다. 별 904개, 포크 20개(2026-11-11 조회).
+
+![Skullet 공식 데모의 로딩 화면 예시](img/skullet/skeleton-demo.png)
 
 ## 핵심 내용
 
@@ -66,6 +69,10 @@ import { Skeleton } from "skullet/react";
 - **접근성**: 로딩 중 `aria-busy`, 뼈대는 스크린 리더에서 숨김, `prefers-reduced-motion`이면 움직임 정지.
 - **디버그**: `debug` 또는 주소에 `?skullet-debug`를 붙이면 뼈대가 어디서 왔는지, 내용이 도착했을 때 무엇이 밀렸는지 표시합니다.
 
+### 제목이 두 줄일 때 생기는 흔들림
+
+상품 카드의 `sample`에 짧은 제목만 넣으면 실제 상품명이 두 줄일 때 가격과 버튼이 아래로 밀릴 수 있습니다. 좁은 화면에서 긴 제목, 할인가, 이미지가 없는 상품으로도 교체해 보세요. 스켈레톤과 실제 카드의 아래쪽 경계를 비교하면 어떤 예시 데이터를 보완해야 할지 알 수 있습니다.
+
 ## 써 보려면
 
 ```shell
@@ -85,12 +92,6 @@ pnpm i skullet
 - 캡처한 글의 설명(실제 컴포넌트 크기를 재서 자동 생성, `<Skeleton>`으로 감싸기, 등장 애니메이션 설정, 빠른 데이터는 뼈대 없이 표시)은 패키지 문서와 일치합니다.
 - 직접 설치해 써 보지는 않았습니다. 다른 사람이 만든 Flutter·Phoenix LiveView 이식판이 검색에 보였습니다(이름만 확인).
 
-## 받은 캡처
-
-![Skullet을 소개하는 Threads 글](img/skullet/Screenshot_20261103_111529_Threads.jpg)
-
-캡처 2026-11-03
-
 ## 출처
 
 - [lochie/skullet 저장소 README](https://github.com/lochie/skullet) — 한 줄 설명, 설치, 기본 사용법
@@ -98,4 +99,5 @@ pnpm i skullet
 - [skullet.lochie.me](https://skullet.lochie.me) — 공식 사이트, 버전 v0.0.3 표기
 - [GitHub 저장소 API 정보](https://api.github.com/repos/lochie/skullet) — 별·포크 수, 생성일, 라이선스 (2026-11-11 조회)
 - [npm 레지스트리 정보](https://registry.npmjs.org/skullet) — 첫 등록일, 최신 버전과 날짜 (2026-11-11 조회)
-- Threads 글(choi.openai) 캡처 — 출발점. 원문 주소는 캡처에 보이지 않음
+- 처음 참고한 자료는 Threads 캡처입니다(2026-11-03).
+- [Skullet 공식 데모의 로딩 화면 예시](https://skullet.lochie.me) — 프로젝트는 MIT 라이선스를 따릅니다. 이미지의 별도 이용 조건은 확인하지 못했습니다.

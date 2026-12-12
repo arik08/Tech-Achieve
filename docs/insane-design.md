@@ -1,12 +1,13 @@
 ---
 title: insane-design — 사이트 주소 하나로 디자인 시스템을 뽑아 design.md로 만드는 Claude Code 플러그인
 category: 스킬·플러그인·MCP
-tags: [insane-design, design.md, 디자인 시스템 추출, 디자인 토큰, CSS, Tailwind, Claude Code 플러그인, GPTaku, 바이브 디자인]
+tags: [디자인 시스템, 프런트엔드]
+keywords: [디자인 시스템 추출, 바이브 디자인]
 date: 2026-11-11
 released: 2026-04-12
-checked: 2026-04-12
+checked: 2026-12-12
 summary: 웹사이트 주소를 주면 실제 CSS를 내려받아 색·글꼴·간격·둥글기·그림자 값을 뽑고, AI 에이전트가 읽을 design.md와 눌러서 복사하는 HTML 리포트를 만들어 주는 Claude Code 플러그인. 미리 분석한 사이트 100곳이 들어 있다. MIT 라이선스.
-cover: https://raw.githubusercontent.com/fivetaku/insane-design/main/assets/hero.png
+cover: img/insane-design/design.png
 links:
   - GitHub | https://github.com/fivetaku/insane-design
   - 갤러리 데모 | https://fivetaku.github.io/insane-design/
@@ -16,10 +17,10 @@ links:
 ## 한눈에 보기
 
 - "Stripe 느낌으로 해 줘" 같은 말은 AI가 제대로 따라 하지 못하니, **느낌 대신 실제 값(디자인 토큰)**을 건네주자는 도구입니다. 사이트의 CSS를 직접 내려받아 분석하고 `design.md`와 HTML 리포트를 만듭니다.
-- 만든 사람은 GitHub 사용자 fivetaku(Threads 계정 gptaku_ai)이고, 같은 사람이 운영하는 플러그인 묶음 gptaku_plugins에 들어 있습니다.
+- 만든 사람은 GitHub 사용자 fivetaku이고, 같은 사람이 운영하는 플러그인 묶음 gptaku_plugins에 들어 있습니다.
 - 공개 시기는 저장소 생성일인 2026-04-12를 기준으로 적었습니다. 캡처의 소개 글도 같은 날 올라온 것입니다. GitHub 릴리스 목록에서 가장 이른 것은 v0.5.1(2026-06-19), 최신은 v0.5.6(2026-10-13)입니다. 별 134개, 포크 19개 (2026-11-11 조회).
 
-![insane-design 대표 이미지](https://raw.githubusercontent.com/fivetaku/insane-design/main/assets/hero.png)
+![insane-design 저장소의 소개 그림](img/insane-design/design.png)
 
 ## 핵심 내용
 
@@ -57,6 +58,10 @@ README는 "LLM이 추측한 값이 아니라 스타일시트에서 나온 값"�
 
 Stripe, Apple, Linear, Vercel, Notion, Figma, GitHub, Discord, Slack, Spotify, 토스, 배민, 당근, 카카오, 네이버, Nike, Gucci, Chanel, Tesla, Ferrari, BMW 등. 갤러리 페이지에서 리포트를 볼 수 있습니다.
 
+### 가장 많이 보이는 색이 버튼 색일까
+
+배경과 테두리에 쓰인 회색은 자주 등장해도 기본 동작을 나타내지 않습니다. 값이 같은 파란색도 링크, 선택된 탭, 저장 버튼에서 역할이 다릅니다. 추출한 색을 원래 화면의 요소에 다시 대입한 뒤 기본·초점·비활성 상태별로 구분하면 다른 화면에 적용할 규칙이 선명해집니다.
+
 ## 써 보려면
 
 ```text
@@ -77,15 +82,10 @@ Stripe, Apple, Linear, Vercel, Notion, Figma, GitHub, Discord, Slack, Spotify, �
 - 실제 설치와 결과 품질은 직접 확인하지 않았습니다. 위 내용은 저장소 README와 메타데이터를 읽은 것입니다.
 - 비슷한 목적의 자료: 이미 만들어진 DESIGN.md 모음은 [Awesome DESIGN.md](awesome-design-md.md)를 보세요.
 
-## 받은 캡처
-
-![gptaku_ai의 insane-design 소개 글](img/insane-design/Screenshot_20260412_173317_Threads.jpg)
-
-캡처 2026-04-12
-
 ## 출처
 
 - [fivetaku/insane-design 저장소 README](https://github.com/fivetaku/insane-design) — 동작 순서, 명령, design.md 구성, 설치 방법, 요구 사항
 - [GitHub 저장소 API 정보](https://api.github.com/repos/fivetaku/insane-design) — 생성일, 별·포크 수, 릴리스 목록, 라이선스 (2026-11-11 조회)
 - [갤러리](https://fivetaku.github.io/insane-design/), [gptaku_plugins](https://github.com/fivetaku/gptaku_plugins) — 주소가 열리는 것만 확인
-- Threads gptaku_ai 글(캡처) — 소개 문구와 사용 흐름. 원문 주소는 캡처에 보이지 않음
+- 처음 참고한 자료는 Threads 캡처입니다(2026-04-12).
+- [insane-design 저장소의 소개 그림](https://github.com/fivetaku/insane-design) · [원본 파일](https://raw.githubusercontent.com/fivetaku/insane-design/main/assets/hero.png) — 프로젝트는 MIT 라이선스를 따릅니다. 이미지의 별도 이용 조건은 확인하지 못했습니다.

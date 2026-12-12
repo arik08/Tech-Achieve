@@ -1,10 +1,11 @@
 ---
 title: Anthropic Knowledge Wiki — 문서를 위키로 만들어 반복 질문에 답하기
 category: 에이전트·하네스
-tags: [Anthropic, Claude Managed Agents, Knowledge Wiki, LLM Wiki, 에이전트 메모리, 문서 검색, RAG, Markdown, 출처 추적]
+tags: [지식 관리, RAG, 벤치마크]
+keywords: [문서 검색, 출처 추적]
 date: 2026-12-08
 released: 2026-08-03
-checked: 2026-12-02
+checked: 2026-12-12
 summary: 매번 원문을 다시 검색하지 않도록 Claude Managed Agents가 문서를 출처가 붙은 Markdown 위키로 정리하는 공식 예제다. Anthropic의 기준 실험에서는 작은 모델이 위키를 읽어 대형 모델의 원문 검색과 비슷한 점수를 내면서 질문당 비용을 낮췄다.
 cover: img/anthropic-knowledge-wiki/benchmark.png
 origin: https://github.com/anthropics/claude-quickstarts/tree/main/managed-agents/knowledge-wiki
@@ -26,6 +27,8 @@ Anthropic의 Knowledge Wiki는 같은 문서 묶음에 질문을 반복할 때 �
 
 ## 핵심 내용
 
+![문서를 위키로 정리한 뒤 질문에 답하는 두 단계](img/anthropic-knowledge-wiki/workflow.png)
+
 ### 목적: 원문을 매 질문마다 다시 뒤지지 않습니다
 
 README는 에이전트가 문서 묶음을 Markdown 위키로 한 번 정리하고, 다음 질문부터는 위키를 찾아 답한다고 설명합니다. 문서마다 출처를 남기고, 서로 다른 문서의 내용이 충돌하면 한쪽을 지우지 않습니다. 이미 바뀐 수치도 이전 값과 함께 보존합니다.
@@ -45,6 +48,10 @@ Anthropic의 기준 실험은 작은 모델(Haiku 5.5)이 위키를 읽어 답�
 - 위키 생성 평균 비용은 약 19달러이며, 이 기준으로는 약 240개 질문부터 생성 비용을 만회합니다. 기록된 한 번의 실행 비용은 약 16달러였습니다.
 
 이 수치는 README가 기록한 코퍼스와 모델·요금을 쓴 결과입니다. 다른 문서 묶음에서도 같은 점수나 손익분기점이 나온다는 뜻은 아닙니다.
+
+### 위키를 만드는 비용은 언제 회수할까
+
+가령 위키를 만드는 데 12달러, 위키로 답할 때 질문당 0.02달러, 매번 원문을 읽을 때 0.08달러가 든다고 가정합니다. 질문 한 건에 0.06달러씩 아끼므로 200건에서 두 비용이 같아집니다. 이 숫자는 계산 예시입니다. 실제 비교에서는 답변 품질을 먼저 맞추고, 원문이 바뀔 때마다 드는 갱신 비용도 더해야 합니다.
 
 ## 써 보려면
 
@@ -70,3 +77,4 @@ Claude Managed Agents는 문서에서 베타로 표시된다. 조직의 API 권�
 - [Anthropic Claude Quickstarts — Knowledge Wiki](https://github.com/anthropics/claude-quickstarts/tree/main/managed-agents/knowledge-wiki) — 구현, 빠른 시작, 기준 비용과 한계.
 - [The components of agent memory](https://www.anthropic.com/research/components-of-agent-memory) — 위키 및 반복적인 기억 정리의 연구 설명.
 - [Claude Managed Agents overview](https://platform.claude.com/docs/en/agent-sdk/managed-agents/overview) — 기반 플랫폼 문서.
+- [Anthropic의 위키 평가 그래프와 처리 흐름](https://github.com/anthropics/claude-quickstarts/tree/main/managed-agents/knowledge-wiki) · [위키 처리 흐름 원본](https://raw.githubusercontent.com/anthropics/claude-quickstarts/main/managed-agents/knowledge-wiki/assets/wiki_how_it_works.png) — 프로젝트는 MIT 라이선스를 따릅니다. 이미지의 별도 이용 조건은 확인하지 못했습니다.

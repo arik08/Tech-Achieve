@@ -1,12 +1,13 @@
 ---
 title: DeepSeek Harness (dsh) — 모든 부품이 플러그인인 DeepSeek의 오픈소스 에이전트 하네스
 category: 에이전트·하네스
-tags: [DeepSeek Harness, 딥시크 하네스, dsh, DeepSeek, 딥시크, 에이전트 하네스, 코딩 에이전트, Cordis, 플러그인, Everything is a Plugin, 데스크톱 앱, Web UI, 서브에이전트, MCP, ACP, Python SDK, 오픈소스]
+tags: [하네스 설계, 코딩 에이전트, MCP]
+keywords: [딥시크 하네스, 딥시크]
 date: 2026-11-11
 released: 2026-08-13
-checked: 2026-11-11
+checked: 2026-12-12
 summary: DeepSeek가 MIT로 공개한 에이전트 하네스. 모델 연결, 도구, 세션 기록, 에이전트 루프까지 전부 플러그인이라 설정만으로 갈아 끼울 수 있다. 데스크톱 앱(macOS·Windows)과 `npx @deepseek-ai/dsh web`으로 쓰며, 아직 개발자 미리보기 단계다.
-cover: https://www.deepseek.com/harness/images/deepseek-harness-social.jpg
+cover: img/deepseek-harness/model-settings.png
 links:
   - GitHub | https://github.com/deepseek-ai/deepseek-harness
   - 공식 사이트 | https://www.deepseek.com/en/harness/
@@ -22,8 +23,6 @@ links:
 - 가장 큰 특징은 **"Everything is a Plugin"**입니다. 모델 연결부, 도구 목록, 세션 기록, 에이전트 루프 자체까지 모두 플러그인이어서, 고정된 핵심부를 고치지 않고 설정으로 바꿔 끼웁니다.
 - 공개 시기는 GitHub 저장소 생성일 2026-08-13을 기준으로 적었습니다. npm 패키지 `@deepseek-ai/dsh`의 첫 버전(0.0.1-rc.1)은 2026-08-10, GitHub의 첫 릴리스(`dsh-v0.1.0-rc.7`)는 2026-08-17입니다. 공식 발표 글의 날짜는 확인 못 함.
 - 별 278,738개, 포크 34,283개, 주 언어 TypeScript, MIT 라이선스(2026-11-11 조회).
-
-![DeepSeek Harness 공식 소개 이미지](https://www.deepseek.com/harness/images/deepseek-harness-social.jpg)
 
 ## 핵심 내용
 
@@ -71,7 +70,7 @@ links:
 - 사내 게이트웨이나 자체 서버는 **Custom model API**로 붙입니다. 지원 프로토콜은 OpenAI Chat Completions, OpenAI Responses, Anthropic Messages, Gemini API 네 가지입니다.
 - 키는 쓰기 전용입니다. 저장한 뒤에는 화면에 가려진 형태만 보이고 `$DSH_HOME/.credentials.yaml`에 저장됩니다.
 
-![모델 설정 화면](https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/master/docs/user/guide/providers-models-page.png)
+![DeepSeek Harness의 모델과 공급자 설정 화면](img/deepseek-harness/model-settings.png)
 
 ### 쓰는 형태
 
@@ -82,6 +81,10 @@ links:
 | 헤드리스 | `dsh --profile headless "할 일"`로 한 번 실행하고 답을 출력한 뒤 끝냅니다 |
 | SDK | TypeScript SDK와 Python SDK가 `dsh --profile sdk`를 띄워 JSON-RPC로 대화합니다 |
 | ACP | `dsh --profile acp`로 자동화 클라이언트를 받습니다 |
+
+### 모델을 바꿨는데 답이 달라졌다면
+
+같은 프로젝트에서 새 세션 두 개를 열고 같은 파일과 질문을 줍니다. 공급자와 모델 이름, 허용한 도구, 첫 번째 도구 호출을 함께 기록합니다. 한쪽만 이전 대화나 파일 검색 결과를 읽었다면 모델 자체를 비교하기 어렵습니다. 이때 세션 기록을 열어 처음 달라진 입력을 찾습니다.
 
 ## 써 보려면
 
@@ -118,3 +121,4 @@ npx @deepseek-ai/dsh web
 - [GitHub 저장소 API 정보](https://api.github.com/repos/deepseek-ai/deepseek-harness) — 생성일, 별·포크 수, 릴리스 목록 (2026-11-11 조회)
 - [npm 레지스트리 정보](https://registry.npmjs.org/@deepseek-ai%2Fdsh) — 첫 버전 날짜, 최신 버전, Node.js 요구 버전 (2026-11-11 조회)
 - 검색으로 본 기사들 — 별 수 증가 속도, 사용기. 1차 자료로 확인되지 않은 내용은 위에 따로 표시
+- [DeepSeek Harness의 모델과 공급자 설정 화면](https://github.com/deepseek-ai/deepseek-harness) · [원본 파일](https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/master/docs/user/guide/providers-models-page.png) — 프로젝트는 MIT 라이선스를 따릅니다. 이미지의 별도 이용 조건은 확인하지 못했습니다.

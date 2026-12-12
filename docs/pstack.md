@@ -1,12 +1,13 @@
 ---
 title: pstack — 에이전트가 덜 쓰되 검증된 코드를 내게 하는 Cursor의 스킬 묶음
 category: 스킬·플러그인·MCP
-tags: [pstack, poteto-mode, Cursor 플러그인, 에이전트 스킬, 코딩 워크플로, 플레이북, 원칙, Claude Code, Codex, gstack, 김플립]
+tags: [코딩 에이전트, 코드 품질]
+keywords: [Cursor 플러그인, 에이전트 스킬, 코딩 워크플로]
 date: 2026-11-11
 released: 2026-05-23
-checked: 2026-10-28
-summary: Cursor의 엔지니어 poteto(Lauren Tan)가 자기가 매일 쓰는 스킬을 공개한 플러그인. `/poteto-mode` 하나가 작업을 23개 플레이북 중 하나에 맞추고 24개 원칙에 따라 재현·수정·검증까지 끌고 간다. Claude Code에도 설치된다. MIT.
-cover: img/pstack/Screenshot_20261028_064521_YouTube.jpg
+checked: 2026-12-12
+summary: Cursor의 pstack은 요청에 맞는 작업 절차를 고르고 재현부터 수정과 검증까지 이어 가는 플러그인입니다. 버그 수정과 성능 개선을 비롯해 22개 절차를 제공합니다.
+cover: img/pstack/skill-examples.png
 links:
   - GitHub (원본, cursor/plugins의 pstack 폴더) | https://github.com/cursor/plugins/tree/main/pstack
   - 다른 에이전트용 포트 pstack-claude | https://github.com/michael-denyer/pstack-claude
@@ -18,6 +19,8 @@ links:
 - **pstack**은 Cursor 공식 플러그인 저장소(`cursor/plugins`) 안에 있는 스킬 묶음입니다. 만든 사람은 poteto(플러그인 정보의 이름은 Lauren Tan)이고, README에서 Meta·Netflix·Cursor에서 일했고 React 코어 팀에서 React Compiler를 만든다고 소개합니다.
 - 목표는 코드 양을 늘리는 것이 아니라 반대입니다. "빨리 가려면 먼저 깊이 가라", "덜 쓰되 품질 높은 코드"가 구호입니다. 에이전트 하나를 믿을 수 있어야 여러 개를 동시에 돌릴 수 있다는 생각입니다.
 - 공개 시기는 `cursor/plugins`에 pstack 폴더가 처음 들어간 커밋("Add pstack plugin") 날짜인 2026-05-23을 기준으로 적었습니다. 2026-11-11 조회 기준 플러그인 버전은 0.15.36, pstack 폴더를 건드린 커밋은 169개입니다. `cursor/plugins` 저장소 전체의 별은 16,004개인데, 이는 pstack만의 수치가 아닙니다.
+
+![Cursor pstack README의 스킬 호출 예시](img/pstack/skill-examples.png)
 
 ## 핵심 내용
 
@@ -36,7 +39,7 @@ README의 예:
 first, then fix and verify.
 ```
 
-### 플레이북 23개 (일부)
+### 플레이북 22개 (일부)
 
 | 플레이북 | 쓰는 때 |
 |---|---|
@@ -50,7 +53,7 @@ first, then fix and verify.
 | visual parity | 두 구현의 화면을 픽셀 단위로 맞춤 |
 | eval | 스킬·프롬프트 변경이 에이전트 행동에 주는 영향을 가리고 시험 |
 | babysit, shipping | PR을 병합 가능 상태로 끌고 가서 검증 후 넣음 |
-| autonomous run, orchestrate | 멈추지 않고 긴 작업을 끝냄, 여러 날짜리 일을 조정자 하나가 맡음 |
+| autonomous run | 긴 작업을 이어서 수행함 |
 | opening a pr | 작은 커밋들로 PR을 엶. 다른 모든 플레이북의 마지막 단계 |
 
 그 밖에 runtime forensics, trace forensics, authoring a skill, autopilot-full, autopilot-stack, session pickup, pause safely, multi-phase plan, worktree cleanup이 있습니다.
@@ -83,6 +86,10 @@ first, then fix and verify.
 ### 계획 스킬이 없는 이유
 
 README에 따르면 만든 사람은 계획을 믿지 않고 "가장 좋은 명세는 코드"라고 생각합니다. Cursor의 plan 모드와 함께 쓸 수는 있습니다.
+
+### 버그 수정과 성능 개선을 나누는 기준
+
+스크롤을 멈췄는데 목록이 저절로 이동한다면 입력 없이 스크롤 위치가 바뀌는 장면을 먼저 재현합니다. 반대로 위치는 맞고 움직임만 끊긴다면 같은 목록과 기기에서 프레임 시간을 잽니다. 전자는 재현하던 동작이 사라져야 끝나고, 후자는 변경 전후 측정값이 있어야 개선을 판단할 수 있습니다.
 
 ## 써 보려면
 
@@ -123,20 +130,11 @@ Claude Code:
 - 캡처 댓글에 언급된 mattpocock의 스킬과 `grill-me`는 조사하지 않았습니다.
 - 실제 설치와 효과는 직접 확인하지 않았습니다.
 
-## 받은 캡처
-
-![YouTube: 요즘 자꾸 뜨는 pstack 어설프게 말고 제대로 파헤쳐 보기 (영상 정보)](img/pstack/Screenshot_20261028_063810_YouTube.jpg)
-
-캡처 2026-10-28
-
-![YouTube: 같은 영상의 버그 수정 시연 장면과 댓글](img/pstack/Screenshot_20261028_064521_YouTube.jpg)
-
-캡처 2026-10-28
-
 ## 출처
 
-- [cursor/plugins의 pstack README](https://github.com/cursor/plugins/tree/main/pstack) — 소개, 설치, 플레이북 23개, 스킬 목록, 원칙 24개, 빠진 것, 라이선스
+- [cursor/plugins의 pstack README](https://github.com/cursor/plugins/tree/main/pstack) — 소개, 설치, 플레이북 22개, 스킬 목록, 원칙 24개, 빠진 것, 라이선스
 - pstack 폴더의 `plugin.json` — 버전 0.15.36, 만든 사람 이름, 라이선스 (2026-11-11 조회)
 - GitHub 커밋 API(`cursor/plugins`, `path=pstack`) — 첫 커밋 2026-05-23 "Add pstack plugin", 커밋 수 (2026-11-11 조회)
 - [michael-denyer/pstack-claude](https://github.com/michael-denyer/pstack-claude), [backnotprop/pstack](https://github.com/backnotprop/pstack) — README 앞부분과 저장소 정보로 원본과의 관계, 별 수 확인 (2026-11-11 조회)
-- YouTube 영상 "요즘 자꾸 뜨는 pstack 어설프게 말고 제대로 파헤쳐 보기"(김플립 - LLM 코딩, 2026-10-23 게시, 캡처 2026-10-28) — 처음 알게 된 곳. 영상 주소는 캡처에 보이지 않음
+- 처음 참고한 자료는 YouTube 캡처입니다(2026-10-28).
+- [Cursor pstack README의 스킬 호출 예시](https://github.com/cursor/plugins/tree/main/pstack) — 프로젝트는 MIT 라이선스를 따릅니다. 이미지의 별도 이용 조건은 확인하지 못했습니다.

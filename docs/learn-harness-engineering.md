@@ -1,12 +1,13 @@
 ---
 title: Learn Harness Engineering — 하네스 엔지니어링을 0부터 배우는 프로젝트형 강의
 category: 에이전트·하네스
-tags: [Learn Harness Engineering, 하네스 엔지니어링, harness engineering, 강의, 튜토리얼, 코딩 에이전트, AGENTS.md, 루프 엔지니어링, 그래프 엔지니어링, Claude Code 하네스 분석, walkinglabs]
+tags: [하네스 설계, 코딩 에이전트, 코드 품질]
+keywords: [튜토리얼]
 date: 2026-11-11
 released: 2026-03-29
-checked: 2026-11-03
+checked: 2026-12-12
 summary: AI 코딩 에이전트가 안정적으로 일하도록 환경·상태 관리·검증·제어 장치를 만드는 법을 가르치는 무료 공개 강의. 강의 14개와 실습 8개, Pi·Claude Code·Codex·DeepSeek 하네스 분석이 있고 한국어를 포함해 15개 언어로 제공된다. MIT.
-cover: https://raw.githubusercontent.com/walkinglabs/learn-harness-engineering/main/docs/public/screenshots/readme/en-home.png
+cover: img/learn-harness-engineering/lessons.png
 links:
   - GitHub | https://github.com/walkinglabs/learn-harness-engineering
   - 강의 사이트 | https://walkinglabs.github.io/learn-harness-engineering/
@@ -19,7 +20,7 @@ links:
 - 만든 곳은 GitHub 조직 walkinglabs입니다. OpenAI와 Anthropic이 공개한 하네스 관련 글들을 핵심 참고 자료로 삼았다고 밝힙니다.
 - 공개 시기는 저장소 생성일 2026-03-29를 기준으로 적었습니다. 별 24,245개, 포크 2,781개, 마지막 푸시 2026-10-22(2026-11-11 조회). 캡처한 글은 "스타 2만 2천 개를 넘었다"고 했고, 글에 붙은 저장소 카드에는 23k, 기여자 24명으로 보입니다.
 
-![강의 첫 화면](https://raw.githubusercontent.com/walkinglabs/learn-harness-engineering/main/docs/public/screenshots/readme/en-home.png)
+![Learn Harness Engineering 강의 첫 화면](img/learn-harness-engineering/lessons.png)
 
 ## 핵심 내용
 
@@ -77,6 +78,10 @@ claude-progress.md   세션 진행 기록
 - `skills/harness-creator/` 스킬이 이 구성을 내 프로젝트에 깔아 줍니다.
 - `tools/audit-harness.sh`는 기존 저장소가 다섯 하위 시스템을 갖췄는지 점검하는 셸 스크립트입니다(Node.js 불필요).
 
+### 강의 하나를 작은 실험으로 바꾸기
+
+할 일 목록을 수정하는 에이전트에 “완료 항목만 숨겨 줘”라고 시킵니다. 첫 실행에서는 결과 파일만 보고, 두 번째에는 파일을 읽고 수정하고 검사한 순서도 남깁니다. 실패한 실행이 같은 파일을 반복해서 읽었는지, 저장 후 검사를 생략했는지 확인하면 다음에 추가할 도구나 종료 조건을 정할 수 있습니다.
+
 ## 써 보려면
 
 - 강의 사이트에서 바로 읽습니다. 언어는 English, 简体中文, 繁體中文, 日本語, **한국어**, Español, Français, Русский, Deutsch, العربية, Tiếng Việt, Oʻzbekcha, Türkçe, Portuguese (BR), Українська의 15개입니다.
@@ -90,15 +95,10 @@ claude-progress.md   세션 진행 기록
 - 공식 제품 문서가 아니라 외부에서 분석한 글이므로, Claude Code나 Codex 내부 구조에 대한 설명은 각 회사의 공식 문서와 다를 수 있습니다.
 - 저장소 주제 태그에 `dsh`, `dsh-plugin`이 달려 있습니다. DeepSeek Harness와 연결된 부분이 있어 보이나 내용은 확인하지 않았습니다. 관련 문서: [deepseek-bot](deepseek-bot.md).
 
-## 받은 캡처
-
-![Learn Harness Engineering을 소개하는 Threads 글](img/learn-harness-engineering/Screenshot_20261103_130617_Threads.jpg)
-
-캡처 2026-11-03
-
 ## 출처
 
 - [walkinglabs/learn-harness-engineering 저장소 README](https://github.com/walkinglabs/learn-harness-engineering) — 강의·실습 목차, 갱신 내역, 하네스 분석 요약, 빠른 시작 구성, 지원 언어, 스킬과 도구
 - [GitHub 저장소 API 정보](https://api.github.com/repos/walkinglabs/learn-harness-engineering) — 별·포크 수, 생성일, 마지막 푸시, 라이선스 (2026-11-11 조회)
 - [강의 사이트](https://walkinglabs.github.io/learn-harness-engineering/) — 주소가 열리는 것만 확인
-- Threads 글(aaron_place_h, AI Threads 커뮤니티) 캡처 — 출발점. 글 속 링크는 `github.com/walki…`까지만 보임
+- 처음 참고한 자료는 Threads 캡처입니다(2026-11-03).
+- [Learn Harness Engineering 강의 첫 화면](https://github.com/walkinglabs/learn-harness-engineering) · [원본 파일](https://raw.githubusercontent.com/walkinglabs/learn-harness-engineering/main/docs/public/screenshots/readme/en-home.png) — 프로젝트는 MIT 라이선스를 따릅니다. 이미지의 별도 이용 조건은 확인하지 못했습니다.

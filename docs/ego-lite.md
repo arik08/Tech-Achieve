@@ -1,12 +1,13 @@
 ---
 title: ego lite — 코딩 에이전트와 함께 쓰는 브라우저 (Aside와 비교)
 category: 에이전트·하네스
-tags: [ego lite, 에고 라이트, ego-browser, citrolabs, AI 브라우저, 에이전트 브라우저, 브라우저 자동화, Aside, 어사이드, Claude Code, Codex, 로그인 상태 공유, Windows, Space]
+tags: [웹 자동화, 코딩 에이전트]
+keywords: [에고 라이트, 에이전트 브라우저, 브라우저 자동화, 어사이드, 로그인 상태 공유]
 date: 2026-11-11
 released: 2026-04-16
-checked: 2026-10-21
+checked: 2026-12-12
 summary: Claude Code나 Codex 같은 에이전트가 내 로그인 상태를 그대로 쓰면서, 내 화면을 빼앗지 않고 별도 작업 공간(Space)에서 웹 작업을 하게 해 주는 무료 브라우저. macOS와 Windows를 지원한다. 같은 때 화제가 된 AI 브라우저 Aside와의 차이도 정리했다.
-cover: https://raw.githubusercontent.com/citrolabs/ego-lite/main/docs/assets/banner.png
+cover: img/ego-lite/benchmark.jpg
 links:
   - GitHub | https://github.com/citrolabs/ego-lite
   - 공식 사이트 | https://lite.ego.app
@@ -22,8 +23,6 @@ links:
 - 공개 시기는 저장소 생성일인 2026-04-16을 기준으로 적었습니다. 최신 릴리스는 v2.2.0(2026-11-05)입니다.
 - GitHub 별 22,512개, 포크 1,275개 (2026-11-11 조회).
 - 받은 글은 "AI 브라우저 전쟁 중, Aside vs ego lite, ego lite Windows 베타 출시"라는 짧은 소식이었습니다.
-
-![ego lite 배너](https://raw.githubusercontent.com/citrolabs/ego-lite/main/docs/assets/banner.png)
 
 ## 핵심 내용
 
@@ -44,7 +43,7 @@ README는 기존 도구(browser-use, agent-browser 등)를 "브라우저로 가�
 
 실제 웹사이트에서 하는 복잡한 자동화 작업 31개(Real-World Bench)를 다른 도구 네 가지(Browser Harness, playwright-cli, chrome-devtools-cli, agent-browser)와 같은 에이전트, 같은 모델로 돌렸더니 ego-browser가 47~63% 더 빨리 끝냈다고 합니다. 만든 쪽이 잰 수치입니다.
 
-![Real-World Bench 결과](https://raw.githubusercontent.com/citrolabs/ego-lite/main/docs/assets/real-world-bench.jpg)
+![ego lite 제작사가 공개한 Real-World Bench 결과](img/ego-lite/benchmark.jpg)
 
 ### Windows 지원
 
@@ -66,6 +65,10 @@ README는 기존 도구(browser-use, agent-browser 등)를 "브라우저로 가�
 | 안전장치 | 데이터는 내 기기에 보관, 수집은 기본 제품 신호로 한정한다고 밝힘 | 비밀번호는 사이트에 자동 입력되고 에이전트에게 노출되지 않음. 결제·게시·메시지 같은 민감한 동작은 사용자 확인 필요 |
 
 Aside 쪽 내용은 aside.com과 Y Combinator 회사 소개를 2026-11-11에 조회한 것입니다. Aside의 공개 시기는 2026년 6월 하순이라는 2차 보도만 있고 1차 자료로는 확인하지 못했습니다. Aside의 공개 저장소는 찾지 못했습니다.
+
+### 작업 공간을 나누면 계정도 분리될까
+
+사람과 에이전트가 서로 다른 탭을 봐도 같은 서비스의 로그인 상태를 공유할 수 있습니다. 시험용 계정으로 한 공간에서 로그아웃한 뒤 다른 공간을 새로 고쳐 보세요. 업무용과 개인용 계정을 구분해야 한다면 창이 분리되는지와 인증 상태가 분리되는지를 따로 확인해야 합니다.
 
 ## 써 보려면
 
@@ -92,12 +95,6 @@ npx skills add citrolabs/ego-lite
 - 사내 PC에 설치하려면 Chrome 데이터 이전과 외부 접속 여부를 보안 부서와 먼저 확인해야 합니다.
 - 두 제품 모두 직접 설치해 써 보지 않았습니다.
 
-## 받은 캡처
-
-![Threads에서 본 Aside vs ego lite 글과 댓글](img/ego-lite/Screenshot_20261021_113459_Threads.jpg)
-
-캡처 2026-10-21
-
 ## 출처
 
 - [citrolabs/ego-lite 저장소 README](https://github.com/citrolabs/ego-lite) — 소개, 특징, 비교표, 자체 성능 자료, 설치 방법, 지원 환경, 라이선스
@@ -105,4 +102,5 @@ npx skills add citrolabs/ego-lite
 - [lite.ego.app](https://lite.ego.app), [문서](https://lite.ego.app/document/) — 주소가 열리는 것만 확인
 - [aside.com](https://aside.com) — Aside 소개, 지원 환경, 구독 연결, 안전장치 (2026-11-11 조회)
 - [Y Combinator: Aside](https://www.ycombinator.com/companies/aside) — 배치, 창업자, 위치
-- Threads chegom.work 글 (캡처) — 처음 받은 정보
+- 처음 참고한 자료는 Threads 캡처입니다(2026-10-21).
+- [ego lite 제작사가 공개한 Real-World Bench 결과](https://github.com/citrolabs/ego-lite) · [원본 파일](https://raw.githubusercontent.com/citrolabs/ego-lite/main/docs/assets/real-world-bench.jpg) — 프로젝트는 MIT 라이선스를 따릅니다. 이미지의 별도 이용 조건은 확인하지 못했습니다.

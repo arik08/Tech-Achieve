@@ -1,10 +1,11 @@
 ---
 title: Cohere Transcribe 2 — 한국어 등 14개 언어를 받아쓰는 오픈 웨이트 모델
 category: 모델
-tags: [Cohere, Transcribe 2, 음성 인식, ASR, 받아쓰기, 음성 전사, 타임스탬프, 다국어, 한국어]
+tags: [음성 인식, 모델 추론, 벤치마크]
+keywords: [음성 전사, 다국어]
 date: 2026-12-08
 released: 2026-12-07
-checked: 2026-12-08
+checked: 2026-12-12
 summary: Cohere의 2B·450M 음성 인식 모델이다. 한국어를 포함한 14개 언어를 지원하며, 자동 언어 감지·단어별 시각·원문형 또는 정리형 전사를 제공한다. 가중치는 Apache 2.0으로 공개됐다.
 cover: img/cohere-transcribe-2/cover.png
 origin: https://cohere.com/blog/transcribe-2
@@ -55,6 +56,10 @@ Cohere 공식 발표에 실린 Transcribe 2 대표 이미지.
 
 Cohere는 공개 영어 데이터셋 7개의 평균 WER을 Transcribe 2 4.39%, Nano 5.22%로 보고했습니다. 단어 오류율(WER)은 낮을수록 좋습니다. Cohere가 선택한 데이터와 실행 조건에서 얻은 발표 당시 결과이며, 독립 기관의 종합 순위나 모든 음성 환경의 성능을 뜻하지 않습니다.
 
+### 회의록에서 숫자가 바뀌는 순간
+
+“열다섯 개, 아, 쉰 개로 바꿔 주세요”를 예로 들어 보겠습니다. 발언을 인용할 때는 정정 전후를 모두 남기는 편이 좋습니다. 발주 수량을 뽑을 때는 마지막 값인 50개와 그 말을 한 시각이 필요합니다. 같은 녹음을 두 모드로 전사해 정정 표현이 남았는지, 숫자와 단위가 맞는지, 해당 시각을 누르면 원음으로 돌아갈 수 있는지 확인해 보세요.
+
 ## 써 보려면
 
 API는 `POST /v2/audio/transcriptions`에 음성 파일을 보내 사용합니다. Cohere 문서는 FLAC, MP3, MPEG, MPGA, OGG, WAV를 지원한다고 안내합니다.
@@ -85,4 +90,4 @@ curl https://api.cohere.com/v2/audio/transcriptions \
 - [Cohere Transcribe 문서](https://docs.cohere.com/v2/docs/transcribe) — 모델 비교, 입력 파일 형식과 API 안내.
 - [CohereLabs 2B 모델 카드](https://huggingface.co/CohereLabs/cohere-transcribe-2.0), [Nano 모델 카드](https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano) — 구조, 언어, 가중치 라이선스.
 - [Hugging Face 데모](https://huggingface.co/spaces/CohereLabs/cohere-transcribe-2.0) — 브라우저에서 체험하는 공식 Space.
-- 대표 이미지는 Cohere 공식 발표에서 가져왔습니다. (출처 링크 상단 참조)
+- [Cohere 공식 발표](https://cohere.com/blog/transcribe-2) — 이미지의 별도 이용 조건은 확인하지 못했습니다.

@@ -1,12 +1,13 @@
 ---
-title: Diagram Design — 에이전트가 편집 디자인 수준의 다이어그램을 그리게 하는 스킬
+title: Diagram Design — 설명을 HTML과 SVG 다이어그램으로 바꾸는 스킬
 category: 스킬·플러그인·MCP
-tags: [다이어그램, 에이전트 스킬, SVG, Claude Code, Codex, Mermaid 대안, 시각화, 아키텍처 도식]
+tags: [시각화, 그래픽 디자인]
+keywords: [에이전트 스킬, Mermaid 대안, 아키텍처 도식]
 date: 2026-11-11
 released: 2026-04-16
-checked: 2026-11-11
-summary: 말로 설명하면 에이전트가 HTML+SVG 파일 하나로 다이어그램을 그려 주는 Agent Skill. 45가지 유형을 지원하고, 내 사이트의 색과 글꼴을 뽑아 브랜드에 맞춘다. MIT 라이선스.
-cover: https://raw.githubusercontent.com/cathrynlavery/diagram-design/main/docs/screenshots/architecture.png
+checked: 2026-12-12
+summary: 설명을 바탕으로 HTML 파일에 SVG 다이어그램을 그리는 스킬입니다. 54가지 유형을 제공하며 사이트에서 쓰는 색과 글꼴을 반영할 수 있습니다.
+cover: img/diagram-design/architecture.png
 origin: https://github.com/cathrynlavery/diagram-design
 links:
   - GitHub | https://github.com/cathrynlavery/diagram-design
@@ -21,7 +22,7 @@ links:
 - 만든 사람은 Cathryn Lavery(회사 LittleMight)입니다. 블로그 글에 넣을 도식을 모델에게 시키면 흔한 둥근 상자 그림만 나와서, 원하는 "취향"을 규칙으로 적어 둔 것이 출발점이라고 README에 밝혔습니다.
 - 조사 시점(2026-11-11) 기준 GitHub 별 약 66,400개, 포크 약 4,400개, 플러그인 버전 2.6.153입니다. 공개 시기는 저장소 생성일인 2026-04-16을 기준으로 적었습니다(첫 릴리스 날짜는 따로 확인하지 않았습니다). 조사 전날(11-10)까지 커밋이 올라왔습니다.
 
-![스킬로 그린 아키텍처 다이어그램 예시](https://raw.githubusercontent.com/cathrynlavery/diagram-design/main/docs/screenshots/architecture.png)
+![Diagram Design으로 그린 시스템 구성도](img/diagram-design/architecture.png)
 
 ## 핵심 내용
 
@@ -42,7 +43,7 @@ README가 밝힌 원칙은 다음과 같습니다.
 - 기본 설정에서는 Google Fonts에서 글꼴(Instrument Serif, Geist, Geist Mono)을 불러오는 것이 유일한 네트워크 요청입니다. 시스템 글꼴로 바꾸면 요청이 전혀 없습니다. 사내망처럼 외부 접속이 막힌 곳에서는 이 설정이 필요합니다.
 - SVG에 `role="img"`와 제목·설명을 넣어 접근성을 챙깁니다.
 
-### 지원 유형 (45가지)
+### 54가지 지원 유형 중 일부
 
 | 묶음 | 유형 |
 |---|---|
@@ -53,7 +54,7 @@ README가 밝힌 원칙은 다음과 같습니다.
 | 계획·전략 | 타임라인, 간트, 칸반, 스토리 맵, 사분면, 워들리 맵, 벤, 피라미드·깔때기, 피시본 |
 | 입체 | 분해 축측도(부품을 한 축으로 띄운 그림), 축측 평면도(사무실·캠퍼스) |
 
-묶음은 이 문서에서 보기 좋게 나눈 것이고, 저장소는 01~45번 번호로 관리합니다. 일부 유형은 변형을 포함합니다(선 차트에 슬로프그래프·범프 차트, 산점도에 버블·박스 플롯 등).
+묶음은 이 문서에서 보기 좋게 나눈 것이고, [공식 갤러리](https://cathrynlavery.github.io/diagram-design/)에는 54가지 유형이 있습니다(2026-12-12 조회). 일부 유형은 변형을 포함합니다(선 차트에 슬로프그래프·범프 차트, 산점도에 버블·박스 플롯 등).
 
 ### 브랜드 맞추기 (온보딩)
 
@@ -71,6 +72,10 @@ README가 밝힌 원칙은 다음과 같습니다.
 | 배치 | 자동 | 수동 | 에이전트가 4px 격자에 배치 |
 | 결과물 | GitHub에서 렌더되는 텍스트 | 편집 가능한 원본 파일 | 인라인 SVG가 든 HTML 한 개 |
 | 기존 도식 | | | Mermaid, draw.io, Excalidraw, PlantUML 파일을 다시 그려 줌 |
+
+### 한 장에 두 질문을 섞지 않는 법
+
+주문이 어떤 서비스를 거치는지 설명하려면 상자에 서비스 이름을, 화살표에 주고받는 데이터를 씁니다. 반품이 어느 단계에서 많이 생기는지 보여 주려면 단계별 주문 수와 이탈률을 비교하는 그림이 낫습니다. 같은 주문 자료라도 독자가 따라가야 할 것이 경로인지 수량인지 먼저 정하면 유형을 고르기 쉽습니다.
 
 ## 써 보려면
 
@@ -111,3 +116,4 @@ codex plugin add diagram-design@diagram-design
 - [GitHub 저장소 API 정보](https://api.github.com/repos/cathrynlavery/diagram-design) — 별·포크 수, 생성일, 최근 커밋일, 라이선스 (2026-11-11 조회)
 - [.claude-plugin/plugin.json](https://github.com/cathrynlavery/diagram-design/blob/main/.claude-plugin/plugin.json) — 플러그인 버전, 만든 사람
 - [diagramdesign.dev](https://diagramdesign.dev), [갤러리](https://cathrynlavery.github.io/diagram-design/) — 주소가 열리는 것만 확인
+- [Diagram Design으로 그린 시스템 구성도](https://github.com/cathrynlavery/diagram-design) · [원본 파일](https://raw.githubusercontent.com/cathrynlavery/diagram-design/main/docs/screenshots/architecture.png) — 프로젝트는 MIT 라이선스를 따릅니다. 이미지의 별도 이용 조건은 확인하지 못했습니다.

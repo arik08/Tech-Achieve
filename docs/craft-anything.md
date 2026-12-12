@@ -1,12 +1,13 @@
 ---
 title: Craft Anything — 웹사이트·앱·게임이 어떻게 만들어졌는지 살펴보고 AI로 내 버전을 다시 만드는 도구
 category: 에이전트·하네스
-tags: [Craft Anything, 복제, 클론, 리버스 엔지니어링, 클린룸, Rust, MCP, Claude Code, 웹사이트 복제, 게임 복제, ArtCraft, REA, 깃허브 트렌드]
+tags: [웹사이트 재현, 코딩 에이전트, 게임 제작]
+keywords: [클론, 리버스 엔지니어링, 웹사이트 복제, 게임 복제]
 date: 2026-11-11
 released: 2026-10-31
-checked: 2026-11-10
+checked: 2026-12-12
 summary: 대상(웹사이트, 앱, 게임)을 지정하고 원하는 것을 말하면, 원본을 조사하고 코딩 에이전트가 새 프로젝트를 만든 뒤 원본과 비교해 다듬는 오픈소스 도구. 순수 Rust 엔진에 도구 320개가 있고, 데스크톱 앱·CLI·MCP 서버로 쓴다. 기본은 원본 내부를 읽지 않는 클린룸 방식. 초기 알파.
-cover: https://raw.githubusercontent.com/storytold/craft-anything/main/docs/images/project-website.png
+cover: img/craft-anything/project.png
 links:
   - GitHub | https://github.com/storytold/craft-anything
   - 공식 사이트 | https://getartcraft.com/apps/craft-anything
@@ -21,7 +22,7 @@ links:
 - 조사 엔진은 전부 Rust로 짰고, 데스크톱 앱·CLI·MCP 서버가 같은 엔진을 씁니다.
 - 공개 시기는 저장소 생성일이자 첫 릴리스 v0.1.0이 나온 2026-10-31을 기준으로 적었습니다. 별 약 27,600개, 포크 약 5,600개, 최신 릴리스 v0.6.0(2026-11-09)입니다 (2026-11-11 조회).
 
-![웹사이트 프로젝트 화면: 원본과 얼마나 닮았는지, 승인 카드, 남은 단계가 보입니다](https://raw.githubusercontent.com/storytold/craft-anything/main/docs/images/project-website.png)
+![Craft Anything에서 웹사이트를 분석하는 프로젝트 화면](img/craft-anything/project.png)
 
 ## 핵심 내용
 
@@ -55,6 +56,10 @@ README는 클린룸이 "도구가 무엇을 내주고 거절하느냐"의 규칙
 - 모든 도구가 CLI 명령이자 MCP 도구입니다. 조사만 할 때는 AI가 필요 없습니다.
 - 제작에는 내 컴퓨터에 로그인된 코딩 에이전트가 필요합니다. Claude Code를 가장 먼저 지원하며, 사용자의 `claude` 프로그램을 수정 없이 그대로 실행합니다. Codex 어댑터는 있지만 실제 설치에서 검증되지 않았다고 합니다. GitHub Copilot CLI와 Grok Build는 ACP로 연결합니다.
 
+### 예약 달력을 다시 설계하는 경우
+
+직접 만든 예약 화면에서 빈 날짜, 마감일, 선택한 날짜를 차례로 기록합니다. 새 구현에는 “마감일은 선택할 수 없다”처럼 관찰한 규칙과 직접 준비한 예시 데이터만 넘깁니다. 검토할 때는 모양이 닮았는지와 함께 키보드 선택, 예약 취소 후 상태 복구도 확인합니다. 로고와 사진의 사용 허락은 별도로 확인해야 합니다.
+
 ## 써 보려면
 
 설치 파일은 [Releases](https://github.com/storytold/craft-anything/releases)에 있습니다. Windows(x64·arm64·x86의 `.msi`와 포터블 zip), macOS(유니버설 `.dmg`), Linux(AppImage, Flatpak, deb, rpm, tarball), FreeBSD, 웹(WebAssembly 뷰어)용이 있습니다.
@@ -81,18 +86,12 @@ craft-anything-cli mcp
 
 ## 눈여겨볼 점
 
-- **초기 알파입니다.** README의 상태표에 따르면 오늘 되는 것은 데스크톱 앱·CLI·MCP 서버, Claude Code를 쓰는 네 단계 작업, 세 화면 폭의 웹사이트 대조, Unity·Unreal·Godot 게임 재제작, Ghidra를 쓰는 Deep 모드입니다. API 키나 다른 코딩 에이전트로 만드는 것은 "만들었지만 실제로 돌려 보지 않음", 앱·게임의 동작 대조는 "부분적"입니다.
+- **초기 알파입니다.** README의 상태표에 따르면 지원하는 기능은 데스크톱 앱·CLI·MCP 서버, Claude Code를 쓰는 네 단계 작업, 세 화면 폭의 웹사이트 대조, Unity·Unreal·Godot 게임 재제작, Ghidra를 쓰는 Deep 모드입니다. API 키나 다른 코딩 에이전트로 만드는 것은 "만들었지만 실제로 돌려 보지 않음", 앱·게임의 동작 대조는 "부분적"입니다.
 - **사용 범위.** 내가 소유했거나 살펴봐도 되는 소프트웨어에만 쓰라고 합니다. DRM·로그인·안티치트를 우회하지 않으며, 에이전트에게 로고·사진·글을 베끼지 말라고 지시한다고 합니다. 남의 서비스를 복제해 공개하는 일의 법적 문제는 이 도구가 해결해 주지 않습니다.
 - **의존성 설치는 코드를 실행합니다.** 만들어진 프로젝트의 `npm install` 등은 내 컴퓨터에서 설치 스크립트를 돌립니다. `npm`을 "항상 허용"하면 이후 npm 명령이 묻지 않고 실행되니, 믿을 수 있는 프로젝트에서만 하라고 README가 경고합니다.
 - **"REA 2.0"이라는 말은 영상의 표현입니다.** 캡처 속 YouTube 썸네일은 이 도구를 "REA2.0"으로 소개하지만, Craft Anything README에는 REA라는 말이 없습니다. REA(Reverse Engineer Anything)는 `morluto/rea`라는 별개의 저장소로 따로 있습니다(2026-04-14 생성, 2026-11-11 조회). 두 프로젝트가 이어진 것인지는 확인 못 함.
 - **"깃허브 트렌드 1위"**라는 영상 제목의 주장은 확인하지 못했습니다. 영상 자체도 열어 보지 않았고, 영상 주소는 캡처에 없습니다.
 - 직접 설치해 돌려 보지 않았습니다. 위 내용은 저장소 README와 메타데이터를 읽은 것입니다. 자세한 검증 내역이 있다는 `docs/STATUS.md`는 열어 보지 않았습니다.
-
-## 받은 캡처
-
-![YouTube 홈 화면의 Craft Anything 소개 영상 썸네일](img/craft-anything/Screenshot_20261110_070635_YouTube.jpg)
-
-캡처 2026-11-10
 
 ## 출처
 
@@ -100,4 +99,5 @@ craft-anything-cli mcp
 - [GitHub 저장소 API 정보](https://api.github.com/repos/storytold/craft-anything) — 별·포크 수, 생성일, 릴리스 여섯 개의 날짜, 라이선스 항목 (2026-11-11 조회)
 - [morluto/rea 저장소 정보](https://github.com/morluto/rea) — REA가 별개의 저장소라는 것, 생성일 (2026-11-11 조회)
 - [getartcraft.com의 Craft Anything 페이지](https://getartcraft.com/apps/craft-anything) — 주소가 열리는 것만 확인
-- YouTube 영상(문외인 Layperson, 캡처의 썸네일과 제목) — 처음 받은 자료. 영상은 열어 보지 않음
+- 처음 참고한 자료는 YouTube 캡처입니다(2026-11-10).
+- [Craft Anything에서 웹사이트를 분석하는 프로젝트 화면](https://github.com/storytold/craft-anything) · [원본 파일](https://raw.githubusercontent.com/storytold/craft-anything/main/docs/images/project-website.png) — 코드에는 MIT 또는 Apache-2.0을 선택할 수 있습니다. 이미지의 별도 이용 조건은 확인하지 못했습니다.

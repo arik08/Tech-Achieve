@@ -1,9 +1,10 @@
 ---
 title: OpenAI Agents API의 Memory와 History — 다음 세션에서 메모와 대화 찾기
 category: 개발 도구
-tags: [OpenAI Agents API, Memory, History, 세션 기억, 대화 검색, 에이전트 API, 저장소, MCP와 에이전트]
+tags: [에이전트 메모리, 컨텍스트 관리, API 연동]
+keywords: [세션 기억, 에이전트 API, MCP와 에이전트]
 date: 2026-12-08
-checked: 2026-12-06
+checked: 2026-12-12
 summary: Agents API에 Memory와 History 저장소를 연결하면 에이전트가 이전 세션의 메모를 읽고 대화를 검색할 수 있다. Memory는 수정 가능한 텍스트 노트, History는 세션의 대화 기록을 맡는다.
 cover: img/openai-agents-memory-history/memory-history.png
 origin: https://developers.openai.com/api/docs/guides/agents-api/sessions/memory-and-history
@@ -17,7 +18,7 @@ links:
 
 OpenAI Agents API에는 세션을 넘어 메모와 대화를 이어 보는 `memory`와 `history` 도구가 있습니다. 공식 문서는 Memory를 수정할 수 있는 텍스트 노트, History를 연결된 세션의 대화 기록으로 구분합니다.
 
-캡처는 2026-12-06 자료입니다. 공식 가이드는 2026-12-08 확인했습니다. 정확한 공개일은 가이드에서 확인하지 못했습니다.
+캡처는 2026-12-06 자료입니다. 공식 가이드는 2026-12-12에 다시 확인했습니다. 정확한 공개일은 가이드에서 확인하지 못했습니다.
 
 ![OpenAI Agents API 공식 Memory and history 안내 이미지](img/openai-agents-memory-history/memory-history.png)
 
@@ -37,6 +38,10 @@ OpenAI Agents API에는 세션을 넘어 메모와 대화를 이어 보는 `memo
 ### 세션마다 저장소를 이어 붙입니다
 
 공식 가이드는 저장소를 만든 뒤 ID를 `agent.tools`에 지정하는 흐름을 안내합니다. 세션을 만들 때 도구 설정을 바꾸면 저장된 에이전트의 도구 목록을 통째로 덮어쓰므로, 유지할 도구를 모두 다시 적어야 합니다.
+
+### 선호를 고쳐도 지난 발언은 남아야 할 때
+
+지난주에 “보고서는 PDF로 주세요”라고 했다가 오늘 “이제부터는 표로 주세요”라고 요청했다고 합시다. 다음 보고서를 만들 때는 수정한 선호를 읽습니다. 반면 지난주에 어떤 형식을 요청했는지 물으면 당시 대화를 찾아 인용합니다. 메모리를 고친 뒤 두 질문을 따로 해 보면 이전 기록까지 덮어썼는지 알 수 있습니다.
 
 ## 써 보려면
 
@@ -63,3 +68,4 @@ OpenAI Agents API에는 세션을 넘어 메모와 대화를 이어 보는 `memo
 - [Reuse memory and history across sessions](https://developers.openai.com/api/docs/guides/agents-api/sessions/memory-and-history) — 도구 정의, store 생성·재사용, 대화 조회.
 - [Run and continue sessions](https://developers.openai.com/api/docs/guides/agents-api/sessions) — 세션 동작과 기록.
 - [Configuring Agents](https://developers.openai.com/api/docs/guides/agents-api/configuration) — 에이전트 설정과 저장소 연결.
+- [OpenAI의 메모리와 기록 안내](https://developers.openai.com/api/docs/guides/agents-api/sessions/memory-and-history) — 이미지의 별도 이용 조건은 확인하지 못했습니다.

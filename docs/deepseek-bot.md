@@ -1,12 +1,13 @@
 ---
 title: deepseek-bot — DeepSeek Harness에 기억과 메신저 연결을 얹는 플러그인
 category: 에이전트·하네스
-tags: [deepseek-bot, 딥시크봇, DeepSeek Harness, dsh, 에이전트 메모리, 메신저 게이트웨이, Slack, Discord, Telegram, 상시 에이전트, rlaope]
+tags: [에이전트 메모리, 하네스 설계]
+keywords: [딥시크봇, 메신저 게이트웨이]
 date: 2026-11-11
 released: 2026-10-06
-checked: 2026-11-03
+checked: 2026-12-12
 summary: DeepSeek가 공개한 에이전트 하네스(DeepSeek Harness, dsh) 위에 대화 간 기억과 Slack·Discord·Telegram 연결만 가볍게 얹은 개인 제작 오픈소스 플러그인. 터미널에서 `dsh`만 치면 기억하는 상시 에이전트가 된다. macOS 전용, MIT.
-cover: https://raw.githubusercontent.com/rlaope/deepseek-bot/master/docs/assets/poster.jpg
+cover: img/deepseek-bot/deepseek-bot.jpeg
 links:
   - GitHub | https://github.com/rlaope/deepseek-bot
   - 설치 문서 | https://github.com/rlaope/deepseek-bot/blob/master/docs/setup.md
@@ -20,7 +21,7 @@ links:
 - 만든 사람은 GitHub 사용자 rlaope(oh-my-hermes 제작자)입니다. DeepSeek와 무관한 개인 프로젝트라고 README에 밝혔습니다.
 - 공개 시기는 저장소 생성일 2026-10-06을 기준으로 적었습니다. GitHub 릴리스는 등록된 것이 없었습니다. 별 229개, 포크 25개, 마지막 푸시 2026-11-08(2026-11-11 조회).
 
-![deepseek-bot 포스터](https://raw.githubusercontent.com/rlaope/deepseek-bot/master/docs/assets/poster.jpg)
+![deepseek-bot 프로젝트 포스터](img/deepseek-bot/deepseek-bot.jpeg)
 
 ## 핵심 내용
 
@@ -42,6 +43,10 @@ links:
 
 캡처한 글은 "딥시크 하네스를 그록봇이나 헤르메스 에이전트처럼 쓸 수 있는 것"이라고 설명합니다. 곧 코딩용 하네스를 메신저에 상주하는 개인 비서형 에이전트로 쓰게 해 주는 층입니다.
 
+### 같은 대화방에 다시 연결되면 무엇이 남을까
+
+테스트 방에서만 쓸 별명을 정한 뒤 프로그램을 다시 시작합니다. 첫 메시지가 도착했는지, 별명을 기억하는지, 다른 방에서도 그 별명이 튀어나오는지 차례로 확인합니다. 메시지 전달 문제와 대화 저장 문제, 대화방별 기록이 섞이는 문제를 구분할 수 있습니다.
+
 ## 써 보려면
 
 ```sh
@@ -62,15 +67,10 @@ dsh
 - README의 데모는 후원사 OpenGateway 경로로 녹화했다고 밝혀 두었습니다.
 - 직접 설치해 보지는 않았습니다. `docs/how-it-works.md`, `SPEC.md`도 열어 보지 않았습니다.
 
-## 받은 캡처
-
-![deepseek-bot을 소개하는 Threads 글](img/deepseek-bot/Screenshot_20261103_110959_Threads.jpg)
-
-캡처 2026-11-03 (같은 화면 아래쪽의 다른 사람 글은 이 문서와 관계없습니다)
-
 ## 출처
 
 - [rlaope/deepseek-bot 저장소 README](https://github.com/rlaope/deepseek-bot) — 기능, 설치, 검증 범위, 한계, 라이선스
 - [GitHub 저장소 API 정보: rlaope/deepseek-bot](https://api.github.com/repos/rlaope/deepseek-bot) — 별·포크 수, 생성일, 마지막 푸시 (2026-11-11 조회)
 - [GitHub 저장소 API 정보: deepseek-ai/deepseek-harness](https://api.github.com/repos/deepseek-ai/deepseek-harness) — 생성일, 별 수, 라이선스, 최근 릴리스 (2026-11-11 조회)
-- Threads 글(rlaope) 캡처 — 출발점. 글 속 링크는 `github.com/rlaop…`까지만 보임
+- 처음 참고한 자료는 Threads 캡처입니다(2026-11-03).
+- [deepseek-bot 프로젝트 포스터](https://github.com/rlaope/deepseek-bot) · [원본 파일](https://raw.githubusercontent.com/rlaope/deepseek-bot/master/docs/assets/poster.jpg) — 프로젝트는 MIT 라이선스를 따릅니다. 이미지의 별도 이용 조건은 확인하지 못했습니다.

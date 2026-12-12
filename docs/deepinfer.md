@@ -1,12 +1,13 @@
 ---
 title: DeepInfer — DeepSeek이 공개한 자사 서비스용 대규모 추론 프레임워크
 category: 개발 도구
-tags: [DeepInfer, 딥인퍼, DeepSeek, 딥시크, 추론 프레임워크, 추론 엔진, 모델 서빙, DeepSeek-V4.1-Flash, vLLM, deepseek-recipe, 구조화 출력, 결정적 샘플링, Ascend]
+tags: [모델 추론, 벤치마크]
+keywords: [딥인퍼, 딥시크, 추론 엔진, 모델 서빙]
 date: 2026-11-11
 released: 2026-10-20
-checked: 2026-10-21
+checked: 2026-12-12
 summary: DeepSeek이 실제 서비스에 쓰는 추론 프레임워크를 오픈소스로 낸 것. 지금은 DeepSeek-V4.1-Flash의 오프라인 추론을 지원하고, NVIDIA SM100 GPU와 Huawei Ascend 950 NPU에서 돈다. Apache 2.0 라이선스.
-cover: https://raw.githubusercontent.com/deepseek-ai/DeepInfer/main/doc/images/decode_pareto.png
+cover: img/deepinfer/decode.png
 origin: https://github.com/deepseek-ai/DeepInfer
 links:
   - GitHub | https://github.com/deepseek-ai/DeepInfer
@@ -21,7 +22,7 @@ links:
 - 공개 시기는 첫 커밋 날짜인 2026-10-20을 기준으로 적었습니다(저장소 생성은 2026-10-16). 릴리스 태그는 없습니다.
 - GitHub 별 25,846개, 포크 3,169개, 마지막 푸시 2026-11-03 (2026-11-11 조회). 캡처(2026-10-21)에는 별 47개, 포크 0개로 보여 공개 직후에 찍힌 화면입니다.
 
-![디코드 성능: 출력 처리량과 사용자별 속도](https://raw.githubusercontent.com/deepseek-ai/DeepInfer/main/doc/images/decode_pareto.png)
+![DeepInfer의 출력 처리량과 사용자별 생성 속도](img/deepinfer/decode.png)
 
 ## 핵심 내용
 
@@ -70,6 +71,10 @@ README에 프리필(입력 처리)과 디코드(출력 생성) 성능 그래프�
 | deepseek-recipe도 함께 공개 | 저장소는 있으나 생성일이 2026-09-10으로 DeepInfer보다 앞섬. 같은 날 공개됐는지는 확인 못 함 |
 | 앞으로 나올 모델의 추론 코드도 이 저장소에 추가 예정 | README에서 확인 못 함. 원 발표 글은 찾지 못함 |
 
+### 첫 글자가 늦을 때와 다음 글자가 늦을 때
+
+긴 보고서를 읽고 한 줄로 답하는 요청은 입력을 처리하는 시간이 크게 작용합니다. 짧은 질문에 긴 코드를 쓰는 요청은 이후 토큰 생성 속도가 중요합니다. 처리량 그래프를 비교할 때는 입력 길이와 출력 길이, 동시 사용자 수, 장치 구성을 먼저 맞추세요. 전체 초당 토큰이 늘어도 한 사용자의 대기 시간은 길어질 수 있습니다.
+
 ## 써 보려면
 
 필요한 것: Linux, GCC 13 이상, Python 3.12, CUDA 13(NVIDIA) 또는 CANN 9.2(Ascend).
@@ -92,16 +97,11 @@ python examples/offline_inference.py
 - 커밋이 6개뿐입니다(2026-10-20 ~ 2026-11-03, 2026-11-11 조회). 내부 코드를 정리해 올리는 방식으로 보이며, 바깥 기여를 어떻게 받는지는 확인하지 못했습니다.
 - DeepSeek의 공식 발표 글(블로그·X)은 찾아보지 않았습니다. 위 내용은 저장소 README와 메타데이터를 읽은 것입니다.
 
-## 받은 캡처
-
-![Threads에서 본 DeepInfer 공개 소식](img/deepinfer/Screenshot_20261021_075502_Threads.jpg)
-
-캡처 2026-10-21
-
 ## 출처
 
 - [deepseek-ai/DeepInfer 저장소 README](https://github.com/deepseek-ai/DeepInfer) — 소개, 지원 모델·기능·하드웨어, 빠진 구성 요소, 빌드·실행 방법, 라이선스
 - [GitHub 저장소 API 정보](https://api.github.com/repos/deepseek-ai/DeepInfer) — 생성일, 첫 커밋일, 별·포크 수, 마지막 푸시 (2026-11-11 조회)
 - [deepseek-ai/deepseek-recipe 저장소 README](https://github.com/deepseek-ai/deepseek-recipe) — 하는 일, 생성일, 라이선스 (2026-11-11 조회)
 - [DeepSeek-V4.1-Flash-1017 모델 페이지](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017) — 주소가 열리는 것만 확인
-- Threads choi.openai 글 (캡처) — 처음 받은 정보
+- 처음 참고한 자료는 Threads 캡처입니다(2026-10-21).
+- [DeepInfer의 출력 처리량과 사용자별 생성 속도](https://github.com/deepseek-ai/DeepInfer) · [원본 파일](https://raw.githubusercontent.com/deepseek-ai/DeepInfer/main/doc/images/decode_pareto.png) — 프로젝트는 Apache-2.0 라이선스를 따릅니다. 이미지의 별도 이용 조건은 확인하지 못했습니다.

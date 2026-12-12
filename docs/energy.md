@@ -1,12 +1,13 @@
 ---
 title: Energy — 로그인된 브라우저로 업무를 대신 처리하는 데스크톱 AI 에이전트
 category: 에이전트·하네스
-tags: [Energy, 에너지, getenergy, Gabriel Petersson, 가브리엘 피터슨, 업무 자동화, 브라우저 에이전트, 데스크톱 에이전트, 일반 사용자용 에이전트, ChatGPT 구독 연결, Gmail, Slack, Outlook]
+tags: [웹 자동화, 앱 자동화]
+keywords: [에너지, 가브리엘 피터슨, 업무 자동화, 브라우저 에이전트, 데스크톱 에이전트, 일반 사용자용 에이전트, ChatGPT 구독 연결]
 date: 2026-11-11
 released: 2026-08
-checked: 2026-08-10
+checked: 2026-12-12
 summary: 오픈AI 출신 Gabriel Petersson이 만든 업무용 AI 에이전트 앱. 내 계정으로 로그인된 브라우저와 파일, 메일을 오가며 일을 끝까지 처리한다. 무료 요금제는 이미 쓰는 ChatGPT 요금제로 돌아가고, 내려받기는 macOS만 확인됐다.
-cover: https://getenergy.com/og-image.png
+cover: img/energy/workflow.png
 origin: https://getenergy.com
 links:
   - 공식 사이트 | https://getenergy.com
@@ -22,7 +23,7 @@ links:
 - 공개 시기는 2026년 8월로 적었습니다. 근거는 2026-08-06자 보도(RuntimeWire)와 Dealroom의 "2026년 8월 출범" 표기입니다. 공식 사이트에는 출시 날짜가 없고, 출시 글(X)은 주소가 열리는 것만 확인하고 본문은 읽지 못했습니다.
 - 공개 저장소 없음(공식 사이트에서 저장소 링크를 찾지 못했습니다).
 
-![Energy 공식 사이트 대표 이미지](https://getenergy.com/og-image.png)
+![Energy 공식 사이트의 재무 업무 자동화 예시](img/energy/workflow.png)
 
 ## 핵심 내용
 
@@ -57,6 +58,10 @@ links:
 | 기존 ChatGPT나 Claude 구독을 그대로 연결 | ChatGPT 요금제 연결은 요금 페이지에서 확인. **Claude 구독 연결은 공식 페이지에서 확인 못 함**(유료 요금제의 "아무 모델이나 사용"만 있음) |
 | Gmail·Drive·Calendar·Slack·Outlook 연동 | 공식 사이트 FAQ와 일치 |
 
+### 영수증 두 장이 같은 결제처럼 보인다면
+
+같은 날 같은 가게에서 같은 금액을 두 번 쓴 예시를 만듭니다. 금액과 날짜만 맞으면 일치로 처리하는지, 영수증 번호나 거래 시각을 비교하는지, 애매하면 사람에게 넘기는지 봅니다. 자동으로 처리한 건수와 엉뚱한 거래에 붙인 건수를 함께 세면 시연에서 보이지 않던 오류를 확인할 수 있습니다.
+
 ## 써 보려면
 
 - 공식 사이트에서 앱을 내려받습니다. 내려받기는 **macOS용만** 보였습니다. Windows·Linux·모바일은 언급이 없습니다(2026-11-11 조회).
@@ -70,16 +75,11 @@ links:
 - 받은 글의 "샌프란시스코 밖에서 AI로 일하는 사람은 1%도 안 된다"는 인용은 원문(영상·X 글)을 직접 확인하지 못했습니다.
 - 직접 설치해 써 보지 않았습니다.
 
-## 받은 캡처
-
-![Threads에서 본 Energy 소개 글](img/energy/Screenshot_20260810_084530_Threads.jpg)
-
-캡처 2026-08-10
-
 ## 출처
 
 - [getenergy.com](https://getenergy.com) — 제품 설명, 연동 도구, 모델 목록, 지원 플랫폼, 회사 이름 (2026-11-11 조회)
 - [getenergy.com/pricing](https://getenergy.com/pricing) — 요금제와 ChatGPT 요금제 연결 (2026-11-11 조회)
 - [RuntimeWire: Former OpenAI researcher Gabriel Petersson launches Energy](https://runtimewire.com/article/gabriel-petersson-launches-energy-ai-work-app) — 2026-08-06자 보도. 출시 시기, 만든 사람의 경력, 출시 글 주소 (2차 자료)
 - [Dealroom: Energy](https://dealroom.co/just-founded/energy/) — "2026년 8월 출범" 표기는 검색 결과 요약으로만 확인, 페이지를 직접 열지는 않음
-- Threads choi.openai 글 (캡처) — 처음 받은 정보
+- 처음 참고한 자료는 Threads 캡처입니다(2026-08-10).
+- [Energy 공식 사이트의 재무 업무 자동화 예시](https://getenergy.com) — 이미지의 별도 이용 조건은 확인하지 못했습니다.

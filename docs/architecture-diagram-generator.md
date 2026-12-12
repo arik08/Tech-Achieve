@@ -1,12 +1,13 @@
 ---
 title: Architecture Diagram Generator — 설명만 주면 어두운 테마의 아키텍처 다이어그램을 HTML로 그려 주는 Claude 스킬
 category: 스킬·플러그인·MCP
-tags: [아키텍처 다이어그램, architecture-diagram-generator, Cocoon AI, Claude 스킬, SVG, HTML, 시스템 구성도, 시각화, 다크 테마]
+tags: [시각화, 그래픽 디자인]
+keywords: [시스템 구성도, 다크 테마]
 date: 2026-11-11
 released: 2025-12-22
-checked: 2026-04-16
+checked: 2026-12-12
 summary: 시스템 구성을 글로 설명하면 Claude가 어두운 테마의 아키텍처 다이어그램을 HTML 파일 하나(인라인 SVG)로 만들어 주는 스킬. 파일 안에 복사·PNG·PDF 내보내기 버튼이 들어 있다. MIT 라이선스.
-cover: https://raw.githubusercontent.com/Cocoon-AI/architecture-diagram-generator/main/examples/images/microservices.png
+cover: img/architecture-diagram-generator/microservices.png
 links:
   - GitHub | https://github.com/Cocoon-AI/architecture-diagram-generator
   - 만든 곳(Cocoon AI) | https://cocoon-ai.com
@@ -19,7 +20,7 @@ links:
 - 만든 곳은 Cocoon AI입니다.
 - 공개 시기는 저장소 생성일이자 첫 릴리스(1.0)일인 2025-12-22를 기준으로 적었습니다. 최신 릴리스는 1.1(2026-05-09)입니다. 캡처(2026-04-16)의 링크 카드에는 별 2k, 포크 166개로 보였고, 지금은 별 7,570개, 포크 578개입니다 (2026-11-11 조회).
 
-![마이크로서비스 예시 다이어그램](https://raw.githubusercontent.com/Cocoon-AI/architecture-diagram-generator/main/examples/images/microservices.png)
+![Architecture Diagram Generator의 마이크로서비스 구성도](img/architecture-diagram-generator/microservices.png)
 
 ## 핵심 내용
 
@@ -47,6 +48,10 @@ links:
 | 보안 | 장미색(Rose) | 인증, 보안 그룹, 암호화 |
 | 외부 | 회청색(Slate) | 일반, 외부 시스템 |
 
+### 화살표에 무엇을 적을까
+
+주문 API가 데이터베이스에 주문을 저장하고 큐에 알림 작업을 보낸다고 가정합니다. 첫 화살표에는 “주문 저장”, 두 번째에는 “알림 요청 발행”을 적고 소비자는 큐 뒤에 둡니다. 그림을 처음 보는 사람이 알림이 늦어져도 주문이 저장되는지 설명할 수 있다면 동기·비동기 경계가 잘 드러난 것입니다.
+
 ## 써 보려면
 
 **Claude.ai**: 저장소의 `architecture-diagram.zip`을 받아 Customize → Skills → + → Create skill → Upload a skill로 올리고 켭니다. README는 Free, Pro, Max, Team, Enterprise 요금제에서 쓸 수 있고, 먼저 설정에서 Code Execution을 켜야 한다고 안내합니다.
@@ -70,15 +75,10 @@ unzip architecture-diagram.zip -d ./.claude/skills/
 - Google Fonts를 불러오므로 외부 접속이 막힌 곳에서는 글꼴이 기본 글꼴로 바뀔 수 있습니다(직접 시험하지 않음).
 - 실제 설치와 결과 품질은 직접 확인하지 않았습니다.
 
-## 받은 캡처
-
-![ai.corder의 소개 글과 저장소 링크 카드](img/architecture-diagram-generator/Screenshot_20260416_073755_Threads.jpg)
-
-캡처 2026-04-16
-
 ## 출처
 
 - [Cocoon-AI/architecture-diagram-generator 저장소 README](https://github.com/Cocoon-AI/architecture-diagram-generator) — 사용 흐름, 결과물 구성, 색 규칙, 설치 방법
 - [GitHub 저장소 API 정보](https://api.github.com/repos/Cocoon-AI/architecture-diagram-generator) — 생성일, 별·포크 수, 릴리스 목록, 라이선스 (2026-11-11 조회)
 - [cocoon-ai.com](https://cocoon-ai.com), [process-flow-diagram-generator](https://github.com/Cocoon-AI/process-flow-diagram-generator) — 주소가 열리는 것만 확인
-- Threads ai.corder 글(캡처) — 소개 문구, 당시 별·포크 수. 원문 주소는 `github.com/Cocoo...`까지만 보임
+- 처음 참고한 자료는 Threads 캡처입니다(2026-04-16).
+- [Architecture Diagram Generator의 마이크로서비스 구성도](https://github.com/Cocoon-AI/architecture-diagram-generator) · [원본 파일](https://raw.githubusercontent.com/Cocoon-AI/architecture-diagram-generator/main/examples/images/microservices.png) — 프로젝트는 MIT 라이선스를 따릅니다. 이미지의 별도 이용 조건은 확인하지 못했습니다.

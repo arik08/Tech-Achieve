@@ -1,12 +1,13 @@
 ---
 title: Stageshow — 에이전트가 진짜 제품처럼 보이는 가짜 UI 그림과 데모를 만들게 하는 스킬
 category: 스킬·플러그인·MCP
-tags: [Stageshow, 스테이지쇼, 에이전트 스킬, 제품 UI 일러스트, 벤토 그리드, 커서 데모, 모션 디자인, React, 랜딩 페이지, Benji Taylor]
+tags: [그래픽 디자인, 프런트엔드, 영상 제작]
+keywords: [스테이지쇼, 에이전트 스킬, 제품 UI 일러스트, 모션 디자인]
 date: 2026-11-11
 released: 2026-10-31
-checked: 2026-11-03
+checked: 2026-12-12
 summary: 랜딩 페이지나 문서에 넣을 "제품 화면처럼 보이는 그림"(정지 화면, 기능 카드, 커서 데모, 벤토 그리드)을 에이전트가 React로 만들게 돕는 Agent Skill. 결과물을 녹화해 스스로 점검하는 도구까지 들어 있다. MIT 라이선스.
-cover: https://raw.githubusercontent.com/benjitaylor/skills/main/.github/assets/stageshow.png
+cover: img/stageshow/ui-examples.png
 links:
   - GitHub | https://github.com/benjitaylor/skills
   - 소개 글 | https://benji.org/stageshow
@@ -19,7 +20,7 @@ links:
 - 만든 사람은 Benji Taylor입니다(저장소 소유자, 라이선스 저작권자). 캡처한 글은 그를 "X의 디자인 책임자"라고 소개하지만, 이번에 열어 본 저장소와 소개 글에는 직함이 적혀 있지 않아 확인하지 못했습니다.
 - 공개 시기는 소개 글 날짜인 2026-10-31을 기준으로 적었습니다. 저장소는 2026-10-26에 만들어졌고, `stageshow` 폴더의 가장 이른 커밋은 2026-10-30(UTC)입니다. 별 3,053개, 포크 205개(2026-11-11 조회).
 
-![Stageshow로 만든 제품 UI 그림 모음](https://raw.githubusercontent.com/benjitaylor/skills/main/.github/assets/stageshow.png)
+![Stageshow의 제품 화면 제작 예시](img/stageshow/ui-examples.png)
 
 ## 핵심 내용
 
@@ -51,6 +52,10 @@ links:
 
 캡처한 글은 "Figma, Gmail 등의 화면을 재현한 테스트에서도 결과가 더 좋았다"고 했습니다. 1차 자료에서 확인한 것은 Figma·Linear·Slack·Raycast 등이 **예시 습작**으로 들어 있다는 점까지이고, Gmail 테스트는 확인하지 못했습니다.
 
+### 데모가 보여 주는 범위를 정하기
+
+동영상에서 검색 결과가 나타나는 장면에는 검색 전, 입력 중, 결과 표시 세 상태가 필요합니다. 예시 데이터와 전환 시점을 코드에 고정하면 촬영할 때마다 같은 장면을 얻을 수 있습니다. 이때 결과가 0.3초 뒤에 보이도록 정하더라도 실제 검색 서버의 응답 시간을 측정한 것은 아닙니다.
+
 ## 써 보려면
 
 ```sh
@@ -77,16 +82,11 @@ npm run dev
 - 직접 설치해 결과 품질을 확인하지는 않았습니다.
 - 이미 다른 사람이 만든 변형이 있습니다(검색으로 이름만 확인): Svelte 5용 `maven-ammar/svelte-stageshow`, React 없이 쓰는 `rizaardiyanto1412/stageshow-js`.
 
-## 받은 캡처
-
-![Stageshow를 소개하는 Threads 글](img/stageshow/Screenshot_20261103_110901_Threads.jpg)
-
-캡처 2026-11-03
-
 ## 출처
 
 - [benjitaylor/skills 저장소 README](https://github.com/benjitaylor/skills) — 스킬 설명, 설치 명령
 - [stageshow/README.md](https://github.com/benjitaylor/skills/blob/main/stageshow/README.md) — 미리 보기 방법, kit 사용법, 검증 명령, 폴더 구성
 - [Stageshow 소개 글 (benji.org)](https://benji.org/stageshow) — 글 날짜(2026-10-31), 작업 흐름, 스킬 유무 비교
 - [GitHub 저장소 API 정보](https://api.github.com/repos/benjitaylor/skills) — 별·포크 수, 생성일 (2026-11-11 조회)
-- Threads 글(choi.openai) 캡처 — 출발점. 원문 주소는 캡처에 보이지 않음
+- 처음 참고한 자료는 Threads 캡처입니다(2026-11-03).
+- [Stageshow의 제품 화면 제작 예시](https://github.com/benjitaylor/skills) · [원본 파일](https://raw.githubusercontent.com/benjitaylor/skills/main/.github/assets/stageshow.png) — 이미지의 별도 이용 조건은 확인하지 못했습니다.

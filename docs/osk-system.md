@@ -1,10 +1,11 @@
 ---
 title: osk-system — 대화에서 근거가 남는 기억을 만들고 다음 세션에서 찾기
 category: 스킬·플러그인·MCP
-tags: [osk-system, 에이전트 메모리, 장기 기억, MCP, Obsidian, Markdown, Codex, Claude Code, 출처 추적, 지식 관리]
+tags: [에이전트 메모리, 지식 관리, MCP]
+keywords: [장기 기억, 출처 추적]
 date: 2026-12-08
 released: 2026-05-25
-checked: 2026-12-04
+checked: 2026-12-12
 summary: 에이전트 대화에서 나중에도 쓸 내용을 골라 출처와 연결된 Markdown 노트로 저장하고, 다음 세션에서 MCP로 찾게 하는 로컬 기억 도구다. Obsidian은 선택 사항이며 노트는 사용자가 관리하는 vault에 남는다.
 cover: img/osk-system/obsidian-note-local-graph.png
 origin: https://github.com/lpaiu-cs/osk-system
@@ -43,6 +44,10 @@ Obsidian은 노트 사이의 연결을 살펴보는 선택 도구입니다. 기�
 
 README는 Codex, Claude Code, Kiro, Antigravity용 연결 방법을 안내합니다. MCP 서버만 연결하면 자동 기록과 검토까지 켜지는 것은 아닙니다. 호스트별 훅도 설정해야 합니다.
 
+### 팀이 바뀌었을 때 넘길 노트
+
+고객 문의를 처리하며 발견한 환불 예외를 적어 봅니다. 이번 고객과 약속한 기한은 해당 업무에, 반복해서 적용할 환불 조건은 분야별 지식에 둡니다. 담당자가 선호하는 답변 형식은 개인 노트에 남깁니다. 업무를 넘길 때는 기한과 근거 규정만 공유해도 후임자가 판단을 이어 갈 수 있습니다.
+
 ## 써 보려면
 
 공식 안내는 새 vault를 만들고 최신 릴리스 태그를 선택하도록 권한다. 수동 설치에는 Python 3.11 이상과 Git이 필요하다. 설치 프로그램이 MCP 서버와 감지된 호스트 훅을 연결하고, `doctor` 명령으로 연결 상태를 점검한다.
@@ -68,3 +73,4 @@ python _governance/_engine/scripts/setup.py --interactive
 - [osk-system README](https://github.com/lpaiu-cs/osk-system) — 설계, 데이터 흐름, 지원 호스트, 한계와 라이선스.
 - [설치 안내](https://github.com/lpaiu-cs/osk-system/blob/main/docs/INSTALL-AGENT.md) — 호스트 연결 및 설정 과정.
 - [릴리스 목록](https://github.com/lpaiu-cs/osk-system/releases) — 버전별 변경 내용.
+- [osk-system 노트와 로컬 그래프](https://github.com/lpaiu-cs/osk-system) — 프로젝트는 MIT 라이선스를 따릅니다. 이미지의 별도 이용 조건은 확인하지 못했습니다.

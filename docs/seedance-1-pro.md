@@ -1,10 +1,10 @@
 ---
 title: Seedance 1.0 Pro — 텍스트나 이미지로 시작하는 ByteDance 영상 모델
 category: 모델
-tags: [Seedance, Seedance 1.0 Pro, ByteDance, BytePlus, 영상 생성, 텍스트 투 비디오, 이미지 투 비디오, 멀티샷]
+tags: [영상 제작]
 date: 2026-12-08
-released: 2025-05-28
-checked: 2026-12-06
+released: 2025-06-10
+checked: 2026-12-12
 summary: ByteDance Seed의 영상 생성 모델이다. 텍스트나 입력 이미지에서 영상을 만들고, 여러 장면을 연결하는 기능을 제공한다고 BytePlus가 안내한다.
 cover: img/seedance-1-pro/seedance-frame.jpg
 origin: https://docs.byteplus.com/en/docs/ModelArk/Model-Release-Announcements-2025
@@ -12,13 +12,14 @@ links:
   - BytePlus 모델 출시 안내 | https://docs.byteplus.com/en/docs/ModelArk/Model-Release-Announcements-2025
   - BytePlus 모델 개요 | https://docs.byteplus.com/en/docs/ModelArk/seedance_1_pro
   - ByteDance Seed 공식 블로그 | https://seed.bytedance.com/en/blog/sound-and-vision-all-in-one-take-the-official-release-of-seedance-1-5-pro
+  - Seedance 1.0 기술 보고서 | https://arxiv.org/abs/2506.09113
 ---
 
 ## 한눈에 보기
 
 Seedance 1.0 Pro는 ByteDance Seed의 영상 생성 모델입니다. BytePlus ModelArk는 텍스트나 이미지를 입력으로 받고 여러 장면을 잇는 기능을 안내합니다.
 
-BytePlus 출시 목록에는 모델 ID `bytedance-seedance-1-0-pro`와 `250528` 버전이 적혀 있습니다. 캡처는 2026-12-06 자료이고, 모델 정보는 2026-12-08 공식 자료를 확인했습니다.
+공개 시기는 [Seedance 1.0 기술 보고서](https://arxiv.org/abs/2506.09113)의 첫 제출일인 2025-06-10을 기준으로 적었습니다. [ByteDance의 발표](https://seed.bytedance.com/en/blog/tech-report-of-seedance-1-0-is-now-publicly-available)는 다음 날 나왔습니다. Pro 버전 번호만으로 서비스가 시작된 날을 특정하기 어렵습니다.
 
 ![Seedance 1.0 Pro로 만든 영상 예시의 한 프레임](img/seedance-1-pro/seedance-frame.jpg)
 
@@ -36,6 +37,10 @@ BytePlus는 Seedance 1.0 Pro의 멀티샷 기능을 설명합니다. 캡처의 �
 
 Seedance 1.0 Pro와 후속 1.5 Pro는 서로 다른 버전입니다. 음성 생성 등 후속 모델의 기능을 1.0 Pro 기능으로 옮겨 적지 않았습니다.
 
+### 꽃이 피는 장면을 두 가지로 주문하기
+
+구도가 자유로우면 “고정된 카메라 앞에서 꽃봉오리 하나가 천천히 열린다”처럼 주체와 움직임을 함께 적습니다. 첫 장면의 색과 배치를 이미 정했다면 그 사진을 넣고, 바뀌어야 할 부분인 꽃잎의 움직임만 지시해 봅니다. 두 영상에서 화분 위치와 배경이 끝까지 유지되는지 비교하면 입력 이미지가 어느 부분에 도움이 됐는지 알 수 있습니다.
+
 ## 써 보려면
 
 사용 가능한 지역과 계정이 있다면 BytePlus ModelArk 카탈로그에서 모델 ID를 확인하고 API 또는 제품 UI로 접근한다. 호출 형식, 입력 영상 규격, 길이, 요금과 콘텐츠 제한은 실제로 선택한 제품·지역의 최신 API 참조를 확인해야 한다.
@@ -51,4 +56,4 @@ Seedance 1.0 Pro와 후속 1.5 Pro는 서로 다른 버전입니다. 음성 생�
 - [BytePlus 2025 모델 출시 안내](https://docs.byteplus.com/en/docs/ModelArk/Model-Release-Announcements-2025) — Seedance 1.0 Pro 모델 ID와 버전 표기.
 - [BytePlus Seedance 1.0 Pro 개요](https://docs.byteplus.com/en/docs/ModelArk/seedance_1_pro) — 제공 기능과 사용 안내.
 - [Seedance 1.5 Pro 공식 발표](https://seed.bytedance.com/en/blog/sound-and-vision-all-in-one-take-the-official-release-of-seedance-1-5-pro) — 1.0과 후속 모델의 차이를 설명하는 공식 비교.
-- 공유된 영상 캡처(2026-12-06) — Seedance 예시 영상의 한 프레임. 원문 게시물 주소는 캡처에 보이지 않음.
+- 그림은 2026-12-06에 공유된 영상 캡처에서 발췌했습니다. 이미지의 별도 이용 조건은 확인하지 못했습니다.

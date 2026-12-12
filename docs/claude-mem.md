@@ -1,12 +1,13 @@
 ---
 title: claude-mem — 코딩 에이전트의 작업을 압축해 다음 세션에 기억으로 넣어 주는 플러그인
 category: 스킬·플러그인·MCP
-tags: [claude-mem, 클로드 멤, 에이전트 메모리, 세션 간 기억, 컨텍스트 주입, Claude Code 플러그인, Codex, Gemini, MCP, SQLite, Chroma, 장기 기억]
+tags: [에이전트 메모리, 컨텍스트 관리, 코딩 에이전트]
+keywords: [클로드 멤, 세션 간 기억, 컨텍스트 주입, Claude Code 플러그인, 장기 기억]
 date: 2026-11-11
 released: 2025-08-31
-checked: 2026-11-03
+checked: 2026-12-12
 summary: 에이전트가 세션 중에 읽고 고치고 실행한 것을 옆에서 두 번째 에이전트가 짧은 관찰 기록으로 압축해 두었다가, 다음 세션 시작 때 관련 색인을 넣어 주는 오픈소스 메모리 시스템. Claude Code, Codex, Cursor, OpenCode 등 여러 에이전트 지원. Apache-2.0.
-cover: https://raw.githubusercontent.com/thedotmack/claude-mem/main/docs/public/cm-preview.gif
+cover: img/claude-mem/memory-demo.gif
 links:
   - GitHub | https://github.com/thedotmack/claude-mem
   - 공식 사이트 | https://claude-mem.ai
@@ -19,7 +20,7 @@ links:
 - 만든 사람은 GitHub 사용자 thedotmack입니다. 처음에는 Claude Code용이었고 지금은 "모든 에이전트용"을 내세웁니다.
 - 공개 시기는 저장소 생성일 2025-08-31을 기준으로 적었습니다. 최신 릴리스는 v15.17.0(2026-11-11). 별 116,025개, 포크 10,062개(2026-11-11 조회). 캡처한 글(11-03 기준 약 19시간 전 작성)은 "스타 10.9만 돌파, 하루 +1,526, 깃허브 트렌딩 1위"라고 적었습니다. 하루 증가분과 트렌딩 순위는 따로 확인하지 못했습니다.
 
-![claude-mem 미리 보기](https://raw.githubusercontent.com/thedotmack/claude-mem/main/docs/public/cm-preview.gif)
+![claude-mem 공식 사용 시연](img/claude-mem/memory-demo.gif)
 
 ## 핵심 내용
 
@@ -58,6 +59,10 @@ README는 Claude Code, Codex, Cursor, OpenCode와 그 밖의 11개 에이전트�
 - 새 세션에 무엇을 넣을지 세밀하게 설정할 수 있습니다.
 - TeamBrain(팀 공유 작업 공간), Claude Desktop에서 검색, 도구 스크린샷 보관 기능이 있습니다.
 
+### 지난 수정 이유를 찾는 순서
+
+“왜 날짜를 UTC로 저장했지?”라고 물으면 먼저 날짜 처리와 관련된 관찰 기록의 제목을 찾습니다. 이어서 변경 직전의 실패 테스트와 직후의 수정 내역만 자세히 읽습니다. 현재 코드에서 같은 테스트를 실행하면 과거의 판단이 지금도 유효한지 알 수 있습니다. 비밀 값이 든 출력은 기록 대상에서 미리 제외하세요.
+
 ## 써 보려면
 
 ```bash
@@ -84,15 +89,10 @@ npx claude-mem install
 - 캡처 속 README 이미지에는 버전 6.5.0 배지가 보이지만 현재 최신은 v15.17.0입니다. 미리 보기 이미지가 오래된 것으로 보입니다.
 - 직접 설치해 보지는 않았습니다. README 뒷부분(설정, Windows 안내, 문제 해결)은 자세히 읽지 않았습니다.
 
-## 받은 캡처
-
-![claude-mem을 소개하는 Threads 글](img/claude-mem/Screenshot_20261103_130039_Threads.jpg)
-
-캡처 2026-11-03 (같은 화면 아래쪽에 agent-desktop 글의 첫 줄이 보입니다: [agent-desktop](agent-desktop.md))
-
 ## 출처
 
 - [thedotmack/claude-mem 저장소 README](https://github.com/thedotmack/claude-mem) — 동작 방식, 구성 요소, 설치, 지원 에이전트, 로그인·체험·통계 안내, 요구 사항, 라이선스
 - [GitHub 저장소 API 정보](https://api.github.com/repos/thedotmack/claude-mem) — 별·포크 수, 생성일, 설명, 최신 릴리스 (2026-11-11 조회)
 - [claude-mem.ai](https://claude-mem.ai), [docs.claude-mem.ai](https://docs.claude-mem.ai/) — 주소가 열리는 것만 확인
-- Threads 글(jyh1.994, AI Threads 커뮤니티) 캡처 — 출발점. 글 속 링크는 `github.com/thedo…`까지만 보임
+- 처음 참고한 자료는 Threads 캡처입니다(2026-11-03).
+- [claude-mem 공식 사용 시연](https://github.com/thedotmack/claude-mem) · [원본 파일](https://raw.githubusercontent.com/thedotmack/claude-mem/main/docs/public/cm-preview.gif) — 프로젝트는 Apache-2.0 라이선스를 따릅니다. 이미지의 별도 이용 조건은 확인하지 못했습니다.

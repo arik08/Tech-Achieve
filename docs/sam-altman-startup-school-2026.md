@@ -1,12 +1,12 @@
 ---
-title: 샘 알트만 YC 강연 (2026) — "석 달 걸리던 일을 코딩 에이전트가 7분에"
+title: 샘 알트만의 YC 대담 — 코딩 에이전트로 개발 시간을 줄인 사례
 category: 업계 동향
-tags: [샘 알트만, Sam Altman, OpenAI, Y Combinator, YC, Startup School 2026, 코딩 에이전트, 토큰 사용량, 안목, 주체성, 창업]
+tags: [일의 변화, 코딩 에이전트, AI 산업]
 date: 2026-11-11
 released: 2026-07-28
-checked: 2026-11-03
-summary: OpenAI CEO 샘 알트만이 YC Startup School 2026에서 한 대담. 예전 YC 회사가 석 달 걸려 만들던 것을 코딩 에이전트가 7분쯤에 만든다, 경력 연차보다 도구를 다루는 유창함·안목·주체성이 중요해진다, 최상위 사용자의 토큰 사용량이 6년 반 사이 월 10만에서 수천억으로 늘었다는 내용.
-cover: img/sam-altman-startup-school-2026/Screenshot_20261103_110934_Threads.jpg
+checked: 2026-12-12
+summary: 샘 알트만이 YC 대담에서 소개한 개발 시간 단축 사례를 원문과 대조했습니다. 첫 시연과 실제 출시까지의 시간을 구분해 읽습니다.
+cover: img/sam-altman-startup-school-2026/startup-school.jpg
 links:
   - 대담 녹취 (podscripts) | https://podscripts.co/podcasts/y-combinator-startup-podcast/sam-altman-never-a-better-time-to-do-a-startup
   - 영상 (YouTube) | https://www.youtube.com/watch?v=ZIaOBAjvc38
@@ -17,6 +17,8 @@ links:
 - OpenAI CEO 샘 알트만이 Y Combinator 행사에서 한 대담입니다. YC 팟캐스트에 "Sam Altman: Never a Better Time to Do a Startup"이라는 제목으로 올라왔습니다.
 - 날짜는 팟캐스트 공개일 2026-07-28을 기준으로 적었습니다. 알트만이 끝에 "startup school 2026"을 언급합니다. 행사가 7월 25~26일 샌프란시스코에서 열렸다는 것은 2차 자료 한 곳에서만 보았습니다.
 - 아래 내용은 **제3자 사이트의 녹취록**을 읽어 확인한 것입니다. 영상을 직접 보지는 않았고, 녹취록에는 숫자가 흐트러진 곳이 있습니다. YC 공식 글은 찾지 못했습니다.
+
+![Y Combinator가 공개한 샘 알트만 대담 영상 표지](img/sam-altman-startup-school-2026/startup-school.jpg)
 
 ## 핵심 내용
 
@@ -33,6 +35,10 @@ links:
 - 창업자를 향해 Twitter에서 비난을 던지는 일은 "영혼을 오염시킨다"며, 에너지를 전부 만드는 데 쓰라고 말합니다. 캡처한 글의 마지막 두 문단("냉소하는 구경꾼으로 남을 것인가, 직접 짓는 창조자가 될 것인가")은 이 대목을 글쓴이가 자기 말로 옮긴 것으로 보입니다.
 - 2차 자료 한 곳은 "7분" 비교가 통제된 측정이 아니라 수사적인 표현이라고 짚었습니다.
 
+### 7분 뒤에 남은 일도 재기
+
+사용자가 주문을 취소하는 기능을 예로 들면, 버튼이 작동하는 첫 시연까지 걸린 시간과 실제 환불까지 검증한 시간은 다릅니다. 두 번 눌러도 환불은 한 번만 되는지, 중간에 통신이 끊기면 어떤 기록이 남는지까지 시험한 뒤 출시 시간을 비교해야 강연의 일화를 내 팀에 적용할 수 있습니다.
+
 ## 눈여겨볼 점
 
 - "7분", "수천억 토큰"은 알트만이 무대에서 한 말이고 측정 결과나 공식 통계가 아닙니다.
@@ -40,15 +46,10 @@ links:
 - 캡처한 글의 "단 4명이 회사 전체를 자동화해 거대 기업과 맞서는 중"은 녹취록보다 단정적인 표현입니다.
 - 링크의 YouTube 주소는 요약 사이트들이 이 대담의 영상으로 가리킨 주소이고, 주소가 열리는 것만 확인했습니다.
 
-## 받은 캡처
-
-![샘 알트만 강연을 요약한 Threads 글](img/sam-altman-startup-school-2026/Screenshot_20261103_110934_Threads.jpg)
-
-캡처 2026-11-03
-
 ## 출처
 
 - [Sam Altman: "Never a Better Time to Do a Startup" 녹취 (podscripts)](https://podscripts.co/podcasts/y-combinator-startup-podcast/sam-altman-never-a-better-time-to-do-a-startup) — 팟캐스트 날짜, 7분·안목·4명·토큰·비난에 대한 발언
 - [Podscan 에피소드 페이지](https://podscan.fm/e/ep_yq2ajqvlne4lxmzw) — 에피소드 날짜 2026-07-28 (검색 결과 요약으로만 확인)
 - [João Queiros 블로그 정리](https://www.ai.joaoqueiros.com/blog/sam-altman-startup-school-2026-ai-founder-playbook) — 행사 일정, "수사적 비교"라는 지적 (검색 결과 요약으로만 확인)
-- Threads 글(read.write.erase) 캡처 — 출발점. 원문 주소는 캡처에 보이지 않음
+- 처음 참고한 자료는 Threads 캡처입니다(2026-11-03).
+- [Y Combinator가 공개한 샘 알트만 대담 영상 표지](https://www.youtube.com/watch?v=ZIaOBAjvc38) · [원본 파일](https://i.ytimg.com/vi/ZIaOBAjvc38/maxresdefault.jpg) — 이미지의 별도 이용 조건은 확인하지 못했습니다.

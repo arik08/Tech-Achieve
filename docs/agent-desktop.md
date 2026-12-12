@@ -1,12 +1,13 @@
 ---
 title: agent-desktop — 에이전트가 데스크톱 앱을 직접 조작하게 해 주는 Vercel Labs의 CLI
 category: 개발 도구
-tags: [agent-desktop, 컴퓨터 사용, computer use, 데스크톱 자동화, 접근성 트리, Vercel Labs, CLI, MCP, Claude Code, Codex, 윈도우 앱 조작]
+tags: [앱 자동화, CLI, MCP]
+keywords: [컴퓨터 사용, computer use, 데스크톱 자동화, 윈도우 앱 조작]
 date: 2026-11-11
 released: 2026-02-19
-checked: 2026-11-04
+checked: 2026-12-12
 summary: 화면 캡처 대신 운영체제의 접근성 트리를 읽어 에이전트가 맥·윈도우·리눅스 앱을 누르고 입력하게 해 주는 CLI. 마우스를 움직이거나 포커스를 뺏지 않고 동작하며 MCP 서버로도 쓸 수 있다. Apache-2.0.
-cover: https://raw.githubusercontent.com/vercel-labs/agent-desktop/main/assets/architecture-light.png
+cover: img/agent-desktop/architecture.png
 links:
   - GitHub | https://github.com/vercel-labs/agent-desktop
   - 공식 문서 | https://agent-browser.dev/desktop
@@ -19,7 +20,7 @@ links:
 - 화면 캡처나 픽셀 맞추기를 쓰지 않습니다. 앱의 접근성 트리를 JSON으로 돌려주고, 조작할 수 있는 요소마다 참조 번호(ref)를 붙입니다. 에이전트는 ref를 누르거나 입력하고, 다시 읽어 결과를 확인합니다. 도구 안에 모델은 없고, 반복 판단은 에이전트 쪽에서 합니다.
 - 공개 시기는 저장소 생성일인 2026-02-19를 기준으로 적었습니다. 첫 릴리스 v0.1.2와 npm 패키지 첫 게시는 2026-02-23입니다. 2026-11-11 조회 기준 별 21,713개, 포크 1,613개, 최신 릴리스 v1.2.0(2026-11-05)입니다.
 
-![구조도: 에이전트 → CLI 또는 C 라이브러리 → 코어 → 운영체제별 접근성 API](https://raw.githubusercontent.com/vercel-labs/agent-desktop/main/assets/architecture-light.png)
+![agent-desktop 명령이 운영체제의 접근성 API에 연결되는 구조](img/agent-desktop/architecture.png)
 
 ## 핵심 내용
 
@@ -67,6 +68,10 @@ README 기준 명령 이름은 61개이고 그중 57개가 동작합니다(키·
 
 - **C 라이브러리**: 릴리스마다 `libagent_desktop_ffi`가 함께 나와 프로그램 안에서 직접 부를 수 있습니다.
 
+### 창이 바뀌면 버튼도 다시 찾기
+
+파일 메뉴를 열기 전과 연 뒤에 접근성 트리를 각각 읽습니다. 새로 열린 대화상자에도 “열기” 버튼이 있다면 창 이름과 버튼 역할을 함께 확인합니다. 화면이 바뀐 뒤 이전 요소 번호를 그대로 재사용하면 엉뚱한 대상에 입력할 수 있습니다. 같은 작업을 반복할 때는 앱이 전용 명령을 제공하는지도 살펴보세요.
+
 ## 써 보려면
 
 ```bash
@@ -87,25 +92,11 @@ agent-desktop permissions --guide   # macOS: 접근성 권한 안내
 - 공식 문서 주소가 `agent-browser.dev/desktop`인 것으로 보아 같은 곳의 브라우저용 도구와 문서 사이트를 함께 씁니다. 두 도구의 관계는 자세히 확인하지 않았습니다.
 - 실제 설치와 동작은 직접 확인하지 않았습니다.
 
-## 받은 캡처
-
-![Threads 글 아래쪽: agent-desktop 소개](img/agent-desktop/Screenshot_20261101_210525_Threads.jpg)
-
-캡처 2026-11-01. 아래쪽 글(funcodingdavelee)이 이 문서의 출발점입니다. 위쪽 글은 [teardown](teardown.md) 문서로 따로 정리했습니다.
-
-![Threads 글: 터미널에서 에이전트가 agent-desktop 명령으로 앱의 체크박스와 버튼을 조작하는 데모 화면](img/agent-desktop/Screenshot_20261103_130812_Threads.jpg)
-
-캡처 2026-11-03. 글쓴이(hoddukzoa)는 제작자 영상에 여러 에이전트가 각자 표시된 커서로 앱을 다루는 모습이 나온다고 적었습니다. README 명령 표에 `cursor-overlay`가 있다는 것까지만 확인했고, 그 영상은 확인하지 못했습니다.
-
-![YouTube 영상 화면: agent-desktop README 첫머리와 맥·윈도우·리눅스 지원](img/agent-desktop/Screenshot_20261104_071006_YouTube.jpg)
-
-캡처 2026-11-04. 화면 속 README 배지는 npm v1.1.0인데, 다음 날(11-05) v1.2.0이 나왔습니다.
-
 ## 출처
 
 - [vercel-labs/agent-desktop README](https://github.com/vercel-labs/agent-desktop) — 동작 방식, 설치, 명령, 지원 환경, MCP, 라이선스
 - [GitHub 저장소 API 정보](https://api.github.com/repos/vercel-labs/agent-desktop) — 생성일, 별·포크 수, 최신 릴리스 (2026-11-11 조회)
 - [agent-browser.dev/desktop](https://agent-browser.dev/desktop), [skills.sh 페이지](https://skills.sh/vercel-labs/agent-desktop/agent-desktop) — 주소가 열리는 것만 확인
 - [GitHub 릴리스 목록](https://github.com/vercel-labs/agent-desktop/releases), [npm 패키지 정보](https://www.npmjs.com/package/agent-desktop) — 첫 릴리스·첫 게시 날짜 (2026-11-11 조회)
-- YouTube 영상 화면(캡처 2026-11-04) — 영상 주소는 캡처에 보이지 않음
-- Threads 글(funcodingdavelee, 캡처 2026-11-01) — 처음 알게 된 곳. 원문 주소는 캡처에 보이지 않음
+- 처음 참고한 자료는 Threads 캡처입니다(2026-11-04).
+- [agent-desktop 명령이 운영체제의 접근성 API에 연결되는 구조](https://github.com/vercel-labs/agent-desktop) · [원본 파일](https://raw.githubusercontent.com/vercel-labs/agent-desktop/main/assets/architecture-light.png) — 프로젝트는 Apache-2.0 라이선스를 따릅니다. 이미지의 별도 이용 조건은 확인하지 못했습니다.

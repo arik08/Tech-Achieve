@@ -1,12 +1,13 @@
 ---
 title: teardown — 기계를 분해해 볼 수 있는 3D 시뮬레이터로 만들어 주는 Claude Code 스킬
 category: 스킬·플러그인·MCP
-tags: [teardown, 3D 시뮬레이터, 분해도, Claude Code 스킬, three.js, HTML 한 파일, 기계 설명, 영상 제작, 로봇 문어]
+tags: [시각화, 학습 도구, 영상 제작]
+keywords: [기계 설명]
 date: 2026-11-11
 released: 2026-10-30
-checked: 2026-11-01
+checked: 2026-12-12
 summary: "이건 어떻게 움직여?"라고 물으면 가운데서 기계가 돌아가고 버튼으로 부품을 열어 볼 수 있는 3D 시뮬레이터를 인터넷 없이 열리는 HTML 한 파일로 만들어 주는 Claude Code 스킬. 영상과 효과음도 뽑는다. MIT.
-cover: https://raw.githubusercontent.com/elvarofficial/teardown/main/docs/octopus.gif
+cover: img/teardown/octopus-demo.gif
 links:
   - GitHub | https://github.com/elvarofficial/teardown
   - 바탕이 된 저장소 claude-motion | https://github.com/whaleyxbt/claude-motion
@@ -18,7 +19,7 @@ links:
 - 만든 곳은 GitHub 계정 elvarofficial입니다.
 - 공개 시기는 저장소 생성일인 2026-10-30을 기준으로 적었습니다. 2026-11-11 조회 기준 별 3,063개, 포크 461개, 커밋 2개, 마지막 커밋 2026-10-31입니다. 릴리스는 없습니다.
 
-![Pelagos OC-8 로봇 문어 시뮬레이터](https://raw.githubusercontent.com/elvarofficial/teardown/main/docs/octopus.gif)
+![teardown으로 만든 Pelagos OC-8 로봇 문어 분해 시연](img/teardown/octopus-demo.gif)
 
 ## 핵심 내용
 
@@ -46,6 +47,10 @@ links:
 - "기계식 시계는 어떻게 시간을 맞춰? 시뮬레이터로 보여 줘."
 - "유압 굴착기 팔의 분해도를 만들고 20초짜리 영상으로 녹화해 줘."
 
+### 분해도에서 확인할 수 있는 것
+
+로봇 팔의 관절을 하나 선택해 연결 부품이 함께 강조되는지 보고, 분해한 뒤 원래 위치로 되돌립니다. 회전 범위나 하중 수치에는 별도 출처가 필요합니다. 슬라이더를 움직였을 때 화면이 자연스럽다고 해서 실제 장치의 허용 하중까지 검증되지는 않습니다.
+
 ## 써 보려면
 
 ```bash
@@ -70,14 +75,9 @@ npm install && npx playwright install chromium
 - 나온 지 얼마 안 됐고 커밋이 2개뿐입니다. Playwright용 Chromium을 내려받아야 하므로 사내망에서는 설치가 막힐 수 있습니다.
 - 실제 설치와 결과 품질은 직접 확인하지 않았습니다.
 
-## 받은 캡처
-
-![Threads 글: teardown 스킬 소개와 로봇 문어 시뮬레이터 화면](img/teardown/Screenshot_20261101_210525_Threads.jpg)
-
-캡처 2026-11-01. 같은 캡처 아래쪽 글은 [agent-desktop](agent-desktop.md) 문서로 따로 정리했습니다.
-
 ## 출처
 
 - [elvarofficial/teardown README](https://github.com/elvarofficial/teardown) — 기능, 설치, 구성, 출처 표기, 라이선스
 - [GitHub 저장소 API 정보](https://api.github.com/repos/elvarofficial/teardown) — 생성일, 별·포크 수, 커밋 수, 마지막 커밋 (2026-11-11 조회)
-- Threads 글(dhdbtkd, 캡처 2026-11-01) — 처음 알게 된 곳. 원문 주소는 캡처에 보이지 않음
+- 처음 참고한 자료는 Threads 캡처입니다(2026-11-01).
+- [teardown으로 만든 Pelagos OC-8 로봇 문어 분해 시연](https://github.com/elvarofficial/teardown) · [원본 파일](https://raw.githubusercontent.com/elvarofficial/teardown/main/docs/octopus.gif) — 프로젝트는 MIT 라이선스를 따릅니다. 이미지의 별도 이용 조건은 확인하지 못했습니다.

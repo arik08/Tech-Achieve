@@ -1,12 +1,13 @@
 ---
 title: Retrieval as Reasoning (LLM-Wiki) — 문서를 위키로 엮어 에이전트가 돌아다니며 찾게 하는 검색 논문
 category: 연구·논문
-tags: [LLM-Wiki, Retrieval as Reasoning, 추론으로서의 검색, RAG, 에이전트 검색, 위키, 양방향 링크, Error Book, 오답 노트, 멀티홉 질의응답, GraphRAG, LightRAG, HippoRAG, 텐센트]
+tags: [RAG, 지식 관리, 벤치마크]
+keywords: [에이전트 검색, 멀티홉 질의응답]
 date: 2026-11-11
 released: 2026-05-25
-checked: 2026-08-07
+checked: 2026-12-12
 summary: 문서를 조각내 임베딩으로 한 번 찾아오는 RAG 대신, 문서를 양방향 링크가 달린 위키 페이지로 미리 엮어 두고 에이전트가 검색·읽기·링크 따라가기 도구로 스스로 돌아다니며 근거를 모으게 하는 방법. 위키의 오류를 스스로 찾아 고치는 Error Book도 함께 제안한다. 텐센트 위챗 연구진의 arXiv 논문.
-cover: https://arxiv.org/html/2605.25480v2/figure_1.png
+cover: img/retrieval-as-reasoning-llm-wiki/wiki.png
 links:
   - 논문 (arXiv) | https://arxiv.org/abs/2605.25480
   - 논문 HTML 판 | https://arxiv.org/html/2605.25480
@@ -19,7 +20,7 @@ links:
 - 공개 시기는 arXiv 첫 제출일(v1) 2026-05-25로 적었습니다. 현재 판은 v2(2026-05-26)입니다. 15쪽, 그림 3개, 표 10개.
 - 공개 저장소 없음. 논문 페이지에서 코드 저장소 링크를 찾지 못했습니다.
 
-![LLM-Wiki를 만드는 과정 (논문 그림 1)](https://arxiv.org/html/2605.25480v2/figure_1.png)
+![Retrieval as Reasoning 논문의 그림 1과 2](img/retrieval-as-reasoning-llm-wiki/wiki.png)
 
 ## 핵심 내용
 
@@ -27,7 +28,7 @@ links:
 
 보통의 RAG는 문서를 글 조각으로 쪼개고 임베딩 유사도로 한 번에 몇 개를 골라 옵니다. 논문은 이것을 "조회로서의 검색(retrieval-as-lookup)"이라 부릅니다. 에이전트는 찾고, 읽고, 링크를 따라가고, 근거가 충분한지 판단하는 과정을 되풀이해야 하는데 이 방식은 거기에 맞지 않는다는 주장입니다.
 
-![조회로서의 검색과 추론으로서의 검색 비교 (논문 그림 2)](https://arxiv.org/html/2605.25480v2/retrieval_compare.png)
+![조회와 추론을 비교한 논문 그림 2](img/retrieval-as-reasoning-llm-wiki/retrieval-comparison.png)
 
 ### LLM-Wiki의 구조
 
@@ -75,6 +76,10 @@ LLM이 만든 위키에는 오류가 생깁니다. 논문은 오류를 일곱 �
 - 질문당 걸린 시간은 14.9~27.1초로 임베딩 RAG(15.6~26.9초)와 비슷하고 LightRAG(39.7~51.3초)보다 짧았습니다.
 - 쓴 모델: 답변과 위키 컴파일에 GLM-5.1, 임베딩에 Qwen3-Embedding-8B, AuthTrace 채점에 GPT-4o-mini.
 
+### 잘못된 답 하나가 남기는 수정 기록
+
+위키가 회사의 이전 본사를 현재 주소로 답했다면, 먼저 새 공지가 원문 모음에 있는지 봅니다. 원문이 있는데 페이지가 낡았다면 페이지를 고치고, 페이지는 맞는데 찾지 못했다면 링크와 검색어를 점검합니다. 수정 후에는 현재 주소와 이전 당시 주소를 모두 물어봐야 한 오류를 고치면서 다른 정보를 잃지 않았는지 알 수 있습니다.
+
 ## 써 보려면
 
 공개된 코드가 없어 바로 설치해 쓸 수는 없습니다. 다만 구성이 단순해서(마크다운 위키 + 검색·읽기 도구 두 개 + 오류 기록 파일) 생각을 빌려 오기는 쉽습니다. 이 보관함의 `INDEX.md`와 `docs/` 구조도 "AI가 색인을 먼저 읽고 문서를 찾아 들어가는" 같은 계열의 방식입니다.
@@ -87,18 +92,9 @@ LLM이 만든 위키에는 오류가 생깁니다. 논문은 오류를 일곱 �
 - 캡처 속 글의 설명(양방향 링크 위키, `wiki_search`·`wiki_read` 도구, Error Book)은 논문 내용과 맞습니다. 캡처에는 4개 중 3번째 글까지만 보입니다.
 - 수치는 arXiv HTML 판을 자동 요약 도구로 읽은 것이어서, 인용할 때는 원문 표를 다시 확인하는 것이 좋습니다. 그림 3은 열어 보지 못했습니다.
 
-## 받은 캡처
-
-![논문을 소개한 Threads 글 1](img/retrieval-as-reasoning-llm-wiki/Screenshot_20260807_112959_Threads.jpg)
-
-캡처 2026-08-07
-
-![논문을 소개한 Threads 글 2~3](img/retrieval-as-reasoning-llm-wiki/Screenshot_20260807_113003_Threads.jpg)
-
-캡처 2026-08-07
-
 ## 출처
 
 - [arXiv:2605.25480 초록 페이지](https://arxiv.org/abs/2605.25480) — 제목, 글쓴이, 제출일과 판 이력, 분량, 초록
 - [arXiv HTML 판](https://arxiv.org/html/2605.25480) — 구조, 도구, Error Book, 실험 표, 한계 (2026-11-11 조회)
-- Threads 글(ax_central) — 받은 캡처. 원문 주소는 캡처에 보이지 않음
+- 처음 참고한 자료는 Threads 캡처입니다(2026-08-07).
+- [Retrieval as Reasoning 논문의 그림 1과 2](https://arxiv.org/abs/2605.25480) · [그림 1 원본](https://arxiv.org/html/2605.25480v2/figure_1.png) · [그림 2 원본](https://arxiv.org/html/2605.25480v2/retrieval_compare.png) — 이미지의 별도 이용 조건은 확인하지 못했습니다.

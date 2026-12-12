@@ -1,12 +1,12 @@
 ---
-title: 추론 유지와 압축 — OpenAI가 설정 두 개로 ARC-AGI-3 점수를 3배 올린 방법
+title: 추론 유지와 압축 — GPT-5.6 Sol의 ARC-AGI-3 공개 세트 실험
 category: 프롬프트·컨텍스트
-tags: [추론 유지, retained reasoning, 압축, compaction, 컨텍스트 관리, Responses API, previous_response_id, GPT-5.6 Sol, ARC-AGI-3, 벤치마크, 하네스, OpenAI]
+tags: [컨텍스트 관리, 벤치마크, 하네스 설계]
 date: 2026-11-11
 released: 2026-07-29
-checked: 2026-08-04
-summary: OpenAI가 GPT-5.6 Sol을 ARC-AGI-3 공개 세트에 돌릴 때, 모델은 그대로 두고 "이전 추론을 버리지 않기"와 "오래된 대화를 자르지 않고 요약하기" 두 설정만 켜서 13.3%를 38.3%로 올렸다는 발표. 긴 에이전트 작업에서 컨텍스트를 어떻게 넘기느냐가 성능을 크게 좌우한다는 사례다.
-cover: https://images.ctfassets.net/kftzwdyauwt9/3lr743fXRey8lYJgiaReEo/80b223beba7cf8fcd4108d533741a56b/ARC-AGI-3_art-card_16x9.png?w=1600&h=900&fit=fill
+checked: 2026-12-12
+summary: OpenAI는 같은 GPT-5.6 Sol로 추론 유지와 압축 방식을 바꿨을 때 ARC-AGI-3 공개 세트 점수가 13.3%에서 38.3%로 올랐다고 보고했습니다. 차이는 25%포인트입니다.
+cover: img/arc-agi-3-retained-reasoning-compaction/compaction.png
 links:
   - OpenAI 발표 글 | https://openai.com/index/how-two-settings-tripled-our-arc-agi-3-scores/
   - 압축(compaction) 문서 | https://developers.openai.com/api/docs/guides/compaction
@@ -19,7 +19,7 @@ links:
 - GPT-5.6 Sol을 ARC-AGI-3 **공개 세트**에 돌렸을 때 공식 하네스로는 13.3%, **추론 유지(retained reasoning)** 와 **압축(compaction)** 을 켠 자체 하네스로는 38.3%였다고 합니다. 출력 토큰은 6분의 1로 줄었다고 합니다.
 - 모델을 바꾼 것이 아니라 모델에게 지난 기록을 넘겨주는 방식만 바꾼 결과입니다. 긴 에이전트 작업을 API로 만드는 사람에게 직접 쓸모 있는 이야기입니다.
 
-![OpenAI 발표 글의 대표 이미지](https://images.ctfassets.net/kftzwdyauwt9/3lr743fXRey8lYJgiaReEo/80b223beba7cf8fcd4108d533741a56b/ARC-AGI-3_art-card_16x9.png?w=1600&h=900&fit=fill)
+![OpenAI가 설명한 GPT-5.6 Sol의 추론과 컨텍스트 압축 과정](img/arc-agi-3-retained-reasoning-compaction/compaction.png)
 
 ## 핵심 내용
 
@@ -61,6 +61,10 @@ AI가 처음 보는 2D 퍼즐 게임을 설명 없이 스스로 탐색해 규칙
 
 API 개발자에게 세 가지를 권합니다. Chat Completions가 아니라 Responses API를 쓸 것, 추론을 유지할 것, 압축을 쓸 것. ChatGPT와 Codex가 실제로 이렇게 돌아간다고 합니다.
 
+### 긴 작업에서 압축 후에도 남겨야 할 정보
+
+퍼즐에서 “빨간 칸을 누르면 문이 열린다”는 가설을 세웠다가 실패했다고 합시다. 다음 단계에 화면 모양만 넘기면 같은 수를 반복할 수 있습니다. 시도한 행동과 결과를 남기고 압축 뒤 첫 행동이 달라졌는지 기록해 보세요. 점수 차이 외에도 중복 시도 횟수로 작업이 어디서 막혔는지 볼 수 있습니다.
+
 ## 눈여겨볼 점
 
 - **공식 순위표 점수가 아닙니다.** 38.3%는 OpenAI가 공개 세트에서 자체 하네스로 잰 값입니다. The Decoder(2026-07-30)에 따르면 ARC Prize는 공식 점수에 제공자별 설정을 쓰지 않는 표준 방식을 쓴다고 했고, 만든 사람 François Chollet는 누구나 쓸 수 있는 일반 API 설정이라면 설정과 비용을 밝히는 조건으로 허용할 수 있다는 입장을 냈다고 합니다. 이 X 게시물들은 직접 열어 보지 않았습니다.
@@ -70,20 +74,11 @@ API 개발자에게 세 가지를 권합니다. Chat Completions가 아니라 Re
 - GPT-5.6 Sol 자체의 출시일은 1차 자료로 확인 못 함(GIGAZINE 기사는 2026년 6월 말 발표라고 적음).
 - 다른 회사 모델에서도 같은 효과가 나는지는 이 글에서 다루지 않습니다.
 
-## 받은 캡처
-
-![GPT-5.6 점수가 3배 뛴 이유를 소개한 Threads 글](img/arc-agi-3-retained-reasoning-compaction/Screenshot_20260804_185704_Threads.jpg)
-
-캡처 2026-08-04
-
-![추론 유지와 압축을 설명한 ChatGPT 답변](img/arc-agi-3-retained-reasoning-compaction/Screenshot_20260804_185816_ChatGPT.jpg)
-
-캡처 2026-08-04
-
 ## 출처
 
 - [How enabling two settings tripled our scores on the ARC-AGI-3 benchmark (OpenAI, 2026-07-29)](https://openai.com/index/how-two-settings-tripled-our-arc-agi-3-scores/) — 점수, 두 설정의 내용, 공식 하네스의 동작, 권고. 자동 조회 도구로는 403이 나와 브라우저 방식으로 내려받아 읽음
 - [Compaction 문서 (OpenAI)](https://developers.openai.com/api/docs/guides/compaction) — 압축을 켜는 매개변수와 호출 방법 (2026-11-11 조회)
 - [The Decoder 기사 (2026-07-30)](https://the-decoder.com/openai-claims-gpt-5-6-sol-beats-opus-5-on-arc-agi-3-with-its-latest-api-and-two-additional-settings/) — ARC Prize와 Chollet의 반응, Opus 5 점수
 - [GIGAZINE 기사 (2026-07-31)](https://gigazine.net/gsc_news/en/20260731-how-enabling-two-settings-tripled-arc-agi-3-benchmark/) — GPT-5.6 시리즈 발표 시기 언급
-- Threads 글(ax_lab_), ChatGPT 대화 — 받은 캡처. 원문 주소는 캡처에서 `openai.com/index…`까지만 보임
+- 처음 참고한 자료는 Threads 캡처입니다(2026-08-04).
+- [OpenAI가 설명한 GPT-5.6 Sol의 추론과 컨텍스트 압축 과정](https://openai.com/index/how-two-settings-tripled-our-arc-agi-3-scores/) · [원본 파일](https://images.ctfassets.net/kftzwdyauwt9/29SPddA3v6qjLHWpw8RiSB/151b57e5d5bfc371f145c7437632c96b/How_GPT-5.6_Sol_reasons_over_long_tasks_desktop_light.svg?w=3840&q=90) — 이미지의 별도 이용 조건은 확인하지 못했습니다.

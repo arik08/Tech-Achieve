@@ -7,39 +7,47 @@ from __future__ import annotations
 
 import json
 import re
-import shutil
 import sys
 import webbrowser
+from contextlib import ExitStack
 from datetime import datetime
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from threading import Lock
 
 import build
 
-ROOT = Path(__file__).resolve().parent
-DOCS = ROOT / "docs"
-TRASH = ROOT / "_trash"
-SLUG = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]*$")
+SLUG = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]*")
+DELETE_LOCK = Lock()
+PUBLIC_FILES = {"index.html", "data.js", "favicon.svg", "INDEX.md", "README.md"}
+
+
+class MissingDocument(FileNotFoundError):
+    pass
 
 
 def delete_doc(slug: str) -> None:
-    src = DOCS / f"{slug}.md"
-    if not SLUG.match(slug) or not src.is_file():
-        raise FileNotFoundError(slug)
-    dest = TRASH / f"{datetime.now():%Y%m%d-%H%M%S}-{slug}"
-    dest.mkdir(parents=True)
-    shutil.move(str(src), str(dest / src.name))
-    img = DOCS / "img" / slug
-    if img.is_dir():
-        shutil.move(str(img), str(dest / "img"))
-    docs, _ = build.load_docs()
-    build.write_data_js(docs)
-    build.write_index_md(docs)
+    # 다른 삭제 요청이 중간 상태를 색인에 기록하지 않도록 이동부터 빌드까지 묶는다.
+    with DELETE_LOCK, ExitStack() as rollback:
+        src = build.DOCS / f"{slug}.md"
+        if not SLUG.fullmatch(slug) or not src.is_file():
+            raise MissingDocument(slug)
+        dest = build.ROOT / "_trash" / f"{datetime.now():%Y%m%d-%H%M%S-%f}-{slug}"
+        dest.mkdir(parents=True)
+        rollback.callback(dest.rmdir)
+        src.rename(dest / src.name)
+        rollback.callback((dest / src.name).rename, src)
+        img = build.DOCS / "img" / slug
+        if img.is_dir():
+            img.rename(dest / "img")
+            rollback.callback((dest / "img").rename, img)
+        build.rebuild()
+        rollback.pop_all()
 
 
 class Handler(SimpleHTTPRequestHandler):
     def __init__(self, *a, **kw):
-        super().__init__(*a, directory=str(ROOT), **kw)
+        super().__init__(*a, directory=str(build.ROOT), **kw)
 
     def end_headers(self):
         self.send_header("Cache-Control", "no-store")
@@ -56,9 +64,27 @@ class Handler(SimpleHTTPRequestHandler):
     def do_GET(self):
         if self.path.split("?")[0] == "/api/ping":
             return self.send_json(200, {"ok": True})
-        if self.path.startswith("/_trash"):
+        try:
+            super().do_GET()
+        except ConnectionError:
+            # 필터를 바꾸거나 탭을 닫으면 브라우저가 이미지 전송을 취소할 수 있다.
+            self.close_connection = True
+
+    def send_head(self):
+        # GET과 HEAD 모두 실제 파일 경로를 기준으로 뷰어에 필요한 파일만 제공한다.
+        if self.path.split("?")[0] == "/":
+            self.path = "/index.html"
+        try:
+            path = Path(self.translate_path(self.path)).resolve()
+            relative = path.relative_to(build.ROOT)
+            allowed = path.is_file() and (
+                relative.as_posix() in PUBLIC_FILES or relative.parts[0] in {"docs", "vendor"}
+            )
+        except (ValueError, OSError, RuntimeError):
+            allowed = False
+        if not allowed:
             return self.send_error(404)
-        super().do_GET()
+        return super().send_head()
 
     def do_POST(self):
         if self.path != "/api/delete":
@@ -68,12 +94,22 @@ class Handler(SimpleHTTPRequestHandler):
         if self.headers.get("X-Archive") != "1" or not re.match(r"^(localhost|127\.0\.0\.1)(:\d+)?$", host):
             return self.send_json(403, {"ok": False, "error": "허용되지 않은 요청"})
         try:
-            body = json.loads(self.rfile.read(int(self.headers.get("Content-Length", "0"))) or b"{}")
-            delete_doc(str(body.get("id", "")))
-        except FileNotFoundError:
+            length = int(self.headers.get("Content-Length", "0"))
+            if not 0 < length <= 4096:
+                raise ValueError
+            body = json.loads(self.rfile.read(length))
+            slug = body.get("id") if isinstance(body, dict) else None
+            if not isinstance(slug, str) or not SLUG.fullmatch(slug):
+                raise ValueError
+        except (ValueError, RecursionError):
+            return self.send_json(400, {"ok": False, "error": "삭제할 문서 ID를 확인하세요"})
+        try:
+            delete_doc(slug)
+        except MissingDocument:
             return self.send_json(404, {"ok": False, "error": "문서를 찾을 수 없습니다"})
-        except Exception as e:  # noqa: BLE001
-            return self.send_json(500, {"ok": False, "error": str(e)})
+        except (ValueError, OSError) as error:
+            self.log_error("%s", error)
+            return self.send_json(500, {"ok": False, "error": "문서 이동 또는 색인 갱신에 실패했습니다. 서버 로그를 확인하세요."})
         self.send_json(200, {"ok": True})
 
     def log_message(self, fmt, *args):
@@ -85,18 +121,19 @@ def main() -> None:
     sys.stdout.reconfigure(encoding="utf-8")
     args = [a for a in sys.argv[1:] if a != "--no-open"]
     port = int(args[0]) if args else 8765
-    docs, _ = build.load_docs()
-    build.write_data_js(docs)
-    build.write_index_md(docs)
-    server = ThreadingHTTPServer(("127.0.0.1", port), Handler)
-    url = f"http://localhost:{port}/"
-    print(f"보관함: {url}  (끝내려면 Ctrl+C)")
-    if "--no-open" not in sys.argv:
-        webbrowser.open(url)
-    try:
-        server.serve_forever()
-    except KeyboardInterrupt:
-        pass
+    with ThreadingHTTPServer(("127.0.0.1", port), Handler) as server:
+        try:
+            build.rebuild()
+        except (ValueError, OSError) as error:
+            sys.exit(str(error))
+        url = f"http://localhost:{server.server_port}/"
+        print(f"보관함: {url}  (끝내려면 Ctrl+C)")
+        if "--no-open" not in sys.argv:
+            webbrowser.open(url)
+        try:
+            server.serve_forever()
+        except KeyboardInterrupt:
+            pass
 
 
 if __name__ == "__main__":

@@ -4,6 +4,7 @@
 
 - 문서 목록: [INDEX.md](INDEX.md)
 - 문서 원본: [docs/](docs/)
+- [웹에서 보관함 열기](https://tech-achieve.vercel.app/)
 
 ## 보는 법
 
@@ -21,6 +22,10 @@ Claude Code 같은 코딩 에이전트를 이 폴더에서 열고 주소, 복사
 - 그 기술이 처음 나온 때(`released`)와 내용을 확인한 날(`checked`)
 - GitHub, 공식 사이트, 문서, 논문 링크
 - 확인하지 못한 점과 출처
+- [주제 목록](tag_groups.json)에서 고른 태그 1~3개와 검색용 별칭(`keywords`)
+- `docs/img/<문서이름>/`에 저장한 대표 이미지와 출처, 확인한 라이선스
+
+문서를 직접 고쳤다면 `python build.py`로 `data.js`와 `INDEX.md`를 갱신합니다. `python -m unittest discover`로 빌드와 로컬 서버를 검사할 수 있습니다. 운영 사이트에는 `main`의 문서, 이미지와 생성된 색인이 함께 반영됩니다.
 
 ## 알아 둘 점
 
