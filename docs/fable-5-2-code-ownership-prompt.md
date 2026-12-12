@@ -1,5 +1,5 @@
 ---
-title: Claude Fable 5.2 — 코드 관리를 맡기면 중복을 더 줄일까
+title: Claude Fable 5.2 — 코드 관리 지시에 따른 중복 코드 감소 효과 비교
 category: 프롬프트·컨텍스트
 tags: [프롬프트 설계, 코드 품질, 코딩 에이전트]
 keywords: [코드 소유권, 코드베이스 소유, 중복 코드 정리]

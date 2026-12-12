@@ -38,6 +38,17 @@ class ArchiveTests(unittest.TestCase):
             encoding="utf-8",
         )
 
+    def test_card_description_ending(self):
+        path = self.docs / "one.md"
+        original = path.read_text(encoding="utf-8")
+        for ending in ("찾는다", "보여 준다.", "오간다", "줄일까?"):
+            with self.subTest(ending=ending):
+                path.write_text(original.replace("[one]", "도구 — " + ending), encoding="utf-8")
+                with self.assertRaisesRegex(ValueError, "명사형"):
+                    build.rebuild()
+        path.write_text(original.replace("[one]", "도구 — 오류 재현과 원인 분석"), encoding="utf-8")
+        build.rebuild()
+
     def ids(self):
         payload = self.data.read_text(encoding="utf-8").split(" = ", 1)[1].strip()
         return {d["id"] for d in json.loads(payload[:-1])["docs"]}

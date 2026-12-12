@@ -1,5 +1,5 @@
 ---
-title: AFFiNE — 회의록과 화이트보드를 한 문서에서 오간다
+title: AFFiNE — 한 문서에서 회의록 작성과 화이트보드 작업
 category: 개발 도구
 tags: [지식 관리, 시각화, MCP]
 keywords: [어파인, AFFiNE, 노션, Notion, Miro, 화이트보드, Edgeless, 마인드맵, 슬라이드, 로컬 우선]

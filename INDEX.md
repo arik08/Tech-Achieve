@@ -5,12 +5,12 @@ build.py 가 만든 파일입니다. 직접 고치지 마세요.
 
 ## 개발 도구 (12)
 
-- [OpenUI — AI 답변을 표와 차트, 조작할 수 있는 화면으로 보여 준다](docs/openui.md) · 공개 2026-03-03 · 확인 2026-12-12 · 보관 2026-12-12
+- [OpenUI — AI 답변을 표·차트·버튼으로 구성하는 UI 도구](docs/openui.md) · 공개 2026-03-03 · 확인 2026-12-12 · 보관 2026-12-12
   - 요약: 모델이 앱에 등록된 차트와 버튼을 골라 답변을 구성합니다. 답변이 도착하는 동안 준비된 부분부터 화면에 표시합니다.
   - 태그: 프런트엔드, 시각화, 디자인 시스템
   - 검색어: 오픈유아이, Thesys, 생성형 UI, Generative UI, A2UI, SwiftUI, OpenUI Lang, React
   - 링크: [GitHub](https://github.com/thesysdev/openui) · [플레이그라운드](https://www.openui.com/playground)
-- [AFFiNE — 회의록과 화이트보드를 한 문서에서 오간다](docs/affine.md) · 공개 2022-08-12 · 확인 2026-12-12 · 보관 2026-12-12
+- [AFFiNE — 한 문서에서 회의록 작성과 화이트보드 작업](docs/affine.md) · 공개 2022-08-12 · 확인 2026-12-12 · 보관 2026-12-12
   - 요약: 회의록을 쓰다가 같은 내용을 넓은 캔버스에 펼쳐 관계를 그릴 수 있습니다. 지원되는 워크스페이스에서는 AI가 MCP로 메모와 보드의 글을 찾습니다.
   - 태그: 지식 관리, 시각화, MCP
   - 검색어: 어파인, AFFiNE, 노션, Notion, Miro, 화이트보드, Edgeless, 마인드맵, 슬라이드, 로컬 우선
@@ -80,7 +80,7 @@ build.py 가 만든 파일입니다. 직접 고치지 마세요.
 
 ## 스킬·플러그인·MCP (15)
 
-- [Chrome DevTools MCP — 코딩 AI가 크롬에서 오류를 재현하고 원인을 찾는다](docs/chrome-devtools-mcp.md) · 공개 2025-09-16 · 확인 2026-12-12 · 보관 2026-12-12
+- [Chrome DevTools MCP — 코딩 AI를 활용한 크롬 오류 재현과 원인 분석](docs/chrome-devtools-mcp.md) · 공개 2025-09-16 · 확인 2026-12-12 · 보관 2026-12-12
   - 요약: 코딩 에이전트가 크롬에서 버튼을 누르고 콘솔과 네트워크 기록을 읽습니다. 결제 거절 응답을 미리 정해 두고 재시도 화면도 확인할 수 있습니다.
   - 태그: MCP, 웹 자동화, 코딩 에이전트
   - 검색어: 크롬 개발자 도구, Chrome DevTools MCP, Puppeteer, mock_network, 네트워크 모킹, 성능 추적
@@ -265,7 +265,7 @@ build.py 가 만든 파일입니다. 직접 고치지 마세요.
   - 태그: 프런트엔드, API 연동, 컨텍스트 관리
   - 검색어: OpenAPI, 컨텍스트 엔지니어링
   - 링크: [원문(dev.to)](https://dev.to/samchon/nestia-well-designed-backend-fully-automated-frontend-development-45d9) · [데모 저장소(samchon/shopping)](https://github.com/samchon/shopping) · [프런트엔드용 프롬프트(CLAUDE.md)](https://github.com/samchon/shopping/blob/master/packages/frontend/CLAUDE.md) · [Nestia GitHub](https://github.com/samchon/nestia) · [Nestia Editor 문서](https://nestia.io/docs/swagger/editor)
-- [Claude Fable 5.2 — 코드 관리를 맡기면 중복을 더 줄일까](docs/fable-5-2-code-ownership-prompt.md) · 공개 2026-11-09 · 확인 2026-12-12 · 보관 2026-11-11
+- [Claude Fable 5.2 — 코드 관리 지시에 따른 중복 코드 감소 효과 비교](docs/fable-5-2-code-ownership-prompt.md) · 공개 2026-11-09 · 확인 2026-12-12 · 보관 2026-11-11
   - 요약: Anthropic의 작은 코딩 과제 실험에서 Claude Fable 5.2에 장기 유지보수를 맡기자 중복을 공통 함수로 합친 비율이 높아졌습니다. 출력량과 요청 밖의 변경도 함께 늘었습니다.
   - 태그: 프롬프트 설계, 코드 품질, 코딩 에이전트
   - 검색어: 코드 소유권, 코드베이스 소유, 중복 코드 정리

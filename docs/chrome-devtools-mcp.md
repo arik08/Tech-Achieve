@@ -1,5 +1,5 @@
 ---
-title: Chrome DevTools MCP — 코딩 AI가 크롬에서 오류를 재현하고 원인을 찾는다
+title: Chrome DevTools MCP — 코딩 AI를 활용한 크롬 오류 재현과 원인 분석
 category: 스킬·플러그인·MCP
 tags: [MCP, 웹 자동화, 코딩 에이전트]
 keywords: [크롬 개발자 도구, Chrome DevTools MCP, Puppeteer, mock_network, 네트워크 모킹, 성능 추적]

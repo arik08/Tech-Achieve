@@ -126,6 +126,9 @@ def load_docs() -> tuple[list[dict], list[str]]:
         for k in REQUIRED:
             if not meta.get(k):
                 problems.append(f"{path.name}: `{k}` 가 비어 있습니다")
+        description = meta.get("title", "").partition(" — ")[2]
+        if re.search(r"(?:[가-힣]다|할까|일까|줄까|일까요|해요|세요)[.!?…。！？\s]*$", description):
+            problems.append(f"{path.name}: 카드 설명을 명사형으로 끝내세요 ({description})")
         for k in ("date", "checked", "released"):
             if meta.get(k) and not valid_date(meta[k], partial=k == "released"):
                 problems.append(f"{path.name}: `{k}` 날짜를 확인하세요 ({meta[k]})")

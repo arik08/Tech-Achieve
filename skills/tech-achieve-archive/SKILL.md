@@ -21,6 +21,8 @@ When working in the Tech-Achieve repository, follow its `CLAUDE.md` for the docu
 
 ## Write in the archive's Korean voice
 
+- 카드 설명은 `title`의 ` — ` 뒤에 쓰고 반드시 명사형으로 끝냅니다. 예를 들어 `크롬에서 오류를 재현한다`는 `크롬 오류 재현과 원인 분석`으로 고칩니다. 서술형·의문형 종결을 피하고 빌드 전에 카드 문구를 직접 확인합니다. `summary`와 본문은 자연스러운 문장으로 씁니다.
+
 - Write clear, direct Korean. Prefer concrete verbs and familiar words over abstract product language, slogan-like phrasing, or strings of translated technical nouns.
 - Make subsection headings say the point plainly, for example `### 목적: 사람용이 아니라 LLM용`. Follow with what the official README or source says, then explain it in ordinary Korean.
 - Keep each paragraph focused. Use short lists or a small table when they make the source's features, steps, or trade-offs easier to scan. Do not turn every claim into a long paragraph.

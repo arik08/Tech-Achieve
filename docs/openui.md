@@ -1,5 +1,5 @@
 ---
-title: OpenUI — AI 답변을 표와 차트, 조작할 수 있는 화면으로 보여 준다
+title: OpenUI — AI 답변을 표·차트·버튼으로 구성하는 UI 도구
 category: 개발 도구
 tags: [프런트엔드, 시각화, 디자인 시스템]
 keywords: [오픈유아이, Thesys, 생성형 UI, Generative UI, A2UI, SwiftUI, OpenUI Lang, React]
