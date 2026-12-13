@@ -1,7 +1,7 @@
 # 색인
 
 build.py 가 만든 파일입니다. 직접 고치지 마세요.
-문서 55건, 분류 8개. 한 줄에 문서 하나이며, 자세한 내용은 연결된 md 파일에 있습니다.
+문서 56건, 분류 8개. 한 줄에 문서 하나이며, 자세한 내용은 연결된 md 파일에 있습니다.
 
 ## 개발 도구 (12)
 
@@ -285,13 +285,18 @@ build.py 가 만든 파일입니다. 직접 고치지 마세요.
   - 검색어: 카파시, 코딩 지침, 에이전트 규칙, 최소 수정, 과잉 설계 방지
   - 링크: [GitHub](https://github.com/multica-ai/andrej-karpathy-skills) · [CLAUDE.md 원문](https://github.com/multica-ai/andrej-karpathy-skills/blob/main/CLAUDE.md) · [Cursor 안내 문서](https://github.com/multica-ai/andrej-karpathy-skills/blob/main/CURSOR.md) · [바탕이 된 Karpathy의 X 글](https://x.com/karpathy/status/2015883857489522876)
 
-## 활용 사례 (2)
+## 활용 사례 (3)
 
 - [퀀트 트레이딩 — 다섯 가지 통계 기법과 멀티 에이전트 백테스트](docs/quant-trading-models.md) · 공개 시기 미확인 · 확인 2026-12-13 · 보관 2026-12-13
   - 요약: 가격이 갑자기 뛰면 추세가 바뀐 걸까, 변동성만 커진 걸까? 다섯 가지 기법이 각각 어떤 질문에 답하는지 살펴보고, 여러 에이전트가 매매 가설을 나눠 검증하는 방법을 정리합니다.
   - 태그: 데이터 분석, 코딩 에이전트, 시각화
   - 검색어: 알고리즘 매매, Kalman filter, GARCH, HMM, Monte Carlo, Bayesian inference, 시장 국면, 리스크 관리
   - 링크: [칼만 필터](https://filterpy.readthedocs.io/en/latest/kalman/KalmanFilter.html) · [GARCH](https://arch.readthedocs.io/en/latest/univariate/univariate_volatility_modeling.html) · [은닉 마르코프 모델](https://hmmlearn.readthedocs.io/en/stable/tutorial.html) · [몬테카를로 예측](https://mc-stan.org/docs/stan-users-guide/posterior-prediction.html) · [베이즈 정리 실습](https://seeing-theory.brown.edu/bayesian-inference/index.html)
+- [코드로 영상 만들기 — 프롬프트부터 뮤직비디오 소스까지 GitHub 저장소 8곳](docs/code-video-repos.md) · 공개 2026-09-22 · 확인 2026-12-13 · 보관 2026-12-13
+  - 요약: 영상에 쓴 프롬프트를 찾고, 10초짜리 모션 그래픽의 코드를 열어 보고, 같은 노래를 가사와 손그림으로 각각 연출한 두 프로젝트를 비교합니다.
+  - 태그: 영상 제작, 도구 모음, 코딩 에이전트
+  - 검색어: GPT-6.3, Claude Opus 5.5, Claude Code, 모션 그래픽, MG, 카라오케, 뮤직비디오, p5.js, FFmpeg, 애니메이션
+  - 링크: [awesome-opus5-5-videos](https://github.com/yihui-dev/awesome-opus5-5-videos) · [lemo-opuscar](https://github.com/lemomo-ai/lemo-opuscar) · [pdoom-video](https://github.com/mexicat/pdoom-video) · [PDoomVideo](https://github.com/JohnHeibel/PDoomVideo) · [mg-styles-15](https://github.com/Vincentwei1021/mg-styles-15) · [ClaudeAnimationBase](https://github.com/JohnHeibel/ClaudeAnimationBase) · [awesome-claude-5-5-videos](https://github.com/athemeroy/awesome-claude-5-5-videos) · [opus-video-prompts](https://github.com/joeseesun/opus-video-prompts)
 - [웹앱 배포 가이드 — 서비스 선택부터 GitHub와 Vercel 연동 확인까지](docs/vibe-coding-deploy-options.md) · 공개 시기 미확인 · 확인 2026-12-12 · 보관 2026-11-11
   - 요약: 정적 사이트, 서버가 필요한 앱, 회원별 데이터를 저장하는 앱의 배포 조건을 비교합니다. GitHub에 올린 변경이 Vercel 운영 주소까지 반영됐는지 확인하는 방법도 다룹니다.
   - 태그: 배포·호스팅, 비용 비교
